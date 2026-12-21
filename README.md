@@ -67,3 +67,5 @@ Unity and desktop validation are described in [Build and test](Docs/BuildAndTest
 MoeMate-owned code and original samples are [MIT licensed](LICENSE). Independently sourced dependencies retain their own notices and licenses; see [Third-party inventory](Docs/ThirdParty.md). Imported user content retains its owner's rights and is never automatically redistributed. See [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md).
 
 Human VRM companions include ten procedural idle poses. Optional per-character hover head pats and hand reaching are available in Settings; Character → Manage library → Model adaptation explains the loaded model’s capabilities. Heart, star and music-note feedback uses the existing effects setting. See [interaction contracts](Docs/Adapters.md) and the [user guide](Docs/UserGuide.md).
+
+macOS builds bundle Letta, Node.js and Git. First use requires no installation or download of these dependencies, npm or Xcode Command Line Tools. Users provide their model service. Bidirectional persona sync, agent setup, recovery and verification boundaries are documented in [Letta integration](Docs/Letta.md) (Chinese).

@@ -523,3 +523,9 @@ Move away before repeating|移开后可再次触发|移開後可再次觸發|Mov
 Menus and dragging take priority|菜单和拖动优先|選單與拖曳優先|Menus and dragging take priority|Menus and dragging take priority|Menus and dragging take priority|Menus and dragging take priority|Menus and dragging take priority|Menus and dragging take priority|Menus and dragging take priority|Menus and dragging take priority|Menus and dragging take priority|Menus and dragging take priority
 Available|可用|可用|Available|Available|Available|Available|Available|Available|Available|Available|Available|Available
 Unavailable|不可用|不可用|Unavailable|Unavailable|Unavailable|Unavailable|Unavailable|Unavailable|Unavailable|Unavailable|Unavailable|Unavailable
+
+Local Agent|本地 Agent|本地 Agent|ローカル Agent|로컬 Agent|Lokaler Agent|Agente local|Agent local|Agent lokalny|Локальный агент|Yerel Agent|Локальний агент|Жергілікті агент
+API key (saved locally)|API 密钥（本地保存）|API 金鑰（本機儲存）|API キー（ローカル保存）|API 키(로컬 저장)|API-Schlüssel (lokal gespeichert)|Clave API (guardada localmente)|Clé API (enregistrée localement)|Klucz API (zapisany lokalnie)|API-ключ (сохранён локально)|API anahtarı (yerel kayıt)|API-ключ (збережений локально)|API кілті (жергілікті сақтау)
+Agent persona|Agent 人格|Agent 人格|Agent persona|Agent persona|Agent persona|Agent persona|Agent persona|Agent persona|Agent persona|Agent persona|Agent persona|Agent persona
+Use local persona|保留本地人格|保留本機人格|Use local persona|Use local persona|Use local persona|Use local persona|Use local persona|Use local persona|Use local persona|Use local persona|Use local persona|Use local persona
+Use Agent persona|采用 Agent 人格|採用 Agent 人格|Use Agent persona|Use Agent persona|Use Agent persona|Use Agent persona|Use Agent persona|Use Agent persona|Use Agent persona|Use Agent persona|Use Agent persona|Use Agent persona

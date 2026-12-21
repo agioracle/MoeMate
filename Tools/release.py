@@ -11,11 +11,21 @@ ID='org.moemate.desktop'
 def run(*args,**kwargs):
     return subprocess.run(args,check=True,text=True,capture_output=True,**kwargs).stdout
 
+def internal_git_link(app,path):
+    if not path.is_symlink() or Path(os.readlink(path)).is_absolute():return False
+    relative=path.relative_to(app)
+    prefix=('Contents','Resources','LettaRuntime')
+    if relative.parts[:3]!=prefix or len(relative.parts)<6 or relative.parts[3] not in {'darwin-arm64','darwin-x64'} or relative.parts[4]!='git':return False
+    git=app.joinpath(*relative.parts[:5])
+    return not git.is_symlink() and path.resolve(strict=True).is_relative_to(git.resolve(strict=True))
+
 def tree(path):
     require(path.is_dir() and not path.is_symlink(),'invalid app root')
     h=hashlib.sha256()
     for p in sorted(path.rglob('*')):
-        require(not p.is_symlink(),'links are not supported')
+        if p.is_symlink():
+            require(internal_git_link(path,p),'external or unsupported link')
+            h.update(json.dumps([str(p.relative_to(path)),'link',os.readlink(p)]).encode());continue
         if p.is_dir():continue
         require(p.is_file(),'non-file in app')
         h.update(json.dumps([str(p.relative_to(path)),p.stat().st_mode&0o111,fingerprint(p)]).encode())
@@ -27,8 +37,37 @@ def audit(app):
     require(not (app/'Contents/_MASReceipt').exists(),'install store updates from the store')
     run('codesign','--verify','--strict','--deep',app)
     arches={}
+    runtime=app/'Contents/Resources/LettaRuntime'
+    if runtime.exists():
+        manifest=json.loads((runtime/'manifest.json').read_text())
+        require(manifest.get('format') in {1,2} and set(manifest.get('platforms',[]))=={'darwin-arm64','darwin-x64'},'incomplete bundled Agent runtime')
+        for platform in manifest['platforms']:
+            node=runtime/platform/'node_modules/node/bin/node'
+            cli=runtime/platform/'node_modules/@letta-ai/letta-code'
+            if manifest.get('format')==2:
+                git=runtime/platform/'git/bin/git'
+                require(git.is_file(),'missing bundled Git')
+                require(json.loads((git.parent.parent/'runtime.json').read_text())['version']==manifest['git'],'wrong bundled Git version')
+            require(node.is_file() and (cli/'letta.js').is_file(),'missing bundled Agent executable')
+            require(json.loads((cli/'package.json').read_text())['version']==manifest['letta'],'wrong bundled Letta version')
+            require(json.loads((node.parent.parent/'package.json').read_text())['version']==manifest['node'],'wrong bundled Node version')
     for binary in sorted((app/'Contents').rglob('*')):
+        if binary.is_symlink():
+            require(internal_git_link(app,binary),'external or unsupported link');continue
         if binary.is_file() and (binary.stat().st_mode&0o111 or binary.suffix=='.dylib'):
+            with binary.open('rb') as source:magic=source.read(4)
+            native=magic in {b'\xcf\xfa\xed\xfe',b'\xce\xfa\xed\xfe',b'\xfe\xed\xfa\xcf',b'\xfe\xed\xfa\xce',b'\xca\xfe\xba\xbe',b'\xbe\xba\xfe\xca'}
+            if runtime.exists() and binary.is_relative_to(runtime):
+                if not native:continue
+                values=run('lipo','-archs',binary).split()
+                # Npm packages include per-architecture optional helpers and prebuilds.
+                # Each runtime's Node executable must match its declared architecture.
+                relative=binary.relative_to(runtime)
+                if relative.as_posix().endswith(('/node_modules/node/bin/node','/git/bin/git')):
+                    expected='arm64' if relative.parts[0]=='darwin-arm64' else 'x86_64'
+                    require(expected in values,'wrong bundled runtime architecture')
+                run('codesign','--verify','--strict',binary)
+                continue
             values=run('lipo','-archs',binary).split()
             require({'arm64','x86_64'}<=set(values),'missing architecture: '+binary.name)
             arches[binary.name]=values
@@ -43,7 +82,7 @@ def pack(app,output,revision,key):
         staging=Path(tmp)/'candidate'
         bundle=staging/APP
         tree(app)
-        shutil.copytree(app,bundle)
+        shutil.copytree(app,bundle,symlinks=True)
         document=dict(domain=DOMAIN,channel='direct-preview',product=ID,revision=revision,
                       digest=tree(bundle),metadata=audit(bundle))
         sign(staging/'update.json',document,key)

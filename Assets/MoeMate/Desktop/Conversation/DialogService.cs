@@ -21,7 +21,7 @@ namespace MoeMate.Desktop
             voiceUrl="http://127.0.0.1:9880/tts",language="ja",reference="",prompt="",promptLanguage="ja",client="";
         public int protocol,history=20,context=8192,output=1024,voice,topK=15;
         public float topP=1,temperature=1,volume=1;
-        public bool autoSpeak,authorized,minecraft,discord;
+        public bool autoSpeak,authorized,minecraft,discord,agentEnabled;
         public static bool Endpoint(string url)
         {
             return Uri.TryCreate(url,UriKind.Absolute,out var uri) && uri.UserInfo=="" && uri.Query=="" && uri.Fragment=="" &&
@@ -29,8 +29,9 @@ namespace MoeMate.Desktop
         }
         public void Validate()
         {
-            if(!Endpoint(url)||!Endpoint(voiceUrl))throw new DialogueError("Use HTTPS or HTTP on 127.0.0.1 without query or credentials.");
-            if(string.IsNullOrWhiteSpace(model)||model.Length>200 || protocol<0 || protocol>1 || voice<0 || voice>2 ||
+            if(agentEnabled && protocol==2)throw new DialogueError("Choose OpenAI compatible or Anthropic for automatic Agent mode.");
+            if(!(protocol==2?LettaSession.Endpoint(url):Endpoint(url))||!Endpoint(voiceUrl))throw new DialogueError("Use HTTPS or HTTP on 127.0.0.1 without query or credentials.");
+            if(string.IsNullOrWhiteSpace(model)||model.Length>200 || protocol<0 || protocol>2 || voice<0 || voice>2 ||
                 history<0 || history>100 || context<256 || context>131072 || output<1 || output>=context ||
                 topK<1 || topK>100 || !(topP>0 && topP<=1 && temperature>0 && temperature<=2 && volume>=0 && volume<=1))
                 throw new DialogueError("Check model, token limits and sampling values.");

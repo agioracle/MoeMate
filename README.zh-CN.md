@@ -29,6 +29,8 @@ macOS 人形角色可在「设置 → 窗口与坐窗 → 窗沿姿态」选择�
 
 内核、应用服务、存储、动作、Unity 宿主及渲染适配分别作为 UPM 模块提供。Cubism 使用独立后端接口，本仓库不附带 Cubism Core、授权 SDK 或外部角色素材。Windows 可构建入口与通用功能不等于 Windows 真机全部验收，详见[平台能力](Docs/Platforms.md)。
 
+macOS 构建内置 Letta、Node.js 与 Git，首次使用无需安装或下载这些依赖、npm 或 Xcode Command Line Tools。模型服务由用户提供。人格双向同步、配置、重启记忆与验证边界见 [Letta 集成](Docs/Letta.md)。
+
 ## 文档
 
 - [首次使用与角色导入](Docs/GettingStarted.md)

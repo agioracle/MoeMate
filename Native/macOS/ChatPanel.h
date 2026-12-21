@@ -28,7 +28,7 @@
 -(void)windowWillClose:(NSNotification *)note {
     [_history finishReveal];_hero.waiting=NO;
     _input.stringValue=@"";
-    queue(@"dialog:{\"action\":\"stop\"}");
+    queue(@"dialog:{\"action\":\"hide\"}");
 }
 -(void)apply:(NSControl *)sender {
     NSString *action=sender.identifier;

@@ -40,6 +40,7 @@ namespace MoeMate.Desktop
             reader=gameObject.AddComponent<AudioSource>();
             reader.playOnAwake=false;
             links.Configure(Chat,trace);
+            if(Chat.agentEnabled)_=WarmAgentService();
         }
         void Panel(bool open=false,string state=null)
         {
@@ -49,8 +50,10 @@ namespace MoeMate.Desktop
         }
         void DialoguePreferences(int mode=2,string error=null,int tab=0)
         {
+            if(mode==2 && request==null)_=RefreshAgentPersona();
             if(Content.Ready)Content.Chat(JsonConvert.SerializeObject(new {
                 tab,title=profile?.name??slot.Current?.Info.Name??builtinName,options=Chat,persona=Prefs.persona,
+                personaConflict=personaConflicts.TryGetValue(ConversationKey,out var conflict)?new {local=conflict.Local,agent=conflict.Agent}:null,
                 connected=credential.Length>0,speechConnected=speechSecret.Get(Chat.voiceUrl,0).Length>0,message=error}),mode);
         }
         void EndSpeech(){
@@ -97,7 +100,7 @@ namespace MoeMate.Desktop
                     if(persona.Length>4096)throw new FormatException("Persona too long.");
                     string key=(string)data["key"],speechKey=(string)data["speechKey"];
                     ServiceCredential.Validate(key);ServiceCredential.Validate(speechKey);
-                    bool changed=persona!=(Prefs.persona??"") || next.url!=Chat.url || next.model!=Chat.model ||
+                    bool changed=next.agentEnabled!=Chat.agentEnabled || persona!=(Prefs.persona??"") || next.url!=Chat.url || next.model!=Chat.model ||
                         next.protocol!=Chat.protocol || next.voiceUrl!=Chat.voiceUrl || next.voice!=Chat.voice || next.authorized!=Chat.authorized || next.reference!=Chat.reference ||
                         (bool?)data["forget"]==true || (bool?)data["forgetSpeech"]==true || !string.IsNullOrEmpty(key) || !string.IsNullOrEmpty(speechKey);
                     if(changed){
@@ -106,13 +109,16 @@ namespace MoeMate.Desktop
                         StopDialogue(retrySame && (oldQuestion!=null || oldSpeech!=null));
                         if(retrySame){failedQuestion=oldQuestion;failedSpeech=oldSpeech;}
                     }
+                    if((bool?)data["forget"]==true)QueueAgentForget(Chat.protocol);
                     chatSecret.Update(next.url,next.protocol,key,(bool?)data["forget"]==true);
                     speechSecret.Update(next.voiceUrl,0,speechKey,(bool?)data["forgetSpeech"]==true);
                     if(next.url!=Chat.url || next.model!=Chat.model || next.protocol!=Chat.protocol || next.voiceUrl!=Chat.voiceUrl){
                         lastSpeech="";
                     }
                     if(persona!=(Prefs.persona??"")){conversations.Remove(ConversationKey);lastSpeech="";}
+                    if(Chat.agentEnabled && !next.agentEnabled && (bool?)data["forget"]!=true)DisposeAgents();
                     settings.dialogue=next;Prefs.persona=persona;
+                    if(next.agentEnabled || next.protocol==2)_=RefreshAgentPersona();
                     if(reader)reader.volume=next.volume;
                     ThreadLog.Trim(Math.Max(2,Chat.history));
                     links.Configure(Chat,trace);
@@ -121,7 +127,17 @@ namespace MoeMate.Desktop
                     if(changed || (sample==null && request==null))Panel(false,"");
                     return;
                 }
-                if(action=="forgetKeys"){StopDialogue();chatSecret.Clear();speechSecret.Clear();DialoguePreferences(4);Panel(false,"");return;}
+                if(action=="personaLocal" || action=="personaAgent"){
+                    StopDialogue();
+                    if(action=="personaLocal" && data["persona"]!=null){
+                        string selected=(string)data["persona"];if(selected.Length>4096)throw new FormatException("Persona too long.");
+                        string previous=Prefs.persona;Prefs.persona=selected;
+                        if(!TrySave()){Prefs.persona=previous;throw new System.IO.IOException("Persona could not be saved.");}
+                    }
+                    _=RefreshAgentPersona(action=="personaLocal"?PersonaChoice.Local:PersonaChoice.Agent);return;
+                }
+                if(action=="forgetKeys"){StopDialogue();QueueAgentForget(Chat.protocol);chatSecret.Clear();speechSecret.Clear();DialoguePreferences(4);Panel(false,"");return;}
+                if(action=="hide"){if(Chat.protocol!=2 && !Chat.agentEnabled)StopDialogue();return;}
                 if(action=="pause"){PauseSpeech(true);return;}
                 if(action=="resume" || action=="retry"){ContinueSpeech();return;}
                 if(action=="speak" && input.Length>0){
@@ -160,13 +176,14 @@ namespace MoeMate.Desktop
             bool synthesizing=false;
             try{
                 if(ask){
-                    if(o.protocol==1 && o.url.StartsWith("https://api.anthropic.com/") && credential.Length==0)
+                    if(!o.agentEnabled && o.protocol==1 && o.url.StartsWith("https://api.anthropic.com/") && credential.Length==0)
                         throw new DialogueError("Enter a session key in Connection.");
                     var log=ThreadLog;
-                    var body=log.Request(o,Prefs.persona??"",input);
+                    var body=o.agentEnabled || o.protocol==2?null:log.Request(o,Prefs.persona??"",input);
                     draft=input;Panel(false,"Waiting…");
                     string key=credential;
-                    var answer=await DialogueDeadline.Await(Task.Run(()=>channel.Chat(o,body,key,token),token),token);
+                    var answer=o.protocol==2 || o.agentEnabled?await AgentReply(o,owner,input,key,token):
+                        await DialogueDeadline.Await(Task.Run(()=>channel.Chat(o,body,key,token),token),token);
                     if(!Current())return;
                     token.ThrowIfCancellationRequested();
                     log.Lines.Add(input);log.Lines.Add(answer);log.Trim(Math.Max(2,o.history));
@@ -199,7 +216,7 @@ namespace MoeMate.Desktop
                 Panel(false,ringing!=Notice.None?"Reminder":speechPaused?"Paused":"Speaking…");
             }catch(Exception e){
                 if(!Current())return;
-                string error=token.IsCancellationRequested?"Timeout":e is DialogueError?
+                string error=token.IsCancellationRequested?"Timeout":e is DialogueError || e is PersonaConflict || (o.protocol==2 || o.agentEnabled) && e is System.IO.IOException?
                     e.Message:"Service unavailable or invalid response";
                 if(e is DialogueError && e.Message=="Speech queue full"){failedSpeech=failedQuestion=null;}
                 else if(synthesizing)failedSpeech=input;else if(question!=null)failedQuestion=question;

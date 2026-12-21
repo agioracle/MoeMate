@@ -12,6 +12,7 @@ namespace MoeMate.Desktop {
         [DllImport("user32")]static extern bool DestroyWindow(IntPtr window);
         [DllImport("user32")]static extern bool ShowWindow(IntPtr window,int mode);
         [DllImport("user32")]static extern bool SetForegroundWindow(IntPtr window);
+        [DllImport("user32",CharSet=CharSet.Unicode)]static extern bool SetWindowTextW(IntPtr window,string text);
         [DllImport("user32",CharSet=CharSet.Unicode)]static extern int GetWindowTextW(IntPtr window,StringBuilder value,int max);
         [DllImport("user32",CharSet=CharSet.Unicode)]static extern IntPtr SendMessageW(IntPtr window,uint message,IntPtr wp,IntPtr lp);
         delegate IntPtr Handler(IntPtr window,uint msg,UIntPtr wp,IntPtr lp,UIntPtr id,UIntPtr arg);
@@ -26,7 +27,7 @@ namespace MoeMate.Desktop {
         readonly List<IntPtr> controls=new();
         IntPtr window;
         int y,next;
-        string kind;
+        string kind,loadedPersona;
         public bool Visible{get;private set;}
         public WindowsPanel(Action<string> enqueue,Func<string,string> localize){this.enqueue=enqueue;this.localize=localize;handler=Message;}
         IntPtr Message(IntPtr w,uint msg,UIntPtr wp,IntPtr lp,UIntPtr id,UIntPtr arg){
@@ -47,6 +48,11 @@ namespace MoeMate.Desktop {
         void Button(string title,Action action){int id=++next;clicks[id]=action;Control("BUTTON",localize(title),0x10000,14,y,476,27,id);y+=31;}
         public void Show(string type,string json,int mode,IntPtr owner,int x,int top,int left,int right,int bottom){
             if(mode<0){Hide();return;}
+            if(mode==6){
+                if(!Visible || kind!=type || !edits.TryGetValue("persona",out var personaField))return;
+                if(Text("persona")==loadedPersona){loadedPersona=(string)JObject.Parse(json)["persona"]??"";SetWindowTextW(personaField,loadedPersona);}
+                return;
+            }
             if(mode==0 && (!Visible || kind!=type))return;
             if(window==IntPtr.Zero){
                 window=CreateWindowExW(0,"STATIC","MoeMate",0x00CF0000,Math.Max(left,Math.Min(right-530,x)),Math.Max(0,Math.Min(bottom-690,top)),530,690,owner,IntPtr.Zero,IntPtr.Zero,IntPtr.Zero);
@@ -59,14 +65,22 @@ namespace MoeMate.Desktop {
             if(type=="chat" && mode>=2){
                 var options=(JObject)data["options"]?.DeepClone()??new JObject();
                 foreach(var pair in new[]{("url","Connection"),("model","Model"),("voiceUrl","Speech"),("reference","Reference audio")}){Label(localize(pair.Item2));Edit(pair.Item1,(string)options[pair.Item1]);}
-                Label(localize("Persona"));Edit("persona",(string)data["persona"],54);
-                Label(localize("API key (session)")+" / "+localize("Speech key (session)"));
+                var agentMode=Control("BUTTON",localize("Local Agent"),0x10003,14,y,476,27);y+=31;
+                SendMessageW(agentMode,0xf1,(IntPtr)((bool?)options["agentEnabled"]==true?1:0),IntPtr.Zero);
+                loadedPersona=(string)data["persona"]??"";
+                Label(localize("Persona"));Edit("persona",loadedPersona,54);
+                if(data["personaConflict"] is JObject conflict){
+                    Label(localize("Agent persona")+" "+(string)conflict["agent"]);
+                    Button("Use local persona",()=>enqueue("dialog:"+new JObject{{"action","personaLocal"},{"persona",Text("persona")}}.ToString(Formatting.None)));
+                    Button("Use Agent persona",()=>enqueue("dialog:{\"action\":\"personaAgent\"}"));
+                }
+                Label(localize((bool?)options["agentEnabled"]==true?"API key (saved locally)":"API key (session)")+" / "+localize("Speech key (session)"));
                 edits["key"]=Control("EDIT","",0x10080,14,y,232,28);edits["speechKey"]=Control("EDIT","",0x10080,258,y,232,28);y+=36;
                 foreach(string secret in new[]{"key","speechKey"})SendMessageW(edits[secret],0xcc,(IntPtr)0x25cf,IntPtr.Zero);
                 Label(localize("Speech")+" (0 / 1 / 2)");Edit("voice",((int?)options["voice"]??0).ToString());
                 var authorized=Control("BUTTON",localize("Authorized reference audio"),0x10003,14,y,476,27);y+=31;
                 SendMessageW(authorized,0xf1,(IntPtr)((bool?)options["authorized"]==true?1:0),IntPtr.Zero);
-                Button("Save",()=>{foreach(var key in new[]{"url","model","voiceUrl","reference"})options[key]=Text(key);options["voice"]=int.TryParse(Text("voice"),out int voice)?voice:-1;options["autoSpeak"]=true;options["authorized"]=SendMessageW(authorized,0xf0,IntPtr.Zero,IntPtr.Zero)!=IntPtr.Zero;enqueue("dialog:"+new JObject{{"action","save"},{"options",options},{"persona",Text("persona")},{"key",Text("key")},{"speechKey",Text("speechKey")}}.ToString(Formatting.None));});
+                Button("Save",()=>{options["agentEnabled"]=SendMessageW(agentMode,0xf0,IntPtr.Zero,IntPtr.Zero)!=IntPtr.Zero;foreach(var key in new[]{"url","model","voiceUrl","reference"})options[key]=Text(key);options["voice"]=int.TryParse(Text("voice"),out int voice)?voice:-1;options["autoSpeak"]=true;options["authorized"]=SendMessageW(authorized,0xf0,IntPtr.Zero,IntPtr.Zero)!=IntPtr.Zero;enqueue("dialog:"+new JObject{{"action","save"},{"options",options},{"persona",Text("persona")},{"key",Text("key")},{"speechKey",Text("speechKey")}}.ToString(Formatting.None));});
                 int forgetId=++next;clicks[forgetId]=()=>enqueue("dialog:{\"action\":\"forgetKeys\"}");Control("BUTTON",localize("Forget key"),0x10000,14,y,232,27,forgetId);
                 int backId=++next;clicks[backId]=()=>{Hide();enqueue("chat");};Control("BUTTON",localize("Back"),0x10000,258,y,232,27,backId);y+=31;
             }else if(type=="chat"){

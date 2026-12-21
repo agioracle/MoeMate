@@ -12,5 +12,8 @@
   ],
   "optionalUnityReferences": [
     "TestAssemblies"
+  ],
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
   ]
 }

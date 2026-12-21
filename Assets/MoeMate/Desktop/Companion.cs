@@ -932,6 +932,7 @@ namespace MoeMate.Desktop
                 yield return ActingCheck();yield break;
             }
             if(trace && Argument("-motionCheck")=="dialogueLifecycle"){yield return TestDialogueLifecycle();yield break;}
+            if(trace && Argument("-motionCheck")=="letta"){yield return TestLettaDesktop();yield break;}
             if(trace && Argument("-motionCheck")=="dialogueScope"){yield return TestDialogueScope();yield break;}
             if(trace && Argument("-motionCheck")=="modules"){yield return TestModules();yield break;}
             if(trace && Argument("-motionCheck")=="polish" && Argument("-instance")?.StartsWith("polish_")==true){yield return PolishCheck();yield break;}
@@ -1037,6 +1038,6 @@ namespace MoeMate.Desktop
             }
             Application.Quit();
         }
-        void OnDestroy(){ AudioSettings.OnAudioConfigurationChanged-=MediaDeviceChanged;StopMedia(); Application.lowMemory-=LowMemory;loadTicket++;revision++;StopBell();DisposePortrait();ClearGroup();instanceLease?.Dispose();CloseDialogue();links.Dispose();ReleaseFeedback();partner?.Dispose();props?.Dispose();slot?.Dispose(); }
+        void OnDestroy(){ AudioSettings.OnAudioConfigurationChanged-=MediaDeviceChanged;StopMedia(); Application.lowMemory-=LowMemory;loadTicket++;revision++;StopBell();DisposePortrait();ClearGroup();instanceLease?.Dispose();CloseDialogue();DisposeAgents();links.Dispose();ReleaseFeedback();partner?.Dispose();props?.Dispose();slot?.Dispose(); }
     }
 }

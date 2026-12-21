@@ -13,6 +13,9 @@
 @property(nonatomic) BOOL connectionDetails,speechDetails;
 @property(nonatomic,strong) NSSegmentedControl *tabs;
 @property(nonatomic,strong) NSDictionary *original;
+@property(nonatomic) BOOL personaConflict;
+@property(nonatomic,copy) NSString *loadedPersona;
+@property(nonatomic,strong) NSButton *useLocalPersona,*useAgentPersona;
 @end
 @implementation DialogueSettings
 -(NSString *)presetURL:(NSInteger)index {
@@ -60,18 +63,22 @@
     BOOL canExpand=tab==0 || (tab==1 && voice==2);
     if(tab==0){
         BOOL local=[self usesPreset:0],cloud=[self usesPreset:1];
+        _labels[@"key"].stringValue=tr([_fields[@"agentEnabled"] state]==NSControlStateValueOn?@"API key (saved locally)":@"API key (session)");
         for(NSButton *b in _presets){
             BOOL active=b.tag?cloud:local;
             b.layer.backgroundColor=(active?ink(0xffe8b9):ivory()).CGColor;
             b.layer.borderColor=(active?accent():rim()).CGColor;
             b.accessibilityValue=@(active);
         }
+        [keys addObject:@"agentEnabled"];
+        [keys addObject:@"protocol"];
         [keys addObject:@"model"];
         if(details || !local)[keys addObject:@"url"];
         if(details || !local || [[_fields[@"key"] stringValue] length] || [[_fields[@"key"] placeholderString] length])
             [keys addObject:@"key"];
         [keys addObject:@"persona"];
-        if(details)[keys addObjectsFromArray:@[@"protocol",@"history",@"context",@"output",@"forget"]];
+        if(_personaConflict)[keys addObject:@"agentPersona"];
+        if(details)[keys addObjectsFromArray:@[@"history",@"context",@"output",@"forget"]];
     }else if(tab==1){
         [keys addObject:@"voice"];
         if(voice)[keys addObjectsFromArray:@[@"language",@"autoSpeak",@"volume"]];
@@ -84,7 +91,9 @@
         [keys addObjectsFromArray:@[@"minecraft",@"discord"]];
         if([_fields[@"discord"] state]==NSControlStateValueOn)[keys addObject:@"client"];
     }
-    CGFloat height=keys.count*40+18+(tab==0?44:0);
+    CGFloat height=keys.count*40+18+(tab==0?44:0)+(tab==0 && _personaConflict?40:0);
+    _useLocalPersona.hidden=_useAgentPersona.hidden=tab!=0 || !_personaConflict;
+    _useLocalPersona.frame=NSMakeRect(199,14,168,31);_useAgentPersona.frame=NSMakeRect(376,14,173,31);
     page.frame=NSMakeRect(18,61,564,height);
     _cards[tab].frame=page.bounds;
     CGFloat y=height-44;
@@ -167,6 +176,7 @@
 -(void)apply:(NSControl *)sender {
     NSString *action=sender.identifier;
     NSMutableDictionary *payload=[@{@"action":action} mutableCopy];
+    if([action isEqual:@"personaLocal"])payload[@"persona"]=[_fields[@"persona"] stringValue];
     if([action isEqual:@"save"]){
         NSMutableDictionary *options=[NSMutableDictionary new];
         for(NSString *key in _fields){
@@ -213,7 +223,7 @@
 
     }
     NSArray *sections=@[
-        @[@"protocol|API|OpenAI compatible|Anthropic",@"url|Endpoint",@"model|Model",@"persona|Persona",
+        @[@"agentEnabled|Local Agent|?",@"protocol|API|OpenAI compatible|Anthropic|Letta local",@"url|Endpoint",@"model|Model",@"persona|Persona",@"agentPersona|Agent persona",
           @"history|History (0–100)",@"context|Context (256–131072)",@"output|Max tokens",@"key|API key (session)",@"forget|Forget key|?"],
         @[@"voice|Voice|Off|macOS|GPT-SoVITS",@"autoSpeak|Read replies|?",@"volume|Volume",@"language|Language (ja, zh, en…)",
           @"voiceUrl|GPT-SoVITS URL",@"reference|Reference path",@"authorized|Authorized voice|?",@"prompt|Reference text",
@@ -254,8 +264,9 @@
                 if([c isKindOfClass:CharmToggle.class])c.frame=NSMakeRect(508,y,42,31);
                 [v addSubview:c];
             }
+            if([key isEqual:@"agentPersona"])[(NSTextField *)c setEditable:NO];
             _labels[key]=label;_fields[key]=c;y-=40;
-            if([key isEqual:@"voice"] || [key isEqual:@"discord"]){c.target=self;c.action=@selector(changed:);}
+            if([key isEqual:@"voice"] || [key isEqual:@"discord"] || [key isEqual:@"agentEnabled"]){c.target=self;c.action=@selector(changed:);}
         }
     }
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(addressEdited:) name:NSControlTextDidChangeNotification object:_fields[@"url"]];
@@ -279,11 +290,23 @@
     }
     for(NSView *page in pages)for(NSView *v in page.subviews)petalControl(v);
     _status.toolTip=nil;_status.textColor=accent();_status.font=roundFont(12,NSFontWeightMedium);
+    _useLocalPersona=[StarButton buttonWithTitle:tr(@"Use local persona") target:self action:@selector(apply:)];
+    _useLocalPersona.identifier=@"personaLocal";[pages[0] addSubview:_useLocalPersona];
+    _useAgentPersona=[StarButton buttonWithTitle:tr(@"Use Agent persona") target:self action:@selector(apply:)];
+    _useAgentPersona.identifier=@"personaAgent";[pages[0] addSubview:_useAgentPersona];
     [self tab:nil];
     return self;
 }
 -(void)update:(NSDictionary *)data mode:(int)mode {
     if(mode!=2 && !_panel.visible)return;
+    _personaConflict=[data[@"personaConflict"] isKindOfClass:NSDictionary.class];
+    [_fields[@"agentPersona"] setStringValue:_personaConflict?(data[@"personaConflict"][@"agent"]?:@""):@""];
+    if(mode==6){
+        if([[_fields[@"persona"] stringValue] isEqual:_loadedPersona]){
+            _loadedPersona=data[@"persona"]?:@"";[_fields[@"persona"] setStringValue:_loadedPersona];
+        }
+        [self layoutFields];return;
+    }
     if(mode==3){
         _status.stringValue=tr(data[@"message"]);_status.toolTip=_status.stringValue;
         if(_tabs.selectedSegment==0)_connectionDetails=YES;
@@ -300,6 +323,7 @@
             else if([c isKindOfClass:NSSlider.class])c.doubleValue=[value doubleValue];
             else c.stringValue=[value description];
         }
+        _loadedPersona=data[@"persona"]?:@"";
         [_fields[@"key"] setStringValue:@""];
         [_fields[@"speechKey"] setStringValue:@""];
         [_fields[@"forgetSpeech"] setState:NSControlStateValueOff];
