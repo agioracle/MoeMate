@@ -22,9 +22,11 @@ macOS 应用内置 Node.js 22.23.4、Letta 0.34.110、Git 2.56.1 和对应依赖
 
 自动模式将 OpenAI 完整地址的 `/chat/completions` 后缀或 Anthropic 地址的 `/v1/messages` 后缀转换成 Letta 所需的 base URL，保留路径前缀。通过 Letta 发现可用模型并精确匹配原模型名。切换模型后更新同一 Agent，保留身份与记忆。Provider 必须支持相应接口和工具调用。
 
-当前会话中的 API Key 会通过本机认证连接交给 Letta，由 Letta 保存到本地配置。自动模式下界面标注 **API 密钥（本地保存）**。重启后不需要重新输入已经保存的密钥。“忘记密钥”同时清除 MoeMate 会话凭据和 Letta 中相应 Provider。密钥不会写入命令行、诊断日志或角色绑定文件。
+普通对话和本地 Agent 共用当前个人资料中的 api-credentials.json，按完整 API 地址和协议分别持久保存密钥。界面统一标注 **API 密钥（本地保存）**，重启后自动复用，输入框只显示已保存提示、不回填明文。输入新密钥并保存会替换旧值；留空保留现有值。切换地址或协议不会向新服务发送原服务的密钥，返回原配置后可继续使用其已存密钥。
 
-当前开源依赖通过 Letta 自身的本地凭据文件保存密钥，不提供系统钥匙串加密。模型服务改址后不会自动复用其他地址的密钥。普通聊天保持原来的会话凭据行为。
+首次读取会将固定 Letta 版本 auth.json 中地址及协议匹配的旧 Provider 密钥迁移到统一凭据文件。“忘记密钥”删除该连接的已存值，并清理 Letta 中相应 Provider；凭据文件保留空记录以阻止旧 Provider 文件重新导入已删除的密钥。本地 Agent 显式使用统一凭据源，不再静默复用已遗忘的旧 Provider 密钥。
+
+凭据文件以原子替换方式保存，不生成包含旧密钥的 .bak；macOS 文件权限为 0600。该文件和 Letta Provider 凭据仍是本机文件保存，不提供系统钥匙串加密。密钥不会写入 desktop.json、命令行、诊断日志或角色记忆。语音服务密钥仍保持原来的会话保存方式。
 
 本地状态不代表模型推理离线。云端模型会收到请求上下文。切换自动 Agent 模式不会安装或改变用户的模型服务，也不会自动下载模型权重。
 
@@ -54,6 +56,7 @@ Tools/check-letta.sh 使用 Unity 附带的 .NET 编译生产适配器和测试�
 NODE_PATH=/path/to/node_modules bash Tools/check-letta.sh
 bash Tools/check-letta.sh --managed /path/to/prepared-runtime
 bash Tools/check-letta.sh --real /path/to/prepared-runtime http://127.0.0.1:11440/v1/chat/completions qwen3:4b
+python3 Tools/check-api-credentials.py --app /path/to/MoeMate.app --out Evidence/ApiCredentials
 MOEMATE_NETWORK_SANDBOX=1 bash Tools/without-developer-tools.sh Evidence/offline-check bash Tools/check-letta.sh --real /path/to/app/Contents/Resources/LettaRuntime/darwin-arm64 http://127.0.0.1:11440/v1/chat/completions qwen3:4b
 ```
 
@@ -62,6 +65,8 @@ MOEMATE_NETWORK_SANDBOX=1 bash Tools/without-developer-tools.sh Evidence/offline
 随包验收中的 prepared-runtime 应使用 Tools/bundle-letta-runtime.py prepare 生成的 darwin-arm64 或 darwin-x64 目录，同时包含 Node、Letta 和 Git。仅有 node_modules/node 和 node_modules/@letta-ai/letta-code 的 npm 安装目录只适合开发模式测试，仍需开发者提供 Git，不能代替随包验收。省略 managed 的运行时参数会测试开发模式自动下载。默认 fixture 是协议测试，不代表模型记忆质量。managed 使用真实 Letta 验证安装、服务复用、排他所有权、重启和退出清理。
 
 real 使用真实模型生成随机私密项目代号，检查模型写入实际 MemFS 文件，停止并重启服务，然后在新会话中验证回忆。另测角色隔离、提醒落盘、活动请求取消和断线重连。模型和真实回答在本地 Evidence 中记录，不使用固定模型答案冒充推理。
+
+check-api-credentials 使用包内 Node 启动本地 HTTP 认证 fixture，连续启动实际 macOS 应用三次，检查普通对话和真实 Letta 后端发出的认证请求。覆盖首次保存、重启复用、修改、忘记、删除后重启及重新配置，并核对文件权限、日志和普通设置中无密钥。全部使用合成测试密钥，不是付费云端或模型质量验收。
 
 macOS Player 另提供 `-desktopTrace -instance <isolated-name> -motionCheck letta -lettaRuntime <prepared-runtime> -lettaModelEndpoint <loopback-chat-endpoint> -lettaModel <model>` 诊断入口，覆盖真实聊天展示、关闭面板后继续、提醒响铃、Stop 与后续请求。仅用于隔离个人资料，不指向日常资料。EditMode 覆盖配置兼容、地址转换和提醒持久化。
 

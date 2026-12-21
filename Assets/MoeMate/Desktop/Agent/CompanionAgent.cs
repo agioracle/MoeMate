@@ -61,7 +61,7 @@ namespace MoeMate.Desktop
                 endpoint=agentService.Endpoint;auth=agentService.Token;
                 string signature=options.url+"\n"+options.model+"\n"+options.protocol+"\n"+key;
                 if(signature!=providerSignature || providerProcess!=agentService.ProcessId){
-                    providerModel=await LettaProvider.ConfigureAsync(endpoint,auth,options.url,options.model,options.protocol,key,token);
+                    providerModel=await LettaProvider.ConfigureAsync(endpoint,auth,options.url,options.model,options.protocol,key,token,reuseSavedKey:false);
                     providerSignature=signature;providerProcess=agentService.ProcessId;
                 }
                 model=providerModel;

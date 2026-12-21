@@ -933,6 +933,7 @@ namespace MoeMate.Desktop
             }
             if(trace && Argument("-motionCheck")=="dialogueLifecycle"){yield return TestDialogueLifecycle();yield break;}
             if(trace && Argument("-motionCheck")=="letta"){yield return TestLettaDesktop();yield break;}
+            if(trace && Argument("-motionCheck")=="credentials"){yield return TestApiCredentialsDesktop();yield break;}
             if(trace && Argument("-motionCheck")=="dialogueScope"){yield return TestDialogueScope();yield break;}
             if(trace && Argument("-motionCheck")=="modules"){yield return TestModules();yield break;}
             if(trace && Argument("-motionCheck")=="polish" && Argument("-instance")?.StartsWith("polish_")==true){yield return PolishCheck();yield break;}

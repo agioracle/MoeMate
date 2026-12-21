@@ -317,7 +317,7 @@ Performance|性能与省电|效能與省電|性能と省電力|성능 및 절전
 Manage library|管理角色库|管理角色庫|ライブラリ管理|보관함 관리|Bibliothek verwalten|Gestionar biblioteca|Gérer la bibliothèque|Zarządzaj biblioteką|Управление библиотекой|Kitaplığı yönet|Керувати бібліотекою|Кітапхананы басқару
 Seat position|坐窗位置|坐窗位置|座る位置|앉는 위치|Sitzposition|Posición al sentarse|Position assise|Pozycja siedząca|Положение сидя|Oturma konumu|Положення сидячи|Отыру орны
 Use Ollama|使用本机 Ollama|使用本機 Ollama|ローカル Ollama|로컬 Ollama|Ollama lokal|Ollama local|Ollama local|Lokalne Ollama|Локальный Ollama|Yerel Ollama|Локальний Ollama|Жергілікті Ollama
-Use Anthropic|使用云端 Anthropic|使用雲端 Anthropic|クラウド Anthropic|클라우드 Anthropic|Anthropic Cloud|Nube Anthropic|Cloud Anthropic|Chmura Anthropic|Облако Anthropic|Anthropic bulut|Хмара Anthropic|Anthropic бұлты
+Use cloud LLM API|使用云端 LLM API|使用雲端 LLM API|クラウド LLM API を使用|클라우드 LLM API 사용|Cloud-LLM-API verwenden|Usar API LLM en la nube|Utiliser une API LLM cloud|Użyj API LLM w chmurze|Использовать облачный LLM API|Bulut LLM API kullan|Використовувати хмарний LLM API|Бұлттық LLM API пайдалану
 Captures|角色截图|角色截圖|スクリーンショット|스크린샷|Aufnahmen|Capturas|Captures|Zrzuty ekranu|Снимки|Ekran görüntüleri|Знімки|Суреттер
 Edit|编辑|編輯|編集|편집|Bearbeiten|Editar|Modifier|Edycja|Правка|Düzenle|Редагування|Өңдеу
 Playback speed|播放速度|播放速度|再生速度|재생 속도|Tempo|Velocidad|Vitesse|Prędkość|Скорость|Oynatma hızı|Швидкість|Жылдамдық

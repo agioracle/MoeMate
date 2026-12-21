@@ -55,3 +55,11 @@ macOS Universal 应用包含 darwin-arm64 和 darwin-x64 两份固定 Node/Letta
 详细日志、结果和构建记录位于本地 Evidence/LettaGitAcceptance 与 Evidence/LettaGitUnity，不进入源码发行包。早先不含 Git 的验证保留在 Evidence/LettaBundledAcceptance 与 Evidence/LettaBundledUnity。配置与复现步骤见 [Letta 集成](Letta.md)。
 
 交付产物为 Builds/MoeMate-Letta-Git.app 和 Builds/MoeMate-Letta-Git-macOS-universal.zip，附带 .zip.sha256 校验文件。应用约 1.2 GiB，ZIP 约 388 MiB；依赖版本、签名与归档摘要见本地 Evidence/LettaGitAcceptance/delivery-audit.json，完整验收矩阵见 summary.json。该产物使用开发临时签名，尚非已公证的公开发行版本。
+
+## 统一 API 密钥持久保存补充验收
+
+普通对话与本地 Agent 已共用个人资料内按地址、协议区分的凭据文件。新增八项 EditMode 测试，总计 146 项全部通过，覆盖重启、修改、留空保留、忘记、地址/协议/资料隔离、旧 Letta 密钥迁移、旧密钥不复活、无备份残留、保存失败和损坏文件保护。最终 review 新增测试先复现了版本号溢出及旧凭据结构错误导致的异常，修复后完整回归通过；损坏的统一凭据文件保持不覆盖，损坏的旧配置允许重新输入有效密钥。21 项 Letta 协议检查继续通过，Windows 条件编译通过。
+
+重新构建的 macOS 应用零错误、零警告。Tools/check-api-credentials.py 用本地 HTTP 认证 fixture 和合成密钥，连续启动实际应用三次，并调用真实 Letta 后端。11 次认证请求覆盖普通对话和 Agent 的首次保存、重启复用、替换、删除后不使用旧值、再次重启及重新配置。全部通过；密钥未进入 desktop.json 或日志，凭据文件权限为 0600，无旧值 .bak。另通过 Letta 官方 Provider 接口验证显式删除不再复用旧凭据。
+
+该验证属于认证与持久化闭环，不是付费云端或模型推理质量验证。记录位于本地 Evidence/PersistentApiKeys，最终 review 的记录位于其 Review 子目录，更新后的开发应用为 Builds/MoeMate-Persistent-API-Reviewed.app；此前 ZIP 不包含本节后续修改。

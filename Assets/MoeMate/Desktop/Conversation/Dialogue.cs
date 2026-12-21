@@ -17,15 +17,16 @@ namespace MoeMate.Desktop
         public void ConfigureDialogue(IDialogueTransport value,int timeout=120000){
             if(value==null)throw new ArgumentNullException(nameof(value));
             if(timeout<100 || timeout>600000)throw new ArgumentOutOfRangeException(nameof(timeout));
-            StopDialogue();chatSecret.Clear();speechSecret.Clear();transport=value;timeoutMs=timeout;
+            StopDialogue();speechSecret.Clear();transport=value;timeoutMs=timeout;
         }
         readonly SocialLinks links=new();
         DialogueOptions Chat=>settings.dialogue;
         AudioSource reader;
         VoiceSample sample;
         CancellationTokenSource request;
-        readonly ServiceCredential chatSecret=new(),speechSecret=new();
-        string credential {get=>chatSecret.Get(Chat.url,Chat.protocol);set=>chatSecret.Update(Chat.url,Chat.protocol,value,string.IsNullOrEmpty(value));}
+        readonly ServiceCredential speechSecret=new();
+        ApiCredentials chatKeys;
+        string credential {get=>chatKeys?.Get(Chat.url,Chat.protocol)??"";set=>chatKeys.Update(Chat.url,Chat.protocol,value,string.IsNullOrEmpty(value));}
         readonly SpeechQueue speechQueue=new();
         bool speechPaused,speechPreparing,speechAlertPaused;
         bool SpeechSuspended=>speechPaused || ringing!=Notice.None;
@@ -37,6 +38,8 @@ namespace MoeMate.Desktop
         Conversation ThreadLog=>conversations.For(ConversationKey);
         void StartDialogue()
         {
+            string directory=System.IO.Path.GetDirectoryName(file);
+            chatKeys=new ApiCredentials(System.IO.Path.Combine(directory,"api-credentials.json"),System.IO.Path.Combine(directory,"letta","config","lc-local-backend","providers","auth.json"));
             reader=gameObject.AddComponent<AudioSource>();
             reader.playOnAwake=false;
             links.Configure(Chat,trace);
@@ -54,7 +57,7 @@ namespace MoeMate.Desktop
             if(Content.Ready)Content.Chat(JsonConvert.SerializeObject(new {
                 tab,title=profile?.name??slot.Current?.Info.Name??builtinName,options=Chat,persona=Prefs.persona,
                 personaConflict=personaConflicts.TryGetValue(ConversationKey,out var conflict)?new {local=conflict.Local,agent=conflict.Agent}:null,
-                connected=credential.Length>0,speechConnected=speechSecret.Get(Chat.voiceUrl,0).Length>0,message=error}),mode);
+                connected=credential.Length>0,speechConnected=speechSecret.Get(Chat.voiceUrl,0).Length>0,message=error??chatKeys?.Error}),mode);
         }
         void EndSpeech(){
             if(reader && reader.clip){reader.Stop();Destroy(reader.clip);reader.clip=null;}
@@ -82,7 +85,7 @@ namespace MoeMate.Desktop
         void CloseDialogue()
         {
             StopDialogue();lastSpeech=message="";
-            if(!this || !isActiveAndEnabled){chatSecret.Clear();speechSecret.Clear();}
+            if(!this || !isActiveAndEnabled)speechSecret.Clear();
             if(host && Content.Ready){Content.Chat(null,-1);Content.Illustration(null,0);}
         }
         void DialogCommand(string json)
@@ -100,6 +103,7 @@ namespace MoeMate.Desktop
                     if(persona.Length>4096)throw new FormatException("Persona too long.");
                     string key=(string)data["key"],speechKey=(string)data["speechKey"];
                     ServiceCredential.Validate(key);ServiceCredential.Validate(speechKey);
+                    chatKeys.Update(next.url,next.protocol,key,(bool?)data["forget"]==true);
                     bool changed=next.agentEnabled!=Chat.agentEnabled || persona!=(Prefs.persona??"") || next.url!=Chat.url || next.model!=Chat.model ||
                         next.protocol!=Chat.protocol || next.voiceUrl!=Chat.voiceUrl || next.voice!=Chat.voice || next.authorized!=Chat.authorized || next.reference!=Chat.reference ||
                         (bool?)data["forget"]==true || (bool?)data["forgetSpeech"]==true || !string.IsNullOrEmpty(key) || !string.IsNullOrEmpty(speechKey);
@@ -110,7 +114,6 @@ namespace MoeMate.Desktop
                         if(retrySame){failedQuestion=oldQuestion;failedSpeech=oldSpeech;}
                     }
                     if((bool?)data["forget"]==true)QueueAgentForget(Chat.protocol);
-                    chatSecret.Update(next.url,next.protocol,key,(bool?)data["forget"]==true);
                     speechSecret.Update(next.voiceUrl,0,speechKey,(bool?)data["forgetSpeech"]==true);
                     if(next.url!=Chat.url || next.model!=Chat.model || next.protocol!=Chat.protocol || next.voiceUrl!=Chat.voiceUrl){
                         lastSpeech="";
@@ -136,7 +139,7 @@ namespace MoeMate.Desktop
                     }
                     _=RefreshAgentPersona(action=="personaLocal"?PersonaChoice.Local:PersonaChoice.Agent);return;
                 }
-                if(action=="forgetKeys"){StopDialogue();QueueAgentForget(Chat.protocol);chatSecret.Clear();speechSecret.Clear();DialoguePreferences(4);Panel(false,"");return;}
+                if(action=="forgetKeys"){StopDialogue();chatKeys.Update(Chat.url,Chat.protocol,null,true);QueueAgentForget(Chat.protocol);speechSecret.Clear();DialoguePreferences(4);Panel(false,"");return;}
                 if(action=="hide"){if(Chat.protocol!=2 && !Chat.agentEnabled)StopDialogue();return;}
                 if(action=="pause"){PauseSpeech(true);return;}
                 if(action=="resume" || action=="retry"){ContinueSpeech();return;}
@@ -156,7 +159,7 @@ namespace MoeMate.Desktop
                 }
                 Panel(false,"");
             }catch(Exception e){
-                string error=e is DialogueError || e is FormatException && e.Message=="Invalid key."?e.Message:"Check settings and service address.";
+                string error=e is DialogueError || e is System.IO.IOException || e is FormatException && e.Message=="Invalid key."?e.Message:"Check settings and service address.";
                 if(saving)DialoguePreferences(3,error);else Panel(false,error);
             }
         }
@@ -177,7 +180,7 @@ namespace MoeMate.Desktop
             try{
                 if(ask){
                     if(!o.agentEnabled && o.protocol==1 && o.url.StartsWith("https://api.anthropic.com/") && credential.Length==0)
-                        throw new DialogueError("Enter a session key in Connection.");
+                        throw new DialogueError("Enter an API key in Connection.");
                     var log=ThreadLog;
                     var body=o.agentEnabled || o.protocol==2?null:log.Request(o,Prefs.persona??"",input);
                     draft=input;Panel(false,"Waiting…");

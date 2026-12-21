@@ -63,7 +63,7 @@
     BOOL canExpand=tab==0 || (tab==1 && voice==2);
     if(tab==0){
         BOOL local=[self usesPreset:0],cloud=[self usesPreset:1];
-        _labels[@"key"].stringValue=tr([_fields[@"agentEnabled"] state]==NSControlStateValueOn?@"API key (saved locally)":@"API key (session)");
+        _labels[@"key"].stringValue=tr(@"API key (saved locally)");
         for(NSButton *b in _presets){
             BOOL active=b.tag?cloud:local;
             b.layer.backgroundColor=(active?ink(0xffe8b9):ivory()).CGColor;
@@ -224,7 +224,7 @@
     }
     NSArray *sections=@[
         @[@"agentEnabled|Local Agent|?",@"protocol|API|OpenAI compatible|Anthropic|Letta local",@"url|Endpoint",@"model|Model",@"persona|Persona",@"agentPersona|Agent persona",
-          @"history|History (0–100)",@"context|Context (256–131072)",@"output|Max tokens",@"key|API key (session)",@"forget|Forget key|?"],
+          @"history|History (0–100)",@"context|Context (256–131072)",@"output|Max tokens",@"key|API key (saved locally)",@"forget|Forget key|?"],
         @[@"voice|Voice|Off|macOS|GPT-SoVITS",@"autoSpeak|Read replies|?",@"volume|Volume",@"language|Language (ja, zh, en…)",
           @"voiceUrl|GPT-SoVITS URL",@"reference|Reference path",@"authorized|Authorized voice|?",@"prompt|Reference text",
           @"promptLanguage|Reference language",@"topK|Top K (1–100)",@"topP|Top P (0–1)",@"temperature|Temperature (0–2)",@"speechKey|Speech key (session)",@"forgetSpeech|Forget speech key|?"],
@@ -284,8 +284,8 @@
     [pages[1] addSubview:_systemLanguage];
     NSMutableArray *presets=[NSMutableArray new];_presets=presets;
     for(int i=0;i<2;i++){
-        NSButton *b=[StarButton buttonWithTitle:i?@"Anthropic":@"Ollama" target:self action:@selector(preset:)];
-        b.title=tr(i?@"Use Anthropic":@"Use Ollama");
+        NSButton *b=[StarButton buttonWithTitle:i?@"LLM API":@"Ollama" target:self action:@selector(preset:)];
+        b.title=tr(i?@"Use cloud LLM API":@"Use Ollama");
         b.frame=NSMakeRect(0,0,260,32);b.tag=i;[pages[0] addSubview:b];[presets addObject:b];
     }
     for(NSView *page in pages)for(NSView *v in page.subviews)petalControl(v);

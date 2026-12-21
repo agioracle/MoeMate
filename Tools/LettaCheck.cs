@@ -59,6 +59,8 @@ class LettaCheck
                 Check((string)JObject.Parse(File.ReadAllText(authPath))["providers"]?["openai-compatible"]?["auth"]?["key"]==fixtureKey,"official provider API saves supplied key");
                 await LettaProvider.ConfigureAsync(service.Endpoint,service.Token,url,modelName,0,"",managedToken);
                 Check((string)JObject.Parse(File.ReadAllText(authPath))["providers"]?["openai-compatible"]?["auth"]?["key"]==fixtureKey,"existing provider key is reused without reentry");
+                await LettaProvider.ConfigureAsync(service.Endpoint,service.Token,url,modelName,0,"",managedToken,reuseSavedKey:false);
+                Check((string)JObject.Parse(File.ReadAllText(authPath))["providers"]?["openai-compatible"]?["auth"]?["key"]!=fixtureKey,"explicitly forgotten key is not reused from Letta provider storage");
                 await LettaProvider.ForgetAsync(service.Endpoint,service.Token,0,managedToken);
                 Check(JObject.Parse(File.ReadAllText(authPath))["providers"]?["openai-compatible"]==null,"forget removes saved provider credentials");
                 File.WriteAllText(Path.Combine(root,"provider-result.json"),new JObject{["passed"]=true,["keyWasSynthetic"]=true}.ToString());return;

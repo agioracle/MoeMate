@@ -29,7 +29,7 @@ namespace MoeMate.Desktop
                 if((bool?)m["success"]!=true)throw new IOException("Could not remove saved Agent provider credentials");return;
             }
         }
-        public static async Task<string> ConfigureAsync(string endpoint,string token,string url,string model,int protocol,string key,CancellationToken ct)
+        public static async Task<string> ConfigureAsync(string endpoint,string token,string url,string model,int protocol,string key,CancellationToken ct,bool reuseSavedKey=true)
         {
             using var ws=new ClientWebSocket();ws.Options.SetRequestHeader("Authorization","Bearer "+token);
             await ws.ConnectAsync(new Uri(endpoint),ct);
@@ -45,7 +45,7 @@ namespace MoeMate.Desktop
             string provider=protocol==1?"anthropic":"openai-compatible";
             string baseUrl=BaseUrl(url,protocol);
             bool reuse=false;
-            if(string.IsNullOrEmpty(key)){
+            if(reuseSavedKey && string.IsNullOrEmpty(key)){
                 var providers=await Command(new JObject{["type"]="list_connect_providers",["target"]="local"},"list_connect_providers_response");
                 foreach(var candidate in providers["providers"]??new JArray()){
                     if((string)candidate["id"]!=provider)continue;

@@ -8,6 +8,49 @@ namespace MoeMate.Desktop
 {
     public sealed partial class Companion
     {
+        IEnumerator TestApiCredentialsDesktop()
+        {
+            const string first="MOEMATE_TEST_API_FIRST",second="MOEMATE_TEST_API_SECOND";
+            string endpoint=Argument("-lettaModelEndpoint"),phase=Argument("-credentialPhase");
+            if(!Uri.TryCreate(endpoint,UriKind.Absolute,out var url) || url.Host!="127.0.0.1")throw new InvalidOperationException("Loopback credential fixture required");
+            void Configure(bool agent,string key=""){
+                var options=new DialogueOptions{agentEnabled=agent,url=endpoint,model="credential-test",voice=0,autoSpeak=false};
+                DialogCommand(new JObject{["action"]="save",["options"]=JObject.FromObject(options),["persona"]=Prefs.persona,["key"]=key}.ToString());
+                if(Chat.agentEnabled!=agent || Chat.url!=endpoint)throw new InvalidOperationException("Credential settings were not applied");
+            }
+            IEnumerator Probe(string marker,bool expected=true){
+                int before=ThreadLog.Lines.Count;var turn=RunDialogue(marker,true);
+                while(!turn.IsCompleted)yield return null;
+                bool replied=ThreadLog.Lines.Count>before && ThreadLog.Lines.Last().Contains("READY");
+                if(replied!=expected)throw new InvalidOperationException("Credential request failed in "+phase+": "+message);
+            }
+            if(phase=="first"){
+                Configure(false,first);yield return Probe("VERIFY_FIRST");
+                Configure(true);yield return Probe("VERIFY_FIRST");
+                Configure(false);
+            }else if(phase=="restart"){
+                if(credential!=first)throw new InvalidOperationException("Saved API key did not survive app restart");
+                yield return Probe("VERIFY_FIRST");Configure(true);yield return Probe("VERIFY_FIRST");
+                Configure(true,second);yield return Probe("VERIFY_SECOND");
+                Configure(false);yield return Probe("VERIFY_SECOND");
+                DialogCommand("{\"action\":\"forgetKeys\"}");
+                while(!agentProviderChange.IsCompleted)yield return null;
+                if(credential!="")throw new InvalidOperationException("API key was not forgotten");
+                yield return Probe("VERIFY_FORGOTTEN",false);
+                Configure(true);yield return Probe("VERIFY_FORGOTTEN",false);Configure(false);
+            }else if(phase=="forgotten"){
+                if(credential!="")throw new InvalidOperationException("Forgotten API key returned after restart");
+                yield return Probe("VERIFY_FORGOTTEN",false);
+                Configure(false,second);yield return Probe("VERIFY_SECOND");
+                Configure(true);yield return Probe("VERIFY_SECOND");Configure(false);
+            }else throw new InvalidOperationException("Unknown credential verification phase");
+            string root=Path.GetDirectoryName(file);
+            if(File.ReadAllText(file).Contains(first) || File.ReadAllText(file).Contains(second))throw new InvalidOperationException("API key leaked into desktop settings");
+            if(File.Exists(Path.Combine(root,"api-credentials.json.bak")))throw new InvalidOperationException("Historical API key retained in backup");
+            AtomicFile.Save(Path.Combine(root,"credential-"+phase+"-result.json"),new JObject{["passed"]=true,["phase"]=phase,["ordinaryAndAgent"]=true,["secretInSettings"]=false}.ToString());
+            Debug.Log("ApiCredentialsProfile "+root);
+            Debug.Log("ApiCredentialsVerified phase="+phase+" persisted=True ordinary=True agent=True");Application.Quit();
+        }
         IEnumerator TestLettaDesktop()
         {
             string endpoint=Argument("-lettaModelEndpoint"),model=Argument("-lettaModel");

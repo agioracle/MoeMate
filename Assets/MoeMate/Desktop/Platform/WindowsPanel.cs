@@ -74,7 +74,7 @@ namespace MoeMate.Desktop {
                     Button("Use local persona",()=>enqueue("dialog:"+new JObject{{"action","personaLocal"},{"persona",Text("persona")}}.ToString(Formatting.None)));
                     Button("Use Agent persona",()=>enqueue("dialog:{\"action\":\"personaAgent\"}"));
                 }
-                Label(localize((bool?)options["agentEnabled"]==true?"API key (saved locally)":"API key (session)")+" / "+localize("Speech key (session)"));
+                Label(localize("API key (saved locally)")+" / "+localize("Speech key (session)"));
                 edits["key"]=Control("EDIT","",0x10080,14,y,232,28);edits["speechKey"]=Control("EDIT","",0x10080,258,y,232,28);y+=36;
                 foreach(string secret in new[]{"key","speechKey"})SendMessageW(edits[secret],0xcc,(IntPtr)0x25cf,IntPtr.Zero);
                 Label(localize("Speech")+" (0 / 1 / 2)");Edit("voice",((int?)options["voice"]??0).ToString());
