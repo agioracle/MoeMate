@@ -1,0 +1,11 @@
+{
+  "name": "com.moemate.motion",
+  "version": "1.0.0",
+  "displayName": "MoeMate Motion",
+  "unity": "6000.3",
+  "license": "MIT",
+  "dependencies": {
+    "com.moemate.core": "1.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  }
+}

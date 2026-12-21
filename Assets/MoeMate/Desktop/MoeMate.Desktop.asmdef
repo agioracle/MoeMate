@@ -1,0 +1,11 @@
+{
+  "name": "MoeMate.Desktop",
+  "references": [
+    "MoeMate.Core",
+    "Unity.InputSystem",
+    "MoeMate.Storage",
+    "MoeMate.Application",
+    "MoeMate.UnityHost",
+    "MoeMate.Motion"
+  ]
+}

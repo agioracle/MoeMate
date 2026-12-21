@@ -1,0 +1,15 @@
+{
+  "name": "MoeMate.PlayTests",
+  "references": [
+    "MoeMate.Core",
+    "MoeMate.Vrm",
+    "MoeMate.Application",
+    "MoeMate.UnityHost",
+    "MoeMate.Model3",
+    "MoeMate.Model3.Unity",
+    "MoeMate.Motion"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

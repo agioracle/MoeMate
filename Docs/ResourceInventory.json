@@ -1,0 +1,110 @@
+{
+  "scope": "Distributed resources; user-imported content is not included.",
+  "resources": [
+    {
+      "path": "Assets/Plugins/macOS/MoeDesktop.bundle/Contents/Resources/Orbit.png",
+      "sha256": "cc467ad484cab3b7c784f235fb2e7f1aae20371bc80a3aede92d45d3f491cec8",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Original Orbit model preview"
+    },
+    {
+      "path": "Assets/StreamingAssets/Orbit.vrm",
+      "sha256": "9c29ea7935808420e3004848c7b13c74068263694b14222b24bea6f8671878fc",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Tools/mascot.py"
+    },
+    {
+      "path": "Assets/StreamingAssets/Puff.moe2d",
+      "sha256": "03b5ab3802e95520ce777ec61a84ef60522e6ac2c5e6c0877e1977078517ac95",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Original procedural 2D sample"
+    },
+    {
+      "path": "Native/macOS/Orbit.png",
+      "sha256": "cc467ad484cab3b7c784f235fb2e7f1aae20371bc80a3aede92d45d3f491cec8",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Original Orbit model preview"
+    },
+    {
+      "path": "Samples/Characters/OrbitClassic.vrm",
+      "sha256": "9cb143020e9c9602898aebad5af6380330bd510cdebfcdac115a650e2f790382",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Tools/character-samples.py"
+    },
+    {
+      "path": "Samples/Clothing/Capelet.glb",
+      "sha256": "cc439607c758340afc950deb6029725a3b7be94a6a0baf0af5a4b47de19a95e9",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Tools/garment.py"
+    },
+    {
+      "path": "Samples/Minimal/StreamingAssets/Puff.moe2d",
+      "sha256": "03b5ab3802e95520ce777ec61a84ef60522e6ac2c5e6c0877e1977078517ac95",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Original procedural 2D sample"
+    },
+    {
+      "path": "Samples/Motions/Curious.vrma",
+      "sha256": "f62b94af7bcf92b052368070e12b79950b499fe5924cfa48f8f42abfb3a0310a",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Tools/motion-samples.py"
+    },
+    {
+      "path": "Samples/Motions/Doze.vrma",
+      "sha256": "d45ff0f6d9638cbd4aa279d4ab1b7b127f1371777724bf3458e60fa43033319f",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Tools/motion-samples.py"
+    },
+    {
+      "path": "Samples/Motions/Greeting.vrma",
+      "sha256": "063dc24048aaf3e13cba980422d69ccc58f4fef92529a03e4083cfe52427835a",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Tools/motion-samples.py"
+    },
+    {
+      "path": "Samples/Motions/Stroll.vrma",
+      "sha256": "c9e5228e84d52090876ba56a0e0bf663fa4a8251bc6b4780bfbf7c448f5268d4",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Tools/motion-samples.py"
+    },
+    {
+      "path": "Samples/Props/BerryRing.glb",
+      "sha256": "55c373182f43ab26e2a8db4c82cd43c24eaf9b3b232d810b880434a192b651da",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Tools/prop-sample.py"
+    },
+    {
+      "path": "ThirdParty/com.vrmc.gltf-0.128.3.tgz",
+      "sha256": "f0bde14fafa495dd63d1882a5c45866b7c182bf918517b313e42ad52e8aebabb",
+      "origin": "upstream-package",
+      "license": "MIT",
+      "source": "https://package.openupm.com/com.vrmc.gltf"
+    },
+    {
+      "path": "ThirdParty/com.vrmc.vrm-0.128.3.tgz",
+      "sha256": "b29d0f858e8f7c2d7c564a6946b1e32058e52eee1f51a8e4fa6d08a1ba38ee34",
+      "origin": "upstream-package",
+      "license": "MIT",
+      "source": "https://package.openupm.com/com.vrmc.vrm"
+    },
+    {
+      "path": "Docs/Images/Characters.png",
+      "sha256": "ffb2280641b2a9ce420a052a8f2cf43204517bd18651c8ea315444c80d8bfb9d",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Standalone rendering of original Orbit, Orbit Classic and Puff samples"
+    }
+  ]
+}

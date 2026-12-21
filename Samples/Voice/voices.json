@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "rules": [
+    {"trigger":"hello","file":"hello.wav"},
+    {"trigger":"head","file":"head1.wav","weight":3,"cooldown":2},
+    {"trigger":"head","file":"head2.wav","weight":1,"state":"Idle"},
+    {"trigger":"head","file":"soft.wav","layer":true,"volume":0.3},
+    {"trigger":"alarm","file":"reminder.wav","volume":0.5},
+    {"trigger":"bubbleOpen","file":"soft.wav","volume":0.4},
+    {"trigger":"menuButton","file":"soft.wav","cooldown":0.2,"volume":0.2}
+  ]
+}

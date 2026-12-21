@@ -1,0 +1,10 @@
+{
+  "name": "MoeMate.Vrm.Unity",
+  "references": [
+    "MoeMate.Vrm",
+    "MoeMate.Core",
+    "MoeMate.Application",
+    "MoeMate.UnityHost",
+    "MoeMate.Motion"
+  ]
+}

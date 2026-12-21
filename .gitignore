@@ -1,0 +1,32 @@
+# Unity-generated data
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/UserSettings/
+/MemoryCaptures/
+/Recordings/
+# Local output and diagnostic evidence
+/Builds/
+/Evidence/
+*.csproj
+*.sln
+*.slnx
+*.pidb
+*.user
+*.suo
+*.opendb
+*.VC.db
+# Python and operating system files
+**/__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+# Credentials and personal machine configuration
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.key
+*.mobileprovision

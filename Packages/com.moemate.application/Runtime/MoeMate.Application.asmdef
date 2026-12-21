@@ -1,0 +1,7 @@
+{
+  "name": "MoeMate.Application",
+  "references": [
+    "MoeMate.Core"
+  ],
+  "noEngineReferences": true
+}

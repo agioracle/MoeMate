@@ -1,0 +1,8 @@
+{
+  "name": "MoeMate.UnityHost",
+  "references": [
+    "MoeMate.Core",
+    "MoeMate.Application"
+  ],
+  "noEngineReferences": false
+}

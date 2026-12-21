@@ -1,0 +1,17 @@
+{
+  "name": "com.moemate.vrm",
+  "version": "1.0.0",
+  "displayName": "MoeMate Vrm",
+  "unity": "6000.3",
+  "dependencies": {
+    "com.moemate.core": "1.0.0",
+    "com.vrmc.vrm": "0.128.3",
+    "com.vrmc.gltf": "0.128.3",
+    "com.unity.nuget.newtonsoft-json": "3.2.2",
+    "com.unity.timeline": "1.8.13",
+    "com.moemate.unityhost": "1.0.0",
+    "com.moemate.application": "1.0.0",
+    "com.moemate.motion": "1.0.0"
+  },
+  "license": "MIT"
+}

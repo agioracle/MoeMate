@@ -1,0 +1,499 @@
+Character|角色|角色|キャラクター|캐릭터|Figur|Personaje|Personnage|Postać|Персонаж|Karakter|Персонаж|Кейіпкер
+Motions|动作|動作|モーション|동작|Bewegungen|Movimientos|Mouvements|Ruchy|Движения|Hareketler|Рухи|Қимылдар
+Cake|蛋糕|蛋糕|ケーキ|케이크|Kuchen|Pastel|Gâteau|Ciasto|Торт|Pasta|Торт|Торт
+Ball|球|球|ボール|공|Ball|Pelota|Balle|Piłka|Мяч|Top|М’яч|Доп
+Sleep|睡眠|睡眠|眠る|수면|Schlafen|Dormir|Dormir|Sen|Сон|Uyku|Сон|Ұйқы
+Large view|大屏模式|大螢幕模式|大画面|큰 화면|Großansicht|Vista ampliada|Grand écran|Duży widok|Большой экран|Büyük ekran|Великий екран|Үлкен экран
+Reminders|提醒|提醒|リマインダー|알림|Erinnerungen|Recordatorios|Rappels|Przypomnienia|Напоминания|Anımsatıcılar|Нагадування|Еске салу
+Parameters|跟随与大小|參數調整|パラメータ|매개변수|Parameter|Parámetros|Paramètres|Parametry|Параметры|Parametreler|Параметри|Параметрлер
+Head|头部跟随|頭部|頭|머리|Kopf|Cabeza|Tête|Głowa|Голова|Baş|Голова|Бас
+Eyes|视线跟随|眼睛|目|눈|Augen|Ojos|Yeux|Oczy|Глаза|Gözler|Очі|Көздер
+Spine|身体跟随|脊椎|背骨|척추|Wirbelsäule|Columna|Dos|Kręgosłup|Позвоночник|Omurga|Хребет|Омыртқа
+Size|角色大小|大小|サイズ|크기|Größe|Tamaño|Taille|Rozmiar|Размер|Boyut|Розмір|Өлшем
+Transition|过渡时间|過渡時間|遷移時間|전환 시간|Übergang|Transición|Transition|Przejście|Переход|Geçiş|Перехід|Ауысу
+Save|保存|儲存|保存|저장|Sichern|Guardar|Sauver|Zapisz|Запись|Kaydet|Запис|Сақтау
+Use|应用|套用|適用|적용|Laden|Usar|Charger|Użyj|Взять|Kullan|Вжити|Ашу
+Quick start|使用教程|使用教學|使い方|사용법|Einstieg|Guía rápida|Démarrage rapide|Pierwsze kroki|Быстрый старт|Hızlı başlangıç|Швидкий старт|Жылдам бастау
+Menu|菜单|選單|メニュー|메뉴|Menü|Menú|Menu|Menu|Меню|Menü|Меню|Мәзір
+Quick actions|快捷操作|快速操作|クイック操作|빠른 작업|Schnellzugriff|Acciones rápidas|Actions rapides|Szybkie akcje|Быстрые действия|Hızlı işlemler|Швидкі дії|Жылдам әрекеттер
+Language|语言|語言|言語|언어|Sprache|Idioma|Langue|Język|Язык|Dil|Мова|Тіл
+Theme|主题色|主題色|テーマ色|테마 색상|Akzentfarbe|Color|Couleur|Kolor|Цвет|Renk|Колір|Түс
+Large text|放大界面文字|大字體|文字を拡大|큰 글자|Große Schrift|Texto grande|Grand texte|Duży tekst|Крупный текст|Büyük metin|Великий текст|Ірі қаріп
+Indigo|靛蓝|靛藍|藍色|남색|Indigo|Índigo|Indigo|Indygo|Индиго|Çivit|Індиго|Индиго
+Teal|青绿|青綠|青緑|청록색|Petrol|Verde azulado|Sarcelle|Turkus|Бирюза|Turkuaz|Бірюза|Көгілдір
+Orange|橙色|橙色|オレンジ|주황색|Orange|Naranja|Orange|Pomarańczowy|Оранжевый|Turuncu|Помаранчевий|Қызғылт сары
+Feed|喂食|餵食|食べさせる|먹이기|Füttern|Alimentar|Nourrir|Nakarm|Кормить|Besle|Годувати|Тамақ беру
+Play|玩耍|玩耍|遊ぶ|놀기|Spielen|Jugar|Jouer|Zabawa|Играть|Oyna|Грати|Ойнау
+Exit|退出|離開|終了|종료|Beenden|Salir|Quitter|Wyjdź|Выход|Çıkış|Вихід|Шығу
+Import|导入|匯入|読み込み|가져오기|Importieren|Importar|Importer|Importuj|Импорт|İçe aktar|Імпорт|Импорт
+Pet|抚摸|撫摸|なでる|쓰다듬기|Streicheln|Acariciar|Caresser|Pogłaszcz|Погладить|Okşa|Погладити|Сипау
+hold hands|牵手|牽手|手をつなぐ|손잡기|Hand halten|Dar la mano|Tenir la main|Trzymaj za rękę|Взять за руку|El tut|Взяти за руку|Қол ұстасу
+Personality|性格|性格|性格|성격|Charakter|Personalidad|Personnalité|Osobowość|Характер|Kişilik|Характер|Мінез
+Balanced|均衡|均衡|標準|균형|Ausgeglichen|Equilibrado|Équilibré|Zrównoważona|Спокойный|Dengeli|Урівноважений|Байсалды
+Playful|活泼|活潑|活発|활발함|Verspielt|Juguetón|Joueur|Figlarna|Игривый|Oyuncu|Грайливий|Ойынқұмар
+Quiet|安静|安靜|物静か|차분함|Ruhig|Tranquilo|Calme|Cicha|Тихий|Sessiz|Тихий|Тыныш
+Shy|害羞|害羞|恥ずかしがり|수줍음|Schüchtern|Tímido|Timide|Nieśmiała|Застенчивый|Utangaç|Сором’язливий|Ұялшақ
+Bond|亲密度|親密度|親密度|친밀도|Bindung|Vínculo|Lien|Więź|Близость|Bağ|Зв’язок|Жақындық
+Fullness|饱腹度|飽足度|満腹度|포만감|Sättigung|Saciedad|Satiété|Sytość|Сытость|Tokluk|Ситість|Тоқтық
+Calm|平静|平靜|穏やか|평온|Ruhig|Sereno|Calme|Spokój|Покой|Sakin|Спокій|Тыныш
+Curious|好奇|好奇|興味津々|호기심|Neugierig|Curioso|Curieux|Ciekawość|Интерес|Meraklı|Цікавість|Қызығу
+Happy|开心|開心|嬉しい|기쁨|Froh|Feliz|Heureux|Radość|Радость|Mutlu|Радість|Қуаныш
+Bashful|害羞中|害羞中|照れ|부끄러움|Verlegen|Cortado|Gêné|Wstyd|Смущение|Mahcup|Ніяковість|Ұялу
+Drowsy|困倦|睏倦|眠い|졸림|Müde|Somnoliento|Fatigué|Senność|Сонливость|Uykulu|Сонливість|Ұйқылы
+Asleep|熟睡|熟睡|睡眠中|자는 중|Schläft|Dormido|Endormi|Śpi|Спит|Uyuyor|Спить|Ұйықтап жатыр
+Active FPS limit|活动时帧率上限|活動影格率上限|最大 FPS|최대 FPS|FPS-Limit|Límite de FPS|Limite IPS|Limit FPS|Лимит FPS|FPS sınırı|Межа FPS|FPS шегі
+Look around, stretch and yawn|待机时环顾、伸展和打哈欠|環顧、伸展和打呵欠|見回す・伸び・あくび|둘러보기, 기지개, 하품|Umsehen, Strecken und Gähnen|Mirar, estirarse y bostezar|Regarder, s’étirer et bâiller|Rozglądanie, przeciąganie i ziewanie|Осмотр, разминка и зевота|Etrafa bak, gerin ve esne|Огляд, розминка й позіхання|Қарау, керілу және есінеу
+Automatic expressions|自动表情|自動表情|自動表情|자동 표정|Automatische Mimik|Expresiones automáticas|Expressions automatiques|Automatyczna mimika|Автомимика|Otomatik mimikler|Автоматична міміка|Автоматты мимика
+Wander|自主行走|自動漫步|散歩|산책|Herumlaufen|Pasear|Se promener|Spacer|Прогулки|Dolaş|Прогулянки|Серуен
+Find a nearby window|自动寻找窗口坐下|尋找附近視窗|近くのウィンドウを探す|근처 창 찾기|Fenster in der Nähe suchen|Buscar ventana cercana|Chercher une fenêtre proche|Znajdź pobliskie okno|Искать окно рядом|Yakın pencere bul|Шукати вікно поруч|Жақын терезені табу
+Night rest   23:00 – 07:00|夜间休息 (23:00–07:00)|夜間休息 23–07|夜間休息 23–07|야간 휴식 23–07|Nachtruhe 23–07|Descanso nocturno 23–07|Repos de nuit 23–07|Cisza nocna 23–07|Ночной отдых 23–07|Gece uykusu 23–07|Нічний відпочинок 23–07|Түнгі демалыс 23–07
+Use custom GLB as a toy|把道具当作玩具|將 GLB 當玩具|GLB をおもちゃにする|GLB를 장난감으로 사용|GLB als Spielzeug|Usar GLB como juguete|GLB comme jouet|GLB jako zabawka|GLB как игрушка|GLB oyuncak olsun|GLB як іграшка|GLB ойыншық ретінде
+Expressions|表情|表情|表情|표정|Mimik|Expresiones|Expressions|Mimika|Мимика|Mimikler|Міміка|Мимика
+Motion library|动作库|動作庫|モーション一覧|동작 목록|Bewegungsbibliothek|Biblioteca de movimientos|Bibliothèque de mouvements|Biblioteka ruchów|Библиотека движений|Hareket kitaplığı|Бібліотека рухів|Қимылдар жинағы
+Idle|待机|待機|待機|대기|Ruhe|Reposo|Repos|Bezruch|Покой|Bekleme|Спокій|Күту
+Drag|拖动|拖曳|ドラッグ|드래그|Ziehen|Arrastrar|Glisser|Przeciągnij|Перенос|Sürükle|Перенос|Сүйреу
+Seat|坐窗|坐窗|座る|앉기|Sitzen|Sentarse|Assis|Siad|Сидение|Oturma|Сидіння|Отыру
+Walk|行走|行走|歩く|걷기|Gehen|Caminar|Marche|Chód|Ходьба|Yürüme|Ходьба|Жүру
+Drag rows to reorder within each group|拖动行可在组内排序|拖曳列調整群組順序|ドラッグでグループ内を並べ替え|그룹 안에서 끌어 순서 변경|Zeilen in der Gruppe ziehen|Arrastra para ordenar el grupo|Glisser pour trier le groupe|Przeciągnij w obrębie grupy|Меняйте порядок внутри группы|Grupta sıralamak için sürükle|Перетягніть у межах групи|Топта ретін өзгерту үшін сүйреңіз
+Group|动作场景|群組|グループ|그룹|Gruppe|Grupo|Groupe|Grupa|Группа|Grup|Група|Топ
+Motion|动作|動作|動作|동작|Bewegung|Movimiento|Mouvement|Ruch|Движение|Hareket|Рух|Қимыл
+Weight|抽取权重|權重|重み|가중치|Gewicht|Peso|Poids|Waga|Вес|Ağırlık|Вага|Салмақ
+Status|状态|狀態|状態|상태|Status|Estado|État|Stan|Статус|Durum|Стан|Күй
+On|开|開|オン|켜짐|An|Sí|Oui|Wł.|Вкл.|Açık|Увімк.|Қосулы
+Off|关|關|オフ|꺼짐|Aus|No|Non|Wył.|Выкл.|Kapalı|Вимк.|Өшіру
+Missing|缺失|遺失|不明|없음|Fehlt|Falta|Absent|Brak|Нет|Eksik|Немає|Жоқ
+Full body|全身|全身|全身|전신|Ganzkörper|Cuerpo entero|Corps entier|Całe ciało|Всё тело|Tüm vücut|Усе тіло|Бүкіл дене
+Upper body|上半身|上半身|上半身|상체|Oberkörper|Torso|Haut du corps|Góra ciała|Верх тела|Üst gövde|Верх тіла|Жоғарғы бөлік
+Lower body|下半身|下半身|下半身|하체|Unterkörper|Parte inferior|Bas du corps|Dół ciała|Низ тела|Alt gövde|Низ тіла|Төменгі бөлік
+Face only|仅面部|僅臉部|顔のみ|얼굴만|Nur Gesicht|Solo cara|Visage seul|Tylko twarz|Только лицо|Sadece yüz|Лише обличчя|Тек бет
+Loop|循环|循環|ループ|반복|Schleife|Bucle|Boucle|Pętla|Цикл|Döngü|Цикл|Цикл
+Play next|连续播放|接續播放|次を再生|다음 재생|Weiter|Siguiente|Suivant|Następny|Далее|Sıradaki|Наступний|Келесі
+Preview once|预览一次|預覽一次|プレビュー|미리 보기|Vorschau|Vista previa|Aperçu|Podgląd|Просмотр|Önizle|Перегляд|Алдын ала көру
+Stop|停止|停止|停止|정지|Stopp|Parar|Arrêt|Stop|Стоп|Durdur|Стоп|Тоқтату
+Enable|启用|啟用|有効化|활성화|Aktivieren|Activar|Activer|Włącz|Включить|Aç|Увімкнути|Қосу
+Disable|停用|停用|無効化|비활성화|Deaktivieren|Desactivar|Désactiver|Wyłącz|Отключить|Kapat|Вимкнути|Өшіру
+Remove|移除|移除|削除|제거|Entfernen|Quitar|Retirer|Usuń|Удалить|Kaldır|Вилучити|Жою
+Countdown|倒计时|倒數計時|タイマー|타이머|Countdown|Cuenta atrás|Minuteur|Odliczanie|Таймер|Geri sayım|Таймер|Кері санақ
+Start|开始|開始|開始|시작|Start|Iniciar|Démarrer|Start|Старт|Başlat|Старт|Бастау
+Cancel|取消|取消|取消|취소|Abbrechen|Cancelar|Annuler|Anuluj|Отмена|İptal|Скасувати|Бас тарту
+Weekly reminder|每周提醒|每週提醒|毎週の通知|주간 알림|Wöchentliche Erinnerung|Aviso semanal|Rappel hebdomadaire|Co tydzień|По дням недели|Haftalık hatırlatma|Щотижневе нагадування|Апталық еске салу
+Apply|应用|套用|適用|적용|Anwenden|Aplicar|Appliquer|Zastosuj|Применить|Uygula|Прийняти|Қолдану
+Mo|一|一|月|월|Mo|Lu|Lu|Pn|Пн|Pt|Пн|Дс
+Tu|二|二|火|화|Di|Ma|Ma|Wt|Вт|Sa|Вт|Сс
+We|三|三|水|수|Mi|Mi|Me|Śr|Ср|Ça|Ср|Ср
+Th|四|四|木|목|Do|Ju|Je|Cz|Чт|Pe|Чт|Бс
+Fr|五|五|金|금|Fr|Vi|Ve|Pt|Пт|Cu|Пт|Жм
+Sa|六|六|土|토|Sa|Sá|Sa|So|Сб|Ct|Сб|Сн
+Su|日|日|日|일|So|Do|Di|Nd|Вс|Pz|Нд|Жс
+Occasional messages|偶尔主动说话|隨機氣泡|ランダムな一言|무작위 메시지|Zufällige Nachrichten|Mensajes aleatorios|Messages aléatoires|Losowe wiadomości|Случайные реплики|Rastgele iletiler|Випадкові репліки|Кездейсоқ хабарлар
+Show message|显示气泡|顯示氣泡|一言を表示|메시지 보기|Nachricht zeigen|Mostrar mensaje|Afficher un message|Pokaż wiadomość|Показать реплику|İletiyi göster|Показати репліку|Хабар көрсету
+Dismiss reminder|关闭提醒|關閉提醒|通知を消す|알림 닫기|Erinnerung schließen|Cerrar aviso|Fermer le rappel|Zamknij przypomnienie|Закрыть напоминание|Uyarıyı kapat|Закрити нагадування|Еске салуды жабу
+Reminder|提醒时间到了|提醒時間到了|お知らせ|알림|Erinnerung|Recordatorio|Rappel|Przypomnienie|Напоминание|Hatırlatma|Нагадування|Еске салу
+Dismiss|关闭|關閉|閉じる|닫기|Schließen|Cerrar|Fermer|Zamknij|Закрыть|Kapat|Закрити|Жабу
+Timer finished|倒计时结束|倒數結束|時間です|시간 종료|Zeit ist um|Tiempo agotado|Temps écoulé|Czas minął|Время вышло|Süre doldu|Час вийшов|Уақыт бітті
+Reminder and timer|提醒和倒计时已到|提醒與倒數已到|通知とタイマー|알림 및 타이머|Erinnerung und Timer|Aviso y temporizador|Rappel et minuteur|Alarm i minutnik|Звонок и таймер|Uyarı ve sayaç|Сигнал і таймер|Ескерту мен таймер
+Screen saver|自动屏保|自動螢幕保護|スクリーンセーバー|화면 보호기|Bildschirmschoner|Salvapantallas|Écran de veille|Wygaszacz|Заставка|Ekran koruyucu|Заставка|Экран сақтағыш
+Model details|模型详情|模型資訊|モデル情報|모델 정보|Modelldetails|Detalles del modelo|Détails du modèle|Dane modelu|О модели|Model bilgisi|Про модель|Модель туралы
+Characters|角色库|角色庫|キャラクター一覧|캐릭터 목록|Figuren|Personajes|Personnages|Postacie|Персонажи|Karakterler|Персонажі|Кейіпкерлер
+Random on launch|启动时随机选择角色|啟動時隨機選取|起動時にランダム選択|시작 시 무작위 선택|Zufällig beim Start|Aleatorio al iniciar|Aléatoire au démarrage|Losowo przy starcie|Случайно при запуске|Başlarken rastgele|Випадково при запуску|Іске қосқанда кездейсоқ
+Remove from library|从角色库移除|從角色庫移除|一覧から削除|목록에서 제거|Aus Bibliothek entfernen|Quitar de la biblioteca|Retirer de la bibliothèque|Usuń z biblioteki|Убрать из библиотеки|Kitaplıktan kaldır|Вилучити з бібліотеки|Жинақтан жою
+Edit sliders…|调整表情|調整滑桿…|スライダー調整…|슬라이더 조정…|Regler bearbeiten…|Ajustar valores…|Régler les curseurs…|Suwaki…|Ползунки…|Sürgüler…|Повзунки…|Жүгірткілер…
+Save current mix|保存当前组合|儲存目前組合|現在の組み合わせを保存|현재 조합 저장|Mischung speichern|Guardar mezcla|Enregistrer le mélange|Zapisz zestaw|Сохранить набор|Karışımı kaydet|Зберегти набір|Жинақты сақтау
+Preset|预设方案|預設|プリセット|프리셋|Vorgabe|Ajuste|Préréglage|Zestaw|Набор|Ön ayar|Набір|Үлгі
+Reset expressions|重置表情|重設表情|表情をリセット|표정 초기화|Mimik zurücksetzen|Restablecer expresiones|Réinitialiser les expressions|Resetuj mimikę|Сбросить мимику|Mimikleri sıfırla|Скинути міміку|Мимиканы қалпына келтіру
+Character settings…|性格与日常行为|角色設定…|キャラクター設定…|캐릭터 설정…|Figur einstellen…|Ajustar personaje…|Régler le personnage…|Ustawienia postaci…|Настройки персонажа…|Karakter ayarları…|Параметри персонажа…|Кейіпкер баптаулары…
+Save transparent PNG|保存角色透明图|儲存透明 PNG|透過 PNG 保存|투명 PNG 저장|Transparentes PNG speichern|Guardar PNG transparente|Enregistrer un PNG transparent|Zapisz przezroczysty PNG|Сохранить прозрачный PNG|Şeffaf PNG kaydet|Зберегти прозорий PNG|Мөлдір PNG сақтау
+Open captures folder|打开截图文件夹|開啟截圖資料夾|保存先を開く|저장 폴더 열기|Bildordner öffnen|Abrir carpeta de capturas|Ouvrir le dossier des captures|Otwórz folder zdjęć|Открыть папку снимков|Resim klasörünü aç|Відкрити теку знімків|Суреттер қалтасын ашу
+Reminders & messages…|闹钟与气泡|提醒與氣泡…|通知とメッセージ…|알림 및 메시지…|Erinnerungen und Nachrichten…|Avisos y mensajes…|Rappels et messages…|Przypomnienia i wiadomości…|Напоминания и сообщения…|Uyarılar ve iletiler…|Нагадування й повідомлення…|Еске салу және хабарлар…
+Food & toys|食物与玩具|食物與玩具|食べ物とおもちゃ|음식과 장난감|Essen und Spielzeug|Comida y juguetes|Repas et jouets|Jedzenie i zabawki|Еда и игрушки|Yiyecek ve oyuncak|Їжа та іграшки|Тағам мен ойыншықтар
+Berry smoothie|莓果奶昔|莓果奶昔|ベリースムージー|베리 스무디|Beeren-Smoothie|Batido de frutos rojos|Smoothie aux baies|Koktajl jagodowy|Ягодный смузи|Meyveli içecek|Ягідне смузі|Жидек сусыны
+Strawberry cake|草莓蛋糕|草莓蛋糕|いちごケーキ|딸기 케이크|Erdbeerkuchen|Pastel de fresa|Gâteau aux fraises|Ciasto truskawkowe|Клубничный торт|Çilekli pasta|Полуничний торт|Құлпынай торты
+Bouncy ball|弹力球|彈力球|スーパーボール|탱탱볼|Flummi|Pelota saltarina|Balle rebondissante|Piłeczka|Мячик|Zıpzıp top|М’ячик|Секіргіш доп
+Put away|收起|收起|しまう|치우기|Weglegen|Guardar|Ranger|Schowaj|Убрать|Kaldır|Сховати|Жинау
+Custom prop|自定义道具|自訂道具|カスタム小物|사용자 소품|Eigenes Objekt|Objeto propio|Objet personnalisé|Własny przedmiot|Свой предмет|Özel nesne|Власний предмет|Жеке зат
+Forget custom prop|移除道具引用|移除道具參照|小物の登録を解除|소품 연결 해제|Objekt vergessen|Olvidar objeto|Oublier l’objet|Zapomnij przedmiot|Забыть предмет|Nesneyi unut|Забути предмет|Затты ұмыту
+Actions|互动|互動|アクション|상호작용|Aktionen|Acciones|Actions|Akcje|Действия|Eylemler|Дії|Әрекеттер
+Next pose|下个姿势|下一姿勢|次のポーズ|다음 자세|Nächste Pose|Siguiente pose|Pose suivante|Kolejna poza|Следующая поза|Sonraki poz|Наступна поза|Келесі қалып
+Smile|微笑|微笑|笑顔|미소|Lächeln|Sonreír|Sourire|Uśmiech|Улыбка|Gülümse|Усмішка|Күлімдеу
+Walk left|向左走|向左走|左に歩く|왼쪽으로 걷기|Nach links gehen|Caminar a la izquierda|Marcher à gauche|Idź w lewo|Идти влево|Sola yürü|Іти ліворуч|Солға жүру
+Walk right|向右走|向右走|右に歩く|오른쪽으로 걷기|Nach rechts gehen|Caminar a la derecha|Marcher à droite|Idź w prawo|Идти вправо|Sağa yürü|Іти праворуч|Оңға жүру
+Wake|唤醒|喚醒|起こす|깨우기|Wecken|Despertar|Réveiller|Obudź|Разбудить|Uyandır|Розбудити|Ояту
+Manage motions…|导入与管理动作|管理動作…|モーション管理…|동작 관리…|Bewegungen verwalten…|Gestionar movimientos…|Gérer les mouvements…|Zarządzaj ruchami…|Управление движениями…|Hareketleri yönet…|Керування рухами…|Қимылдарды басқару…
+Playback order|播放顺序|播放順序|再生順|재생 순서|Reihenfolge|Orden de reproducción|Ordre de lecture|Kolejność|Порядок|Oynatma sırası|Порядок|Ойнату реті
+Sequential|顺序|依序|順番|순차|Der Reihe nach|En orden|Dans l’ordre|Po kolei|По порядку|Sırayla|За порядком|Ретімен
+Weighted|按权重|依權重|重み付き|가중치 적용|Gewichtet|Ponderado|Pondéré|Według wag|По весу|Ağırlıklı|За вагою|Салмақ бойынша
+Shuffle|随机洗牌|隨機播放|シャッフル|무작위|Zufällig|Aleatorio|Aléatoire|Losowo|Вразброс|Karışık|Навмання|Араластыру
+Move to first|移到首位|移到最前|先頭に移動|맨 앞으로|An den Anfang|Mover al inicio|Placer en tête|Na początek|В начало|Başa taşı|На початок|Басына жылжыту
+Reload files|重新加载文件|重新載入檔案|再読み込み|파일 새로고침|Dateien neu laden|Recargar archivos|Recharger les fichiers|Wczytaj ponownie|Перечитать файлы|Yeniden yükle|Перечитати файли|Қайта жүктеу
+Motion pools|按场景分配动作|動作池|モーション集|동작 모음|Bewegungsgruppen|Grupos de movimientos|Groupes de mouvements|Grupy ruchów|Группы движений|Hareket grupları|Групи рухів|Қимыл топтары
+Behavior|行为设置|行為|行動|행동|Verhalten|Comportamiento|Comportement|Zachowanie|Поведение|Davranış|Поведінка|Мінез-құлық
+Entrance bow|入场鞠躬|登場鞠躬|登場時のお辞儀|등장 인사|Begrüßung|Reverencia de entrada|Saluer à l’arrivée|Ukłon na powitanie|Поклон при входе|Girişte selamla|Уклін на початку|Иіліп сәлемдесу
+Masculine stance|男性站姿|男性站姿|男性の立ち姿|남성 자세|Männliche Haltung|Postura masculina|Posture masculine|Męska postawa|Мужская стойка|Erkeksi duruş|Чоловіча стійка|Ер адамның тұрысы
+Drag sway|拖动摇摆|拖曳搖擺|ドラッグ時の揺れ|드래그 흔들림|Schwingen beim Ziehen|Balanceo al arrastrar|Balancement au déplacement|Kołysanie przy przenoszeniu|Качание при переносе|Sürüklerken sallan|Хитання під час руху|Сүйрегенде тербелу
+Hair inertia|发丝惯性|髮絲慣性|髪の慣性|머리카락 관성|Haarträgheit|Inercia del pelo|Inertie des cheveux|Bezwładność włosów|Инерция волос|Saç ataleti|Інерція волосся|Шаш инерциясы
+Lock position|固定位置|固定位置|位置を固定|위치 고정|Position sperren|Fijar posición|Verrouiller la position|Zablokuj pozycję|Закрепить положение|Konumu kilitle|Зафіксувати позицію|Орнын бекіту
+Walk speed|行走速度|行走速度|歩行速度|걷기 속도|Gehgeschwindigkeit|Velocidad al caminar|Vitesse de marche|Prędkość chodu|Скорость ходьбы|Yürüme hızı|Швидкість ходьби|Жүру жылдамдығы
+Idle pose interval|待机切换间隔|待機切換間隔|待機ポーズの間隔|대기 자세 간격|Posenintervall|Intervalo de poses|Intervalle entre poses|Odstęp między pozami|Интервал поз|Poz aralığı|Інтервал поз|Қалып аралығы
+Auto sleep|闲置后睡觉|自動睡眠|自動睡眠|자동 수면|Automatisch schlafen|Sueño automático|Sommeil automatique|Automatyczny sen|Автосон|Otomatik uyku|Автосон|Автоматты ұйқы
+Track pointer|看向鼠标|跟隨滑鼠|ポインタを追う|포인터 따라가기|Zeiger folgen|Seguir el cursor|Suivre le pointeur|Śledź kursor|Следить за курсором|İmleci izle|Стежити за курсором|Меңзерді бақылау
+Always on top|总在最前|總是置頂|常に最前面|항상 위에|Immer im Vordergrund|Siempre encima|Toujours devant|Zawsze na wierzchu|Поверх окон|Her zaman üstte|Поверх вікон|Әрқашан үстінде
+Click through clear areas|点击空白处时穿透窗口|透明區域穿透|透明部分をクリック透過|투명 영역 클릭 통과|Klicks durch transparente Bereiche|Clic a través de zonas transparentes|Cliquer à travers les zones transparentes|Klikaj przez przezroczyste obszary|Пропускать клики через прозрачные области|Saydam alanda tıklamayı geçir|Пропускати клацання крізь прозорі ділянки|Мөлдір аймақтан шерту өткізу
+Snap to window|靠近窗口时吸附|吸附視窗|ウィンドウに吸着|창에 붙이기|Am Fenster einrasten|Ajustar a la ventana|Aligner sur la fenêtre|Przyciągaj do okna|Привязка к окну|Pencereye tuttur|Прив’язка до вікна|Терезеге бекіту
+Snap anchor|吸附位置|吸附錨點|吸着点|고정점|Ankerpunkt|Anclaje|Ancrage|Punkt zaczepienia|Точка привязки|Bağlantı noktası|Точка прив’язки|Бекіту нүктесі
+Top|上沿|上緣|上端|위|Oben|Arriba|Haut|Góra|Верх|Üst|Вгорі|Жоғары
+Bottom|下沿|下緣|下端|아래|Unten|Abajo|Bas|Dół|Низ|Alt|Внизу|Төмен
+Nearest|最近边缘|最近邊緣|最寄り|가까운 쪽|Nächster Rand|Más cercano|Le plus proche|Najbliższa|Ближайший край|En yakın|Найближчий край|Ең жақын
+Seat height|坐姿高度|坐姿高度|座る高さ|앉는 높이|Sitzhöhe|Altura del asiento|Hauteur d’assise|Wysokość siedzenia|Высота сиденья|Oturma yüksekliği|Висота сидіння|Отыру биіктігі
+Seat depth|坐下时前后位置|坐姿深度|座る深さ|앉는 깊이|Sitztiefe|Profundidad del asiento|Profondeur d’assise|Głębokość siedzenia|Глубина сиденья|Oturma derinliği|Глибина сидіння|Отыру тереңдігі
+Hide / Show|隐藏 / 显示|隱藏 / 顯示|隠す / 表示|숨기기 / 보기|Ausblenden / Anzeigen|Ocultar / Mostrar|Masquer / Afficher|Ukryj / Pokaż|Скрыть / Показать|Gizle / Göster|Сховати / Показати|Жасыру / Көрсету
+Return to main screen|移回主屏幕|移回主螢幕|メイン画面に戻す|기본 화면으로|Zurück zum Hauptbildschirm|Volver a la pantalla principal|Retour à l’écran principal|Wróć na ekran główny|Вернуть на главный экран|Ana ekrana dön|Повернути на головний екран|Негізгі экранға қайту
+Hide while using this app|使用此应用时隐藏|使用此程式時隱藏|このアプリ使用中は隠す|이 앱 사용 중 숨기기|Bei dieser App ausblenden|Ocultar al usar esta app|Masquer avec cette app|Ukryj przy użyciu tej aplikacji|Скрывать в этом приложении|Bu uygulamada gizle|Ховати в цій програмі|Осы қолданбада жасыру
+Clear hidden-app rules|清除隐藏规则|清除隱藏規則|非表示ルールを消去|숨김 규칙 지우기|Ausblendregeln löschen|Borrar reglas de ocultación|Effacer les règles de masquage|Usuń reguły ukrywania|Сброс правил скрытия|Gizleme kurallarını sil|Очистити правила приховування|Жасыру ережелерін тазалау
+Open at login|开机登录时启动|登入時啟動|ログイン時に起動|로그인 시 실행|Bei Anmeldung öffnen|Abrir al iniciar sesión|Ouvrir à la connexion|Uruchom po zalogowaniu|Запуск при входе|Girişte aç|Запуск при вході|Кіргенде ашу
+Quit MoeMate|退出 MoeMate|結束 MoeMate|MoeMate を終了|MoeMate 종료|MoeMate beenden|Salir de MoeMate|Quitter MoeMate|Zamknij MoeMate|Выйти из MoeMate|MoeMate’ten çık|Вийти з MoeMate|MoeMate қолданбасынан шығу
+Portrait saved|截图已保存|截圖已儲存|保存しました|사진 저장됨|Bild gespeichert|Imagen guardada|Image enregistrée|Zdjęcie zapisane|Снимок сохранён|Resim kaydedildi|Знімок збережено|Сурет сақталды
+I'm here with you.|我在这儿，陪着你。|我在這裡陪你。|そばにいるよ。|곁에 있을게요.|Ich bin bei dir.|Estoy contigo.|Je suis là.|Jestem przy tobie.|Я рядом.|Yanındayım.|Я поруч.|Мен қасыңдамын.
+Getting sleepy…|有点困了……|有點睏了……|眠くなってきた…|졸려요…|Ich werde müde…|Tengo sueño…|J’ai sommeil…|Robię się senny…|Хочется спать…|Uykum geldi…|Хочеться спати…|Ұйқым келді…
+Want to play catch?|要一起玩球吗？|一起玩球嗎？|キャッチボールしよう？|공놀이 할까요?|Spielen wir Ball?|¿Jugamos a la pelota?|On joue à la balle ?|Pogramy w piłkę?|Поиграем в мяч?|Top oynayalım mı?|Пограємо в м’яч?|Доп ойнаймыз ба?
+How is your day going?|今天过得怎么样？|今天過得怎麼樣？|今日はどう？|오늘 어때요?|Wie läuft dein Tag?|¿Qué tal el día?|Ça va aujourd’hui ?|Jak mija dzień?|Как проходит день?|Günün nasıl geçiyor?|Як минає день?|Күнің қалай өтіп жатыр?
+A nice spot to sit.|这里坐着真舒服。|這裡坐著真舒服。|ここは座り心地がいいね。|여기 편하네요.|Hier sitzt es sich gut.|Aquí se está bien.|On est bien ici.|Wygodnie tu.|Тут уютно.|Burası rahat.|Тут зручно.|Мұнда жайлы.
+Catch!|接住！|接住！|ほら！|받아요!|Fang!|¡Atrapa!|Attrape !|Łap!|Лови!|Yakala!|Лови!|Ұста!
+That was delicious!|好好吃！|好好吃！|おいしかった！|맛있어요!|Das war lecker!|¡Qué rico!|Quel délice !|Pycha!|Вкусно!|Çok lezzetli!|Смачно!|Дәмді екен!
+That feels nice!|好舒服呀！|好舒服呀！|気持ちいい！|기분 좋아요!|Das tut gut!|¡Qué bien!|Ça fait du bien !|Jak miło!|Как приятно!|Çok güzel!|Як приємно!|Қандай жақсы!
+Hold my hand?|一起牵手吧。|一起牽手吧。|手をつなごう？|손잡을까요?|Gibst du mir die Hand?|¿Me das la mano?|Tu me donnes la main ?|Podasz mi rękę?|Возьмёмся за руки?|Elimi tutar mısın?|Візьмемось за руки?|Қол ұстасайық па?
+Built in|内置|內建|内蔵|기본|Integriert|Integrado|Intégré|Wbudowany|Встроенный|Yerleşik|Вбудований|Кіріктірілген
+Motion pools ready|动作池已就绪|動作池已就緒|準備完了|동작 준비됨|Bewegungen bereit|Movimientos listos|Mouvements prêts|Ruchy gotowe|Движения готовы|Hareketler hazır|Рухи готові|Қимылдар дайын
+Drag to move · Right-click for menu|拖动移动，右键打开菜单|拖曳移動，右鍵開啟選單|ドラッグで移動・右クリックでメニュー|드래그로 이동 · 우클릭 메뉴|Ziehen zum Bewegen · Rechtsklick fürs Menü|Arrastra para mover · Clic derecho para el menú|Glisser pour déplacer · Clic droit pour le menu|Przeciągnij · Prawy przycisk otwiera menu|Перетащите · Правая кнопка открывает меню|Taşımak için sürükle · Sağ tıkla menüyü aç|Перетягніть · Права кнопка відкриває меню|Жылжыту үшін сүйреңіз · Оң жақ батырма — мәзір
+Ready|就绪|就緒|準備完了|준비됨|Bereit|Listo|Prêt|Gotowe|Готово|Hazır|Готово|Дайын
+Drag to move|拖动移动|拖曳移動|ドラッグで移動|드래그로 이동|Zum Bewegen ziehen|Arrastra para mover|Glisser pour déplacer|Przeciągnij|Перетащите|Sürükleyerek taşı|Перетягніть|Сүйреп жылжытыңыз
+Bring food to the face|把食物移到嘴边|將食物移到嘴邊|顔に食べ物を近づけて|음식을 입 가까이 옮기세요|Essen zum Mund führen|Acerca la comida a la boca|Approcher du visage|Zbliż jedzenie do ust|Поднесите еду ко рту|Yemeği ağza yaklaştır|Піднесіть їжу до рота|Тамақты ауызға жақындатыңыз
+Touch the ball to bounce|点击投球|點一下投球|クリックで投げる|클릭해서 던지기|Klicken zum Werfen|Haz clic para lanzar|Cliquer pour lancer|Kliknij, by rzucić|Нажмите для броска|Atmak için tıkla|Клацніть для кидка|Лақтыру үшін басыңыз
+Hold head or hand · I to move|按住头或手，按 I 恢复拖动|按住頭或手，按 I 恢復拖曳|頭や手を押す・I で移動|머리나 손 누르기 · I로 이동|Kopf oder Hand halten · I zum Bewegen|Sujeta cabeza o mano · I para mover|Tenir tête ou main · I pour déplacer|Przytrzymaj głowę lub rękę · I przenosi|Удерживайте голову или руку · I для переноса|Başı veya eli tut · I ile taşı|Утримуйте голову або руку · I для переносу|Бас не қолды ұстаңыз · I жылжытады
+Loading model…|正在加载模型…|正在載入模型…|モデル読み込み中…|모델 로딩 중…|Modell wird geladen…|Cargando modelo…|Chargement du modèle…|Wczytywanie modelu…|Загрузка модели…|Model yükleniyor…|Завантаження моделі…|Модель жүктелуде…
+Loading prop…|正在加载道具…|正在載入道具…|小物を読み込み中…|소품 로딩 중…|Objekt wird geladen…|Cargando objeto…|Chargement de l’objet…|Wczytywanie przedmiotu…|Загрузка предмета…|Nesne yükleniyor…|Завантаження предмета…|Зат жүктелуде…
+Full · try again later|吃饱了，稍后再试|吃飽了，稍後再試|満腹です|배불러요|Satt · später erneut versuchen|Ya comí bastante|Plus faim pour le moment|Już dość jedzenia|Уже сытно|Doydum|Уже досить|Тойдым
+Enjoyed a snack|吃完啦|吃完啦|ごちそうさま|잘 먹었어요|Das war lecker|Qué rico|Délicieux|Pyszne|Вкусно|Çok güzel|Смачно|Дәмді
+channels|通道|通道|チャンネル|채널|Kanäle|canales|canaux|kanały|каналов|kanal|каналів|арна
+tris|三角面|三角面|三角形|삼각형|Dreiecke|triángulos|triangles|trójkąty|треуг.|üçgen|трик.|үшбұрыш
+Choose the GLB again with G|读取超时，按 G 重新选择 GLB|讀取逾時，按 G 重新選取 GLB|G で GLB を再選択|G로 GLB 다시 선택|GLB mit G erneut wählen|Vuelve a elegir el GLB con G|Choisir à nouveau le GLB avec G|Wybierz ponownie GLB klawiszem G|Снова выберите GLB клавишей G|G ile GLB’yi tekrar seçin|Виберіть GLB знову клавішею G|G арқылы GLB файлын қайта таңдаңыз
+Dance|舞蹈|舞蹈|ダンス|춤|Tanz|Baile|Danse|Taniec|Танцы|Dans|Танці|Би
+System audio off|系统音频已关闭|系統音訊已關閉|システム音声オフ|시스템 소리 꺼짐|Systemton aus|Audio del sistema desactivado|Audio système désactivé|Dźwięk systemu wyłączony|Системный звук отключён|Sistem sesi kapalı|Системний звук вимкнено|Жүйе дыбысы өшірулі
+Follow system audio|跟随系统声音跳舞|跟隨系統音訊|システム音声に合わせる|시스템 소리에 맞추기|Systemton folgen|Seguir audio del sistema|Suivre l’audio système|Reaguj na dźwięk systemu|Под системный звук|Sistem sesini izle|За системним звуком|Жүйе дыбысына ілесу
+Retry capture|重试采集|重試擷取|再取得|다시 캡처|Erneut erfassen|Reintentar captura|Réessayer la capture|Ponów przechwytywanie|Повторить захват|Yeniden yakala|Повторити захоплення|Қайта түсіру
+Manual dance|手动跳舞|手動跳舞|手動ダンス|수동 춤|Manuell tanzen|Baile manual|Danse manuelle|Taniec ręczny|Ручной запуск|Elle başlat|Ручний запуск|Қолмен қосу
+Use VRMA queue|使用 VRMA 队列|使用 VRMA 佇列|VRMA キューを使用|VRMA 대기열 사용|VRMA-Warteschlange|Usar cola VRMA|Utiliser la file VRMA|Kolejka VRMA|Очередь VRMA|VRMA sırası|Черга VRMA|VRMA кезегі
+Import dance…|导入舞蹈…|匯入舞蹈…|ダンスを読み込む…|춤 가져오기…|Tanz importieren…|Importar baile…|Importer une danse…|Importuj taniec…|Импорт танца…|Dans aktar…|Імпорт танцю…|Биді импорттау…
+Scan VRMA folder…|扫描 VRMA 文件夹…|掃描 VRMA 資料夾…|VRMA フォルダを検索…|VRMA 폴더 검색…|VRMA-Ordner durchsuchen…|Explorar carpeta VRMA…|Parcourir le dossier VRMA…|Przeszukaj folder VRMA…|Поиск в папке VRMA…|VRMA klasörünü tara…|Пошук у теці VRMA…|VRMA қалтасын іздеу…
+Dance partner|舞伴|舞伴|パートナー|춤 파트너|Tanzpartner|Pareja de baile|Partenaire|Partner|Партнёр|Dans eşi|Партнер|Серіктес
+Solo|独舞|獨舞|ソロ|솔로|Solo|Solo|Solo|Solo|Соло|Solo|Соло|Жеке
+Pause|暂停|暫停|一時停止|일시 정지|Pause|Pausa|Pause|Pauza|Пауза|Duraklat|Пауза|Кідірту
+Next dance|下一支舞|下一支舞|次のダンス|다음 춤|Nächster Tanz|Siguiente baile|Danse suivante|Następny taniec|Следующий танец|Sonraki dans|Наступний танець|Келесі би
+Cycle|轮换|輪換|順に切替|순환|Wechseln|Alternar|Alterner|Zmieniaj|Чередовать|Döngü|Чергувати|Алмастыру
+Automatic selection|自动选择舞蹈|自動選舞|自動選択|자동 선택|Automatische Auswahl|Selección automática|Choix automatique|Wybór automatyczny|Автовыбор|Otomatik seçim|Автовибір|Автоматты таңдау
+Pin dance|固定舞蹈|固定舞姿|ダンスを固定|춤 고정|Tanz fixieren|Fijar baile|Fixer la danse|Przypnij taniec|Закрепить танец|Dansı sabitle|Закріпити танець|Биді бекіту
+Slots|舞姿数量|舞姿數量|ダンス数|춤 개수|Anzahl|Cantidad|Nombre|Liczba|Количество|Sayı|Кількість|Саны
+Threshold|触发跳舞的音量|音量閾值|音量しきい値|음량 임계값|Schwelle|Umbral|Seuil|Próg|Порог|Eşik|Поріг|Шек
+Interval|轮换间隔|輪換間隔|切替間隔|전환 간격|Intervall|Intervalo|Intervalle|Odstęp|Интервал|Aralık|Інтервал|Аралық
+Access required|需要授权|需要授權|許可が必要です|권한 필요|Zugriff erforderlich|Se requiere permiso|Autorisation requise|Wymagana zgoda|Нужно разрешение|İzin gerekli|Потрібен дозвіл|Рұқсат қажет
+Waiting for audio|等待音频输入|等候音訊輸入|音声待ち|소리 대기 중|Warte auf Ton|Esperando audio|En attente de son|Oczekiwanie na dźwięk|Ожидание звука|Ses bekleniyor|Очікування звуку|Дыбыс күтілуде
+Voice & effects|角色语音包|語音與特效|ボイスと効果|음성 및 효과|Stimme und Effekte|Voz y efectos|Voix et effets|Głos i efekty|Голос и эффекты|Ses ve efektler|Голос та ефекти|Дауыс және әсерлер
+Choose voice folder…|选择语音包文件夹…|選取語音包資料夾…|音声フォルダを選択…|음성 폴더 선택…|Sprachordner wählen…|Elegir carpeta de voz…|Choisir un dossier vocal…|Wybierz folder głosu…|Выбрать папку голоса…|Ses klasörü seç…|Вибрати теку голосу…|Дауыс қалтасын таңдау…
+Reload voices|重新加载语音|重新載入語音|音声を再読み込み|음성 다시 불러오기|Stimmen neu laden|Recargar voces|Recharger les voix|Odśwież głosy|Перезагрузить голоса|Sesleri yenile|Перезавантажити голоси|Дауысты қайта жүктеу
+Test voice|试听语音|試聽語音|試聴|음성 확인|Stimme testen|Probar voz|Tester la voix|Sprawdź głos|Проверить голос|Sesi dene|Перевірити голос|Дауысты тексеру
+Unload voices|卸载语音包|卸載語音包|音声を解除|음성 해제|Stimmen entladen|Descargar voces|Retirer les voix|Odłącz głosy|Выгрузить голоса|Sesleri kaldır|Вивантажити голоси|Дауыс пакетін алып тастау
+Sound effects|音效|音效|効果音|효과음|Klangeffekte|Efectos de sonido|Effets sonores|Efekty dźwiękowe|Звуковые эффекты|Ses efektleri|Звукові ефекти|Дыбыс әсерлері
+Voice volume|角色语音|語音音量|ボイス音量|음성 볼륨|Sprachlautstärke|Volumen de voz|Volume de la voix|Głośność głosu|Громкость голоса|Konuşma sesi|Гучність голосу|Дауыс деңгейі
+Effect volume|互动音效|音效音量|効果音量|효과음 볼륨|Effektlautstärke|Volumen de efectos|Volume des effets|Głośność efektów|Громкость эффектов|Efekt sesi|Гучність ефектів|Әсер дыбысы
+Menu volume|菜单音效|選單音量|メニュー音量|메뉴 볼륨|Menülautstärke|Volumen del menú|Volume du menu|Głośność menu|Громкость меню|Menü sesi|Гучність меню|Мәзір дыбысы
+Sparkles|粒子主题|粒子主題|きらめき|반짝임|Funkeln|Destellos|Étincelles|Iskry|Искры|Parıltılar|Іскри|Ұшқындар
+Rose|玫瑰粉|玫瑰粉|ローズ|분홍|Rosa|Rosa|Rose|Róż|Роза|Gül|Троянда|Раушан
+Ice|冰蓝|冰藍|アイス|얼음|Eis|Hielo|Glace|Lód|Лёд|Buz|Лід|Мұз
+Gold|金色|金色|ゴールド|금색|Gold|Oro|Or|Złoto|Золото|Altın|Золото|Алтын
+Pointer trail|鼠标拖尾|滑鼠軌跡|ポインタの軌跡|포인터 궤적|Mausspur|Rastro del puntero|Trace du pointeur|Ślad kursora|След курсора|İmleç izi|Слід курсора|Меңзер ізі
+Lighting & quality|灯光与画质|燈光與畫質|照明と画質|조명 및 화질|Licht und Qualität|Iluminación y calidad|Éclairage et qualité|Światło i jakość|Освещение и качество|Işık ve kalite|Освітлення та якість|Жарық және сапа
+Match desktop color|跟随桌面环境色|跟隨桌面環境色|デスクトップの色に合わせる|바탕 화면 색상에 맞추기|Desktopfarbe verwenden|Usar color del escritorio|Utiliser la couleur du bureau|Dopasuj kolor pulpitu|Учитывать цвет экрана|Masaüstü rengine uydur|Колір робочого столу|Экран түсіне сәйкестендіру
+Sampling desktop|正在采样桌面颜色|正在擷取桌面顏色|画面色を取得中|화면 색상 수집 중|Desktopfarbe aktiv|Leyendo color de pantalla|Couleur du bureau active|Pobieranie koloru|Цвет экрана активен|Ekran rengi etkin|Визначення кольору|Экран түсін анықтау
+Manual fallback|已回退到手动灯光|已改用手動燈光|手動照明に切替|수동 조명으로 전환|Manueller Ersatz|Modo manual alternativo|Retour en mode manuel|Tryb ręczny|Ручной режим|Elle aydınlatmaya dönüldü|Ручний режим|Қол режимі
+Manual lighting|手动灯光|手動燈光|手動照明|수동 조명|Manuelles Licht|Luz manual|Éclairage manuel|Światło ręczne|Ручной свет|Elle aydınlatma|Ручне світло|Қолмен баптау
+Day and night|昼夜变化|日夜變化|昼夜の変化|낮과 밤|Tag und Nacht|Día y noche|Jour et nuit|Dzień i noc|День и ночь|Gece ve gündüz|День і ніч|Күн мен түн
+Intensity|亮度|亮度|明るさ|밝기|Helligkeit|Intensidad|Intensité|Jasność|Яркость|Parlaklık|Яскравість|Жарықтық
+Hue|色相|色相|色相|색조|Farbton|Tono|Teinte|Odcień|Оттенок|Ton|Відтінок|Реңк
+Saturation|饱和度|飽和度|彩度|채도|Sättigung|Saturación|Saturation|Nasycenie|Насыщенность|Doygunluk|Насиченість|Қанықтық
+Quality|画质档位|畫質等級|画質|화질|Qualität|Calidad|Qualité|Jakość|Качество|Kalite|Якість|Сапа
+Low|节能|節能|省電力|절전|Niedrig|Baja|Basse|Niska|Низкое|Düşük|Низька|Төмен
+High|高画质|高畫質|高画質|고화질|Hoch|Alta|Élevée|Wysoka|Высокое|Yüksek|Висока|Жоғары
+Bloom|辉光|輝光|ブルーム|블룸|Leuchten|Resplandor|Halo|Poświata|Свечение|Parlama|Сяйво|Жарқырау
+Ambient occlusion|环境光遮蔽|環境光遮蔽|環境遮蔽|주변광 차폐|Umgebungsverdeckung|Oclusión ambiental|Occlusion ambiante|Okluzja otoczenia|Окружающее затенение|Ortam gölgeleme|Навколишнє затінення|Қоршаған орта көлеңкесі
+Reset lighting|重置灯光|重設燈光|照明をリセット|조명 초기화|Licht zurücksetzen|Restablecer luz|Réinitialiser la lumière|Resetuj światło|Сбросить освещение|Işığı sıfırla|Скинути освітлення|Жарықты қалпына келтіру
+Chat|对话|對話|チャット|대화|Chat|Chat|Discussion|Czat|Чат|Sohbet|Чат|Чат
+Connection|AI 连接|連線|接続|연결|Verbindung|Conexión|Connexion|Połączenie|Подключение|Bağlantı|З’єднання|Байланыс
+Speech|语音朗读|語音|音声|음성|Sprache|Voz|Voix|Mowa|Речь|Ses|Мовлення|Дауыс
+Events|应用联动|事件|イベント|이벤트|Ereignisse|Eventos|Événements|Zdarzenia|События|Olaylar|Події|Оқиғалар
+You|你|你|あなた|나|Du|Tú|Vous|Ty|Вы|Sen|Ви|Сіз
+Message|输入消息|輸入訊息|メッセージ|메시지|Nachricht|Mensaje|Message|Wiadomość|Сообщение|Mesaj|Повідомлення|Хабарлама
+Send|发送|傳送|送信|보내기|Senden|Enviar|Envoyer|Wyślij|Отправить|Gönder|Надіслати|Жіберу
+Speak|朗读输入|朗讀輸入|読み上げ|읽기|Vorlesen|Leer|Lire|Czytaj|Озвучить|Oku|Озвучити|Оқу
+Replay|重播|重播|再生|다시 듣기|Wiederholen|Repetir|Rejouer|Powtórz|Повторить|Tekrar|Повторити|Қайталау
+Clear|清空|清除|消去|지우기|Leeren|Borrar|Effacer|Wyczyść|Очистить|Temizle|Очистити|Тазалау
+Endpoint|服务地址|服務位址|接続先|주소|Adresse|Dirección|Adresse|Adres|Адрес|Adres|Адреса|Мекенжай
+Model|模型名称|模型|モデル|모델|Modell|Modelo|Modèle|Model|Модель|Model|Модель|Модель
+Persona|角色说话风格|角色提示詞|キャラ設定|캐릭터 설정|Rollenprofil|Personaje|Personnage|Postać|Роль|Karakter|Роль|Кейіпкер
+Voice|朗读方式|語音引擎|音声合成|음성 엔진|Stimme|Voz|Voix|Głos|Голос|Ses|Голос|Дауыс
+Read replies|自动朗读回复|自動朗讀回覆|返答を読む|응답 읽기|Vorlesen|Leer respuestas|Lire les réponses|Czytaj odpowiedzi|Читать ответы|Yanıtları oku|Читати відповіді|Жауапты оқу
+Forget key|清除密钥|清除金鑰|キーを削除|키 삭제|Schlüssel löschen|Borrar clave|Effacer la clé|Usuń klucz|Удалить ключ|Anahtarı sil|Видалити ключ|Кілтті жою
+Authorized voice|我有权使用此声音|已獲聲音授權|使用許諾あり|사용 허가 확인|Lizenz bestätigt|Voz autorizada|Voix autorisée|Głos za zgodą|Есть разрешение|Ses izni var|Є дозвіл|Рұқсат бар
+Reference path|参考音频文件路径|參考音訊路徑|参照音声パス|참조 경로|Referenzpfad|Ruta de audio|Chemin audio|Plik wzorcowy|Путь к образцу|Örnek yolu|Шлях до зразка|Үлгі жолы
+Reference text|参考音频原文|參考文字|参照テキスト|참조 문구|Referenztext|Texto de muestra|Texte de référence|Tekst wzorca|Текст образца|Örnek metin|Текст зразка|Үлгі мәтіні
+Reference language|原文语言代码|參考語言|参照言語|참조 언어|Referenzsprache|Idioma de referencia|Langue du modèle|Język wzorca|Язык образца|Örnek dil|Мова зразка|Үлгі тілі
+Wardrobe|衣橱|衣櫥|着せ替え|옷장|Garderobe|Armario|Garde-robe|Garderoba|Гардероб|Gardırop|Гардероб|Киім
+Body proportions|体型比例|體型比例|体型|체형|Proportionen|Proporciones|Proportions|Proporcje|Пропорции|Oranlar|Пропорції|Дене өлшемі
+Chibi|Q 版|Q 版|ちび|치비|Chibi|Chibi|Chibi|Chibi|Чиби|Chibi|Чібі|Чиби
+Original|原始|原始|元に戻す|원본|Original|Original|Original|Oryginał|Оригинал|Orijinal|Оригінал|Түпнұсқа
+Skinned clothing|更换服装|蒙皮服裝|スキン衣装|스킨 의상|Kleidung|Ropa|Vêtements|Ubrania|Одежда|Giysi|Одяг|Киім үлгісі
+Import clothing GLB…|导入服装 GLB…|匯入服裝 GLB…|衣装 GLB を読み込む…|의상 GLB 가져오기…|Kleidung importieren…|Importar ropa…|Importer un vêtement…|Importuj ubranie…|Импорт одежды…|Giysi al…|Імпорт одягу…|Киімді жүктеу…
+Fabric tint|服装染色|服裝染色|衣装の色|의상 색상|Stofffarbe|Color de tela|Teinte du tissu|Kolor tkaniny|Цвет ткани|Kumaş rengi|Колір тканини|Мата түсі
+Attach GLB…|添加饰品…|掛載飾品 GLB…|GLB を装着…|GLB 부착…|GLB anbringen…|Adjuntar GLB…|Attacher un GLB…|Przypnij GLB…|Прикрепить GLB…|GLB ekle…|Прикріпити GLB…|GLB тіркеу…
+Enabled|已启用|已啟用|有効|활성화|Aktiv|Activado|Activé|Włączone|Включено|Etkin|Увімкнено|Қосулы
+Move to|更换挂点|更換掛點|装着先|위치 변경|Verschieben|Mover a|Déplacer vers|Przenieś do|Переместить|Taşı|Перемістити|Жылжыту
+Visible meshes|显示或隐藏部件|可見網格|メッシュ表示|메시 표시|Sichtbare Meshes|Mallas visibles|Maillages visibles|Widoczne siatki|Видимые сетки|Görünür ağlar|Видимі сітки|Көрінетін торлар
+Material tint|部件染色|材質染色|材質の色|재질 색상|Materialfarbe|Color del material|Teinte du matériau|Kolor materiału|Цвет материала|Malzeme rengi|Колір матеріалу|Материал түсі
+Outfits|套装预设|套裝預設|コーデ|코디|Outfits|Conjuntos|Tenues|Stroje|Наряды|Kıyafetler|Образи|Жиынтықтар
+Content packs|扩展包|擴充包|追加パック|콘텐츠 팩|Inhaltspakete|Paquetes|Packs|Pakiety|Пакеты|Paketler|Пакети|Пакеттер
+Reload packs|重新加载扩展包|重新載入擴充包|再読み込み|다시 로드|Neu laden|Recargar|Recharger|Odśwież|Перезагрузить|Yenile|Перезавантажити|Қайта жүктеу
+Undo|撤销|復原|取り消す|실행 취소|Rückgängig|Deshacer|Annuler|Cofnij|Отменить|Geri al|Скасувати|Болдырмау
+Reset outfit|恢复初始外观|恢復初始外觀|衣装をリセット|의상 초기화|Zurücksetzen|Restablecer|Réinitialiser|Resetuj strój|Сбросить наряд|Sıfırla|Скинути образ|Қалпына келтіру
+Ensemble|同屏角色数量|多角色|複数キャラ|여러 캐릭터|Gruppe|Grupo|Groupe|Grupa|Группа|Grup|Група|Топ
+3 · Trio|3 · 三人组|3 · 三人組|3 · トリオ|3 · 트리오|3 · Trio|3 · Trío|3 · Trio|3 · Trio|3 · Трио|3 · Üçlü|3 · Тріо|3 · Үштік
+9 · Grid|9 · 九宫格|9 · 九宮格|9 · グリッド|9 · 격자|9 · Raster|9 · Cuadrícula|9 · Grille|9 · Siatka|9 · Сетка|9 · Izgara|9 · Сітка|9 · Тор
+Uses local library|使用本机角色库|使用本機角色庫|ローカルライブラリを使用|로컬 라이브러리 사용|Lokale Bibliothek|Biblioteca local|Bibliothèque locale|Biblioteka lokalna|Локальная библиотека|Yerel kitaplık|Локальна бібліотека|Жергілікті жинақ
+Idle power saving · 15 FPS|闲置时省电 (15 帧)|待機省電 · 15 幀|待機時省電力 · 15 FPS|대기 절전 · 15 FPS|Leerlauf · 15 FPS|Ahorro en reposo · 15 FPS|Économie au repos · 15 FPS|Oszczędzanie · 15 FPS|Экономия в покое · 15 FPS|Boşta tasarruf · 15 FPS|Економія у спокої · 15 FPS|Үнемдеу · 15 FPS
+Desktop|桌面|桌面|デスクトップ|데스크톱|Desktop|Escritorio|Bureau|Pulpit|Рабочий стол|Masaüstü|Стільниця|Жұмыс үстелі
+Settings|设置|設定|設定|설정|Einstellungen|Ajustes|Réglages|Ustawienia|Настройки|Ayarlar|Налаштування|Баптаулар
+Back|返回|返回|戻る|뒤로|Zurück|Atrás|Retour|Wstecz|Назад|Geri|Назад|Артқа
+Close|关闭|關閉|閉じる|닫기|Schließen|Cerrar|Fermer|Zamknij|Закрыть|Kapat|Закрити|Жабу
+History (0–100)|记忆消息数 (0–100)|歷史記錄 (0–100)|履歴 (0–100)|기록 (0–100)|Verlauf (0–100)|Historial (0–100)|Historique (0–100)|Historia (0–100)|История (0–100)|Geçmiş (0–100)|Історія (0–100)|Тарих (0–100)
+Context (256–131072)|上下文 (256–131072)|上下文 (256–131072)|文脈 (256–131072)|문맥 (256–131072)|Kontext (256–131072)|Contexto (256–131072)|Contexte (256–131072)|Kontekst (256–131072)|Контекст (256–131072)|Bağlam (256–131072)|Контекст (256–131072)|Мәтін (256–131072)
+Max tokens|回复上限 (Token)|輸出詞元上限|最大トークン数|최대 토큰 수|Max. Token|Máximo de tokens|Jetons maximum|Limit tokenów|Лимит токенов|Token sınırı|Ліміт токенів|Токен шегі
+API key (session)|API 密钥（本次会话）|API 金鑰（本次工作階段）|API キー（セッション）|API 키 (세션)|API-Key (Sitzung)|Clave API (sesión)|Clé API (session)|Klucz API (sesja)|Ключ API (сеанс)|API anahtarı (oturum)|Ключ API (сеанс)|API кілті (сеанс)
+Volume (0–1)|音量 (0–1)|音量 (0–1)|音量 (0–1)|음량 (0–1)|Lautstärke (0–1)|Volumen (0–1)|Volume (0–1)|Głośność (0–1)|Громкость (0–1)|Ses (0–1)|Гучність (0–1)|Дыбыс (0–1)
+Language (ja, zh, en…)|语言 (ja, zh, en…)|語言 (ja, zh, en…)|言語 (ja, zh, en…)|언어 (ja, zh, en…)|Sprache (ja, zh, en…)|Idioma (ja, zh, en…)|Langue (ja, zh, en…)|Język (ja, zh, en…)|Язык (ja, zh, en…)|Dil (ja, zh, en…)|Мова (ja, zh, en…)|Тіл (ja, zh, en…)
+Temperature (0–2)|采样温度 (0–2)|取樣溫度 (0–2)|温度 (0–2)|온도 (0–2)|Temperatur (0–2)|Temperatura (0–2)|Température (0–2)|Temperatura (0–2)|Температура (0–2)|Sıcaklık (0–2)|Температура (0–2)|Температура (0–2)
+Discord application ID|Discord 应用 ID|Discord 應用程式 ID|Discord アプリ ID|Discord 앱 ID|Discord App-ID|ID de app Discord|ID appli Discord|ID aplikacji Discord|ID приложения Discord|Discord uygulama ID|ID застосунку Discord|Discord қолданба ID
+Discord presence|Discord 活动状态|Discord 活動狀態|Discord アクティビティ|Discord 활동|Discord-Status|Estado en Discord|Statut Discord|Status Discord|Статус Discord|Discord durumu|Статус Discord|Discord күйі
+Chat settings|对话设置|對話設定|会話設定|대화 설정|Chat-Einstellungen|Ajustes de chat|Réglages du chat|Ustawienia czatu|Настройки чата|Sohbet ayarları|Налаштування чату|Чат баптаулары
+Dance settings|自动跳舞|舞蹈設定|ダンス設定|댄스 설정|Tanzeinstellungen|Ajustes de baile|Réglages de danse|Ustawienia tańca|Настройки танца|Dans ayarları|Налаштування танцю|Би баптаулары
+Prop settings|自定义道具|道具設定|小道具設定|소품 설정|Requisiten|Accesorios|Accessoires|Rekwizyty|Реквизит|Aksesuarlar|Реквізит|Деректемелер
+Saved|已保存|已儲存|保存しました|저장됨|Gespeichert|Guardado|Enregistré|Zapisano|Сохранено|Kaydedildi|Збережено|Сақталды
+Waiting…|等待回复…|等待回覆…|返信待ち…|답변 대기…|Warten…|Esperando…|En attente…|Oczekiwanie…|Ожидание…|Bekleniyor…|Очікування…|Күтуде…
+Speaking…|正在朗读…|正在朗讀…|読み上げ中…|읽는 중…|Vorlesen…|Leyendo…|Lecture…|Czytanie…|Чтение…|Okunuyor…|Читання…|Оқылуда…
+Synthesizing…|正在合成语音…|正在合成語音…|音声合成中…|음성 합성 중…|Sprachsynthese…|Sintetizando…|Synthèse…|Synteza…|Синтез речи…|Ses sentezi…|Синтез мови…|Дыбыс синтезі…
+Leave window|离开窗口|離開視窗|窓から降りる|창에서 내려오기|Fenster verlassen|Bajar de la ventana|Quitter la fenêtre|Zejdź z okna|Спрыгнуть с окна|Pencereden in|Зійти з вікна|Терезеден түсу
+General settings|显示与语言|一般設定|一般設定|일반 설정|Allgemein|General|Général|Ogólne|Основные|Genel|Загальні|Жалпы
+Design|外观|介面|デザイン|디자인|Design|Diseño|Design|Wygląd|Оформление|Tasarım|Вигляд|Дизайн
+Audio|声音|音訊|オーディオ|오디오|Audio|Audio|Audio|Dźwięk|Аудио|Ses|Аудіо|Аудио
+Reset|复位|復位|位置リセット|위치 초기화|Zurücksetzen|Restablecer|Réinitialiser|Resetuj|Сброс|Sıfırla|Скинути|Қалпына
+Graphics|画质|畫質|画質|그래픽|Grafik|Gráficos|Graphismes|Grafika|Графика|Grafik|Графіка|Графика
+FPS limit|帧率限制|幀率限制|FPS 上限|FPS 제한|FPS-Limit|Límite FPS|Limite FPS|Limit FPS|Лимит FPS|FPS sınırı|Ліміт FPS|FPS шегі
+TTS volume|对话朗读|朗讀音量|読み上げ音量|TTS 음량|TTS-Lautstärke|Volumen TTS|Volume TTS|Głośność TTS|Громкость TTS|TTS sesi|Гучність TTS|TTS дыбысы
+Models|模型库|模型庫|モデル|모델|Modelle|Modelos|Modèles|Modele|Модели|Modeller|Моделі|Модельдер
+Talk to me!|和我聊聊吧！|和我聊聊吧！|話しかけてね！|말을 걸어 주세요!|Sprich mit mir!|¡Háblame!|Parle-moi !|Porozmawiajmy!|Поговори со мной!|Benimle konuş!|Поговори зі мною!|Сөйлесейік!
+Blend Shapes|表情|表情|表情|표정|Blend Shapes|Expresiones|Expressions|Mimika|Мимика|İfadeler|Міміка|Мимика
+Search dances|搜索舞蹈|搜尋舞蹈|ダンスを検索|춤 검색|Tänze suchen|Buscar baile|Rechercher une danse|Szukaj tańca|Поиск танца|Dans ara|Пошук танцю|Би іздеу
+Previous dance|上一支舞|上一支舞|前のダンス|이전 춤|Vorheriger Tanz|Baile anterior|Danse précédente|Poprzedni taniec|Предыдущий танец|Önceki dans|Попередній танець|Алдыңғы би
+Alarm|闹钟|鬧鐘|アラーム|알람|Wecker|Alarma|Alarme|Alarm|Будильник|Alarm|Будильник|Оятқыш
+Add new alarm|新增闹钟|新增鬧鐘|アラームを追加|알람 추가|Neuer Wecker|Nueva alarma|Nouvelle alarme|Dodaj alarm|Новый будильник|Alarm ekle|Новий будильник|Оятқыш қосу
+Add timer|添加计时器|新增計時器|タイマーを追加|타이머 추가|Timer hinzufügen|Temporizador|Minuteur|Dodaj minutnik|Добавить таймер|Zamanlayıcı ekle|Додати таймер|Таймер қосу
+Wheel|轮盘|輪盤|ホイール|휠|Rad|Rueda|Roue|Koło|Колесо|Çark|Колесо|Дөңгелек
+Select two slots to swap|选择要交换的两个菜单项|依次選擇兩個位置交換|入れ替える位置を2つ選択|교환할 위치 두 개 선택|Zwei Plätze zum Tauschen wählen|Elige dos posiciones para intercambiarlas|Sélectionner deux positions à échanger|Wybierz dwa miejsca do zamiany|Выберите два места для обмена|Değiştirmek için iki konum seçin|Виберіть два місця для обміну|Ауыстыру үшін екі орынды таңдаңыз
+Conversation history|对话回看|對話回顧|会話履歴|대화 기록|Chatverlauf|Historial|Historique|Historia rozmowy|История чата|Sohbet geçmişi|Історія розмови|Сөйлесу тарихы
+Let's watch the stars.|一起看星星吧。|一起看星星吧。|一緒に星を見よう。|같이 별을 보자.|Schauen wir uns die Sterne an.|Veamos las estrellas.|Regardons les étoiles.|Popatrzmy na gwiazdy.|Посмотрим на звёзды.|Yıldızları izleyelim.|Подивімося на зорі.|Жұлдыздарға қарайық.
+No alarms yet|还没有设置闹钟|還沒有設定鬧鐘|アラームはありません|알람 없음|Keine Wecker|Sin alarmas|Aucune alarme|Brak alarmów|Будильников нет|Alarm yok|Немає будильників|Оятқыш жоқ
+Hour|小时|小時|時|시|Stunde|Hora|Heure|Godzina|Час|Saat|Година|Сағат
+Minute|分钟|分鐘|分|분|Minute|Minuto|Minute|Minuta|Минута|Dakika|Хвилина|Минут
+General|通用|一般|一般|일반|Allgemein|General|Général|Ogólne|Общие|Genel|Загальні|Жалпы
+More|更多|更多|その他|더 보기|Mehr|Más|Plus|Więcej|Ещё|Diğer|Ще|Тағы
+Advanced|高级设置|進階設定|詳細設定|고급 설정|Erweitert|Avanzado|Avancé|Zaawansowane|Дополнительно|Gelişmiş|Додатково|Қосымша
+Performance|性能与省电|效能與省電|性能と省電力|성능 및 절전|Leistung|Rendimiento|Performances|Wydajność|Производительность|Performans|Продуктивність|Өнімділік
+Manage library|管理角色库|管理角色庫|ライブラリ管理|보관함 관리|Bibliothek verwalten|Gestionar biblioteca|Gérer la bibliothèque|Zarządzaj biblioteką|Управление библиотекой|Kitaplığı yönet|Керувати бібліотекою|Кітапхананы басқару
+Seat position|坐窗位置|坐窗位置|座る位置|앉는 위치|Sitzposition|Posición al sentarse|Position assise|Pozycja siedząca|Положение сидя|Oturma konumu|Положення сидячи|Отыру орны
+Use Ollama|使用本机 Ollama|使用本機 Ollama|ローカル Ollama|로컬 Ollama|Ollama lokal|Ollama local|Ollama local|Lokalne Ollama|Локальный Ollama|Yerel Ollama|Локальний Ollama|Жергілікті Ollama
+Use Anthropic|使用云端 Anthropic|使用雲端 Anthropic|クラウド Anthropic|클라우드 Anthropic|Anthropic Cloud|Nube Anthropic|Cloud Anthropic|Chmura Anthropic|Облако Anthropic|Anthropic bulut|Хмара Anthropic|Anthropic бұлты
+Captures|角色截图|角色截圖|スクリーンショット|스크린샷|Aufnahmen|Capturas|Captures|Zrzuty ekranu|Снимки|Ekran görüntüleri|Знімки|Суреттер
+Edit|编辑|編輯|編集|편집|Bearbeiten|Editar|Modifier|Edycja|Правка|Düzenle|Редагування|Өңдеу
+Playback speed|播放速度|播放速度|再生速度|재생 속도|Tempo|Velocidad|Vitesse|Prędkość|Скорость|Oynatma hızı|Швидкість|Жылдамдық
+All expressions|全部表情通道|全部表情通道|すべての表情|모든 표정|Alle Ausdrücke|Todas las expresiones|Toutes les expressions|Wszystkie miny|Все выражения|Tüm ifadeler|Усі вирази|Барлық мимика
+Angry|生气|生氣|怒り|화남|Wütend|Enfado|Colère|Złość|Злость|Öfkeli|Злість|Ашулы
+Sad|难过|難過|悲しみ|슬픔|Traurig|Triste|Triste|Smutek|Грусть|Üzgün|Сум|Мұңды
+Blink|眨眼|眨眼|まばたき|눈 깜빡임|Blinzeln|Parpadeo|Clignement|Mrugnięcie|Моргание|Göz kırp|Моргання|Жыпылықтау
+Surprised|惊讶|驚訝|驚き|놀람|Erstaunt|Sorpresa|Surprise|Zdziwienie|Удивление|Şaşkın|Подив|Таңғалу
+Window|窗口管理|視窗管理|ウィンドウ|창 관리|Fenster|Ventana|Fenêtre|Okno|Окно|Pencere|Вікно|Терезе
+1 · Solo|1 · 单人|1 · 單人|1 · 一人|1 · 한 명|1 · Solo|1 · Solo|1 · Solo|1 · Solo|1 · Один|1 · Tek|1 · Один|1 · Жалғыз
+Volume|朗读音量|朗讀音量|音量|음량|Lautstärke|Volumen|Volume|Głośność|Громкость|Ses düzeyi|Гучність|Дыбыс
+Import to|导入到|匯入至|追加先|가져올 곳|Import nach|Importar en|Importer dans|Import do|Импорт в|İçe aktar|Імпорт у|Импорттау
+Minecraft UDP 32145|关联 Minecraft (UDP 32145)|連動 Minecraft (UDP 32145)|Minecraft 連携 (UDP 32145)|Minecraft 연동 (UDP 32145)|Minecraft (UDP 32145)|Minecraft (UDP 32145)|Minecraft (UDP 32145)|Minecraft (UDP 32145)|Minecraft (UDP 32145)|Minecraft (UDP 32145)|Minecraft (UDP 32145)|Minecraft (UDP 32145)
+API|接口类型|介面類型|API 形式|API 유형|API-Typ|Tipo de API|Type d’API|Typ API|Тип API|API türü|Тип API|API түрі
+Audio effects|音效与特效|音效與特效|サウンドと演出|음향 및 효과|Ton und Effekte|Sonido y efectos|Son et effets|Dźwięk i efekty|Звук и эффекты|Ses ve efektler|Звук і ефекти|Дыбыс және әсерлер
+Character & motion|角色与动作|角色與動作|キャラと動き|캐릭터와 동작|Figur und Bewegung|Personaje y movimiento|Personnage et mouvements|Postać i ruch|Персонаж и движения|Karakter ve hareket|Персонаж і рух|Кейіпкер және қимыл
+Interaction & desktop|互动与桌面|互動與桌面|交流とデスクトップ|상호작용 및 데스크톱|Interaktion und Desktop|Interacción y escritorio|Interactions et bureau|Interakcje i pulpit|Взаимодействие и рабочий стол|Etkileşim ve masaüstü|Взаємодія та робочий стіл|Әрекет пен жұмыс үстелі
+Daily behavior|性格与日常|性格與日常|性格と日常|성격과 일상|Verhalten|Personalidad|Personnalité|Zachowanie|Поведение|Davranış|Поведінка|Мінез
+Motion settings|动作设置|動作設定|動きの設定|동작 설정|Bewegung|Ajustes de movimiento|Réglages du mouvement|Ustawienia ruchu|Настройка движений|Hareket ayarları|Налаштування руху|Қимыл баптауы
+Window & seat|窗口与坐窗|視窗與坐窗|ウィンドウと座り方|창 및 앉기|Fenster und Sitz|Ventana y asiento|Fenêtre et assise|Okno i pozycja|Окно и посадка|Pencere ve oturma|Вікно та поза|Терезе мен орын
+Timing|速度与间隔|速度與間隔|速度と間隔|속도 및 간격|Tempo und Takt|Ritmo|Vitesse et rythme|Tempo|Темп|Hız ve sıklık|Темп|Жылдамдық
+Pose|姿态与细节|姿態與細節|姿勢と細部|자세 및 세부 설정|Haltung|Postura|Posture|Postawa|Поза|Duruş|Поза|Қалып
+Visibility|显示与隐藏|顯示與隱藏|表示と非表示|표시 및 숨기기|Sichtbarkeit|Visibilidad|Visibilité|Widoczność|Видимость|Görünürlük|Видимість|Көріну
+Parts & colors|部件显示与染色|部件顯示與染色|パーツと色|부위 및 색상|Teile und Farben|Partes y colores|Pièces et couleurs|Części i kolory|Детали и цвета|Parçalar ve renkler|Деталі й кольори|Бөліктер мен түстер
+Import prop (GLB)…|导入道具 (GLB)…|匯入道具 (GLB)…|小物を読み込む (GLB)…|소품 가져오기 (GLB)…|Objekt laden (GLB)…|Importar objeto (GLB)…|Importer un objet (GLB)…|Importuj rekwizyt (GLB)…|Импорт предмета (GLB)…|Nesne içe aktar (GLB)…|Імпорт предмета (GLB)…|Затты импорттау (GLB)…
+Switch character|切换角色|切換角色|キャラ切替|캐릭터 변경|Figur wechseln|Cambiar personaje|Changer de personnage|Zmień postać|Сменить героя|Karakter değiştir|Змінити героя|Кейіпкерді өзгерту
+Character settings|角色设置|角色設定|キャラ設定|캐릭터 설정|Figur anpassen|Ajustar personaje|Réglages du perso|Ustawienia postaci|Настройки героя|Karakter ayarları|Параметри героя|Кейіпкер баптауы
+In use|使用中|使用中|使用中|사용 중|Aktiv|En uso|Actif|W użyciu|Выбран|Etkin|Вибрано|Белсенді
+
+Independent windows|独立窗口|獨立視窗|独立ウィンドウ|독립 창|Eigene Fenster|Ventanas independientes|Fenêtres séparées|Osobne okna|Отдельные окна|Ayrı pencereler|Окремі вікна|Бөлек терезелер
+New window|新窗口|新視窗|新規|새 창|Neues Fenster|Nueva ventana|Nouvelle fenêtre|Nowe okno|Новое окно|Yeni pencere|Нове вікно|Жаңа терезе
+Open in new window|在新窗口打开|在新視窗打開|別のウィンドウで開く|새 창에서 열기|In neuem Fenster öffnen|Abrir en otra ventana|Ouvrir dans une fenêtre|Otwórz w nowym oknie|Открыть в новом окне|Yeni pencerede aç|Відкрити в новому вікні|Жаңа терезеде ашу
+Reveal|找回|找回|表示|표시|Zeigen|Ver|Voir|Pokaż|Найти|Göster|Знайти|Көрсету
+Window limit|已达上限|已達上限|上限です|최대 창 수|Limit erreicht|Límite|Limite|Limit|Лимит|Sınır|Ліміт|Шек
+Window failed|窗口启动失败|視窗啟動失敗|起動失敗|창 열기 실패|Start fehlgeschlagen|Error de inicio|Échec du lancement|Błąd uruchamiania|Ошибка запуска|Açılamadı|Збій запуску|Ашылмады
+Locate VRM…|重新定位 VRM…|重新定位 VRM…|VRM を探す…|VRM 찾기…|VRM suchen…|Buscar VRM…|Localiser le VRM…|Znajdź VRM…|Найти VRM…|VRM bul…|Знайти VRM…|VRM табу…
+Choose the original VRM|请选择原来的 VRM 文件|請選擇原來的 VRM 檔案|元の VRM を選択|원본 VRM 선택|Original-VRM wählen|Elige el VRM original|Choisissez le VRM original|Wybierz oryginalny VRM|Выберите исходный VRM|Orijinal VRM seçin|Виберіть вихідний VRM|Бастапқы VRM таңдаңыз
+Switch failed|切换失败，已保留当前角色|切換失敗，已保留目前角色|切替失敗|전환 실패|Wechsel fehlgeschlagen|Error al cambiar|Échec du changement|Błąd zmiany|Ошибка смены|Değiştirilemedi|Не вдалося змінити|Ауыстыру қатесі
+Update current VRM…|更新当前模型并保留设置…|更新目前模型並保留設定…|設定を保ってモデル更新…|설정 유지 및 모델 교체…|Aktuelles VRM ersetzen…|Actualizar VRM actual…|Mettre à jour le VRM…|Aktualizuj bieżący VRM…|Обновить текущий VRM…|Geçerli VRM'yi güncelle…|Оновити поточний VRM…|Ағымдағы VRM жаңарту…
+Keep settings|保留设置并更新|保留設定並更新|設定を保持|설정 유지|Einstellungen behalten|Mantener ajustes|Garder les réglages|Zachowaj ustawienia|Сохранить настройки|Ayarları koru|Зберегти налаштування|Баптауларды сақтау
+Already in library|该模型已有独立配置，请直接切换|該模型已有獨立設定，請直接切換|登録済みのモデルです|이미 등록된 모델|Bereits vorhanden|Ya está en la biblioteca|Déjà dans la bibliothèque|Model już istnieje|Модель уже в библиотеке|Zaten kayıtlı|Модель уже в бібліотеці|Модель қосылған
+Daily|每天|每天|毎日|매일|Täglich|Cada día|Tous les jours|Codziennie|Ежедневно|Her gün|Щодня|Күнде
+Second|秒|秒|秒|초|Sekunde|Segundo|Seconde|Sekunda|Секунда|Saniye|Секунда|Секунд
+Reminder text|提醒内容|提醒內容|メッセージ|알림 내용|Erinnerungstext|Mensaje|Message du rappel|Treść|Напоминание|Hatırlatma metni|Текст нагадування|Еске салу мәтіні
+Silent|静音|靜音|消音|무음|Lautlos|Silencio|Silencieux|Cisza|Без звука|Sessiz|Без звуку|Дыбыссыз
+Knock|轻敲|輕敲|ノック|노크|Klopfen|Toque|Toc|Pukanie|Стук|Tık|Стукіт|Тықыл
+Choose WAV…|选择 WAV…|選擇 WAV…|WAV を選択…|WAV 선택…|WAV wählen…|Elegir WAV…|Choisir WAV…|Wybierz WAV…|Выбрать WAV…|WAV seç…|Вибрати WAV…|WAV таңдау…
+Invalid WAV|无法读取 WAV|無法讀取 WAV|WAV 読込失敗|WAV 읽기 실패|Ungültige WAV|WAV no válido|WAV invalide|Błędny WAV|Ошибка WAV|Geçersiz WAV|Помилка WAV|WAV қатесі
+Listen|试听|試聽|試聴|미리 듣기|Anhören|Escuchar|Écouter|Odsłuch|Прослушать|Dinle|Прослухати|Тыңдау
+Running|计时中|計時中|計測中|진행 중|Läuft|En curso|En cours|Odliczanie|Идёт отсчёт|Çalışıyor|Відлік|Санауда
+Paused|已暂停|已暫停|一時停止|일시 정지|Pausiert|En pausa|En pause|Pauza|Пауза|Duraklatıldı|Пауза|Кідіртілді
+Resume|继续|繼續|再開|계속|Fortsetzen|Reanudar|Reprendre|Wznów|Продолжить|Sürdür|Продовжити|Жалғастыру
+Restart|重新开始|重新開始|最初から|다시 시작|Neu starten|Reiniciar|Relancer|Od nowa|Заново|Yeniden|Знову|Қайта бастау
+Due|已到时间|已到時間|時間です|시간 완료|Fällig|Hora|Échu|Czas|Пора|Süre doldu|Час|Уақыт келді
+No timers yet|还没有倒计时|還沒有倒數計時|タイマーはありません|타이머 없음|Keine Timer|Sin temporizadores|Aucun minuteur|Brak minutników|Нет таймеров|Sayaç yok|Немає таймерів|Таймер жоқ
+Quick timer|快捷倒计时|快速倒數|クイックタイマー|빠른 타이머|Schnelltimer|Temporizador rápido|Minuteur rapide|Szybki minutnik|Быстрый таймер|Hızlı sayaç|Швидкий таймер|Жылдам таймер
+Sync window dances|同步独立窗口舞蹈|同步獨立視窗舞蹈|ウィンドウ間でダンスを同期|창 간 춤 동기화|Tanz synchronisieren|Sincronizar baile|Synchroniser la danse|Synchronizuj taniec|Синхронизация танца|Dansı eşitle|Синхронізувати танець|Биді синхрондау
+When these apps run|指定应用运行时才跳舞|指定應用執行時才跳舞|対象アプリの実行中のみ|지정 앱 실행 중에만|Nur während diese Apps laufen|Solo con estas apps abiertas|Si ces apps sont ouvertes|Kiedy działają te aplikacje|При запуске приложений|Bu uygulamalar açıkken|Коли ці програми запущено|Осы қолданбалар ашық болса
+Any app|不限应用|不限應用|すべてのアプリ|모든 앱|Alle Apps|Todas las apps|Toutes les apps|Dowolna aplikacja|Любое приложение|Tüm uygulamalar|Будь-яка програма|Барлық қолданбалар
+Controlled by main window|跟随主窗口 · 停止可退出同步|跟隨主視窗 · 停止可退出同步|メインと同期中・停止で解除|기본 창과 동기화 중|Hauptfenster steuert|Control de ventana principal|Fenêtre principale active|Steruje główne okno|Управляет главное окно|Ana pencereye bağlı|Керує головне вікно|Басты терезеге қосылды
+Waiting for app|等待指定应用启动|等待指定應用啟動|アプリの起動待ち|앱 실행 대기 중|Warte auf App|Esperando la app|En attente de l’appli|Oczekiwanie na aplikację|Ожидание приложения|Uygulama bekleniyor|Очікування програми|Қолданбаны күту
+Dance fallback|舞蹈文件不可用 · 默认舞姿|舞蹈檔案不可用 · 預設舞姿|標準ダンスに切替|기본 춤 사용|Standardtanz|Baile predeterminado|Danse par défaut|Taniec domyślny|Стандартный танец|Varsayılan dans|Типовий танець|Әдепкі би
+Preparing dance…|准备同步起舞…|準備同步起舞…|ダンス準備中…|춤 준비 중…|Tanz wird vorbereitet…|Preparando baile…|Préparation de la danse…|Przygotowanie tańca…|Подготовка танца…|Dans hazırlanıyor…|Підготовка танцю…|Биге дайындық…
+Character messages|角色消息|角色訊息|キャラのメッセージ|캐릭터 메시지|Figurennachrichten|Mensajes del personaje|Messages du personnage|Wiadomości postaci|Сообщения персонажа|Karakter mesajları|Повідомлення персонажа|Кейіпкер хабарлары
+Add message|新增消息|新增訊息|メッセージ追加|메시지 추가|Hinzufügen|Añadir mensaje|Ajouter un message|Dodaj wiadomość|Добавить|Mesaj ekle|Додати|Хабар қосу
+No custom messages|还没有自定义消息|尚無自訂訊息|メッセージなし|메시지 없음|Keine Nachrichten|Sin mensajes|Aucun message|Brak wiadomości|Нет сообщений|Mesaj yok|Немає повідомлень|Хабар жоқ
+Trigger|触发时机|觸發時機|きっかけ|트리거|Auslöser|Activador|Déclencheur|Wyzwalacz|Событие|Tetikleyici|Подія|Оқиға
+Required state|动作条件|動作條件|動作条件|상태 조건|Zustand|Estado|État|Stan|Состояние|Durum|Стан|Күй
+Stance|姿态风格|姿態風格|姿勢|자세|Haltung|Postura|Posture|Postawa|Поза|Duruş|Поза|Қалып
+Standard|常规|一般|通常|기본|Standard|Normal|Standard|Standard|Обычная|Normal|Звичайна|Қалыпты
+Any|不限|不限|すべて|모두|Alle|Todos|Tous|Wszystkie|Любое|Tümü|Усі|Барлығы
+Chance %|触发概率 %|觸發機率 %|確率 %|확률 %|Chance %|Probabilidad %|Probabilité %|Szansa %|Шанс %|Olasılık %|Шанс %|Ықтималдық %
+Cooldown (s)|冷却时间（秒）|冷卻時間（秒）|間隔（秒）|대기 시간 (초)|Wartezeit (s)|Espera (s)|Délai (s)|Odstęp (s)|Задержка (с)|Bekleme (sn)|Затримка (с)|Кідіріс (с)
+Reaction|角色反应|角色反應|リアクション|반응|Reaktion|Reacción|Réaction|Reakcja|Реакция|Tepki|Реакція|Реакция
+Show prop|显示道具|顯示道具|小物を表示|소품 표시|Objekt anzeigen|Mostrar objeto|Afficher l’objet|Pokaż przedmiot|Показать предмет|Nesne göster|Показати предмет|Зат көрсету
+Preview message|预览消息|預覽訊息|プレビュー|미리 보기|Vorschau|Vista previa|Aperçu|Podgląd|Просмотр|Önizleme|Перегляд|Алдын ала көру
+Enter 1–120 characters|请输入 1–120 个字符|請輸入 1–120 個字元|1～120文字|1–120자|1–120 Zeichen|1–120 caracteres|1–120 caractères|1–120 znaków|1–120 символов|1–120 karakter|1–120 символів|1–120 таңба
+Restore voice pack|换回角色时自动加载|切回時自動載入|自動で再読込|자동 불러오기|Automatisch laden|Recargar al volver|Recharger au retour|Wczytaj przy powrocie|Загружать при возврате|Otomatik yükle|Завантажувати автоматично|Автоматты жүктеу
+Random message|定时随机|定時隨機|ランダム|무작위|Zufällig|Aleatorio|Aléatoire|Losowo|Случайно|Rastgele|Випадково|Кездейсоқ
+Drop item|结束拖动|結束拖曳|ドラッグ終了|드래그 종료|Loslassen|Soltar|Relâcher|Puść|Отпускание|Bırak|Відпустити|Жіберу
+Pet head|摸头|摸頭|頭をなでる|머리 쓰다듬기|Kopf streicheln|Acariciar cabeza|Caresser la tête|Pogłaszcz|Погладить|Başını okşa|Погладити|Сипау
+Hold hands|牵手|牽手|手をつなぐ|손잡기|Hand halten|Dar la mano|Tenir la main|Trzymaj rękę|Взять за руку|El tut|Взяти за руку|Қол ұстасу
+Shoulder|触碰肩膀|碰肩膀|肩|어깨|Schulter|Hombro|Épaule|Ramię|Плечо|Omuz|Плече|Иық
+Food|喂食|餵食|食事|먹이기|Füttern|Alimentar|Nourrir|Karmienie|Кормление|Besle|Годування|Тамақ
+Toys|玩玩具|玩玩具|おもちゃ|장난감|Spielzeug|Juguetes|Jouets|Zabawki|Игрушки|Oyuncaklar|Іграшки|Ойыншық
+Greeting|角色登场|角色登場|登場|등장|Begrüßung|Saludo|Accueil|Powitanie|Приветствие|Karşılama|Привітання|Амандасу
+Left hand|左手|左手|左手|왼손|Linke Hand|Mano izquierda|Main gauche|Lewa ręka|Левая рука|Sol el|Ліва рука|Сол қол
+Right hand|右手|右手|右手|오른손|Rechte Hand|Mano derecha|Main droite|Prawa ręka|Правая рука|Sağ el|Права рука|Оң қол
+Hide at screen edge|拖到屏幕边缘收起|拖到螢幕邊緣收起|画面端に隠す|화면 가장자리로 숨기기|Am Rand ausblenden|Ocultar en el borde|Masquer au bord|Ukryj przy krawędzi|Скрыть у края|Kenarda gizle|Сховати на краю|Шетке жасыру
+Hide for apps|前台应用隐藏规则|前景應用隱藏規則|アプリ別の非表示|앱별 숨김|Bei Apps ausblenden|Ocultar con apps|Masquer selon l’app|Ukryj w aplikacjach|Скрывать в приложениях|Uygulamaya göre gizle|Ховати в програмах|Қолданбада жасыру
+Reset settings|恢复窗口设置|重設視窗設定|設定をリセット|창 설정 초기화|Fenster zurücksetzen|Restablecer ajustes|Réinitialiser|Resetuj ustawienia|Сброс настроек|Ayarları sıfırla|Скинути параметри|Баптауды қайтару
+Save failed|保存失败|儲存失敗|保存に失敗|저장 실패|Speichern fehlgeschlagen|Error al guardar|Échec de sauvegarde|Błąd zapisu|Ошибка записи|Kayıt hatası|Помилка запису|Сақталмады
+Shortcuts|快捷键|快速鍵|ショートカット|단축키|Tastenkürzel|Atajos|Raccourcis|Skróty|Клавиши|Kısayollar|Скорочення|Пернелер
+Skip|跳过|略過|スキップ|건너뛰기|Überspringen|Omitir|Passer|Pomiń|Пропустить|Atla|Пропустити|Өткізу
+Next|下一步|下一步|次へ|다음|Weiter|Siguiente|Suivant|Dalej|Далее|İleri|Далі|Келесі
+Finish|完成|完成|完了|완료|Fertig|Finalizar|Terminer|Gotowe|Готово|Bitir|Готово|Аяқтау
+Feed / Play|喂食与玩耍|餵食與玩耍|食事と遊び|먹이와 놀이|Füttern und spielen|Comida y juegos|Repas et jeux|Karmienie i zabawa|Еда и игры|Yemek ve oyun|Їжа та ігри|Тамақ пен ойын
+Tour language|欢迎来到 MoeMate！选择界面语言，随时可以在设置中更改。|歡迎來到 MoeMate！選擇介面語言，日後可在設定中變更。|MoeMate へようこそ。言語は後から変更できます。|MoeMate에 오신 것을 환영합니다. 언어는 나중에 변경할 수 있습니다.|Willkommen bei MoeMate! Die Sprache lässt sich später ändern.|¡Bienvenido a MoeMate! Puedes cambiar el idioma más tarde.|Bienvenue sur MoeMate ! La langue peut être modifiée plus tard.|Witaj w MoeMate! Język możesz zmienić później.|Добро пожаловать в MoeMate! Язык можно изменить позже.|MoeMate’e hoş geldin! Dili sonra değiştirebilirsin.|Вітаємо в MoeMate! Мову можна змінити пізніше.|MoeMate-ке қош келдіңіз! Тілді кейін өзгерте аласыз.
+Tour library|右键角色打开轮盘，点击「切换角色」导入 VRM。拖动角色可以移动位置。|右鍵開啟輪盤，在「切換角色」匯入 VRM。拖曳角色即可移動。|右クリックでメニューを開き、キャラ切替から VRM を読み込みます。ドラッグで移動します。|우클릭 메뉴에서 캐릭터를 바꾸고 VRM을 가져오세요. 드래그하여 이동합니다.|Rechtsklick öffnet das Menü. Figur wechseln lädt VRM. Ziehen verschiebt die Figur.|Clic derecho para abrir el menú e importar VRM en Cambiar personaje. Arrastra para mover.|Clic droit pour importer un VRM via le choix de personnage. Faites glisser pour déplacer.|Kliknij prawym przyciskiem i zmień postać, aby dodać VRM. Przeciągnij, aby przesunąć.|Правый клик открывает меню. Импортируйте VRM при смене персонажа. Перетащите для перемещения.|Sağ tıkla menüden karakter değiştirip VRM ekle. Taşımak için sürükle.|Правою кнопкою відкрийте меню й додайте VRM у виборі персонажа. Перетягніть для переміщення.|Оң жақ түймемен мәзірді ашып, кейіпкер таңдау арқылы VRM қосыңыз. Жылжыту үшін сүйреңіз.
+Tour actions|鼠标移到角色上，底部会出现对话、喂食、玩耍、舞蹈和倒计时按钮。|滑鼠移到角色上，底部會出現對話、餵食、玩耍、舞蹈與倒數按鈕。|キャラにカーソルを合わせると会話、食事、遊び、ダンス、タイマーが表示されます。|캐릭터 위에 마우스를 올려 대화, 먹이, 놀이, 춤, 타이머를 선택하세요.|Zeige auf die Figur für Chat, Füttern, Spiel, Tanz und Timer.|Pasa el cursor sobre el personaje para hablar, alimentar, jugar, bailar o usar el temporizador.|Survolez le personnage pour discuter, le nourrir, jouer, danser ou lancer un minuteur.|Najedź na postać, by rozmawiać, karmić, bawić się, tańczyć lub ustawić minutnik.|Наведите курсор для чата, кормления, игры, танца и таймера.|Sohbet, yemek, oyun, dans ve sayaç için karakterin üzerine gel.|Наведіть курсор для чату, годування, гри, танців і таймера.|Чат, тамақ, ойын, би және таймер үшін меңзерді кейіпкерге апарыңыз.
+Tour edge|在桌面设置中开启后，把鼠标拖到屏幕最左或最右再松开。点击边缘星标或菜单栏图标找回。|在桌面設定開啟後，拖到螢幕左右邊緣放開。點邊緣星號或選單列圖示找回。|デスクトップ設定で有効にして左右の端へドラッグ。星かメニューバーで戻せます。|데스크톱 설정에서 켠 뒤 좌우 끝으로 드래그하세요. 별이나 메뉴 막대로 복귀합니다.|In Desktop aktivieren und an den linken oder rechten Rand ziehen. Mit Stern oder Menüleiste zurückholen.|Actívalo en Escritorio. Arrastra a un lateral y pulsa la estrella o la barra de menús para volver.|Activez dans Bureau et glissez vers un bord latéral. Cliquez sur l’étoile ou la barre des menus pour revenir.|Włącz na pulpicie i przeciągnij do bocznej krawędzi. Kliknij gwiazdkę lub ikonę menu.|Включите в настройках рабочего стола. Тяните к боковому краю. Верните звёздочкой или через меню.|Masaüstünde açıp yan kenara sürükle. Yıldızla veya menüden geri getir.|Увімкніть у налаштуваннях стільниці й перетягніть до краю. Поверніть зірочкою або через меню.|Жұмыс үстелінде қосып, шетке сүйреңіз. Жұлдызды не мәзірді басып қайтарыңыз.
+Tour time|按 R 设置闹钟和倒计时。需要再看一遍时，打开「设置 → 通用 → 使用教程」。|按 R 設定鬧鐘和倒數。在「設定 → 通用 → 使用教程」重播。|R でアラームとタイマーを設定。設定の一般から再表示できます。|R로 알람과 타이머를 설정하세요. 일반 설정에서 다시 볼 수 있습니다.|R öffnet Wecker und Timer. Diese Einführung findest du unter Allgemein.|R abre alarmas y temporizadores. Repite la guía en General.|R ouvre les alarmes et minuteurs. Retrouvez ce guide dans Général.|R otwiera alarmy i minutniki. Powtórz samouczek w ustawieniach ogólnych.|R открывает будильники и таймеры. Повтор в общих настройках.|Alarm ve sayaç için R. Genel ayarlardan tekrar açabilirsin.|R відкриває будильники й таймери. Повторіть у загальних налаштуваннях.|R дабыл мен таймерді ашады. Жалпы баптаулардан қайта көріңіз.
+Reset scope|恢复桌面、界面、声音、灯光和舞蹈设置，清除隐藏规则并停止采集。保留角色、装扮、消息、提醒、语言和对话配置。本次运行可撤销。|重設桌面、介面、聲音、燈光與舞蹈，清除隱藏規則並停止擷取。保留角色、裝扮、訊息、提醒、語言與對話設定。本次可復原。|表示、音、照明、ダンスをリセット。非表示規則を消去し収録を停止。キャラ、メッセージ、通知は保持。終了前に元に戻せます。|화면, 소리, 조명, 춤을 초기화하고 숨김 규칙을 지우며 캡처를 중지합니다. 캐릭터와 알림은 유지되며 종료 전 취소할 수 있습니다.|Setzt Desktop, Farben, Ton, Licht und Tanz zurück. Entfernt Ausblendregeln und stoppt Aufnahme. Figuren und Termine bleiben. Bis zum Beenden umkehrbar.|Restablece escritorio, tema, sonido, luz y baile. Borra reglas y detiene la captura. Conserva personajes y avisos. Puedes deshacer antes de salir.|Réinitialise bureau, thème, son, lumière et danse. Efface les règles et arrête la capture. Personnages et rappels conservés. Annulable avant de quitter.|Reset pulpitu, motywu, dźwięku, światła i tańca. Usuwa reguły ukrywania i zatrzymuje przechwytywanie. Postacie i alarmy zostają. Można cofnąć przed wyjściem.|Сброс вида, звука, света и танцев. Правила скрытия удалятся, захват остановится. Персонажи и напоминания сохранятся. Отмена до выхода.|Masaüstü, tema, ses, ışık ve dans sıfırlanır. Gizleme kuralları silinir, yakalama durur. Karakter ve uyarılar kalır. Çıkmadan geri alınabilir.|Скидає вигляд, звук, світло й танці. Видаляє правила приховування й зупиняє захоплення. Персонажі та нагадування залишаться. Можна скасувати до виходу.|Көрініс, дыбыс, жарық пен би қалпына келеді. Жасыру ережесі өшеді, түсіру тоқтайды. Кейіпкерлер мен еске салу қалады. Шыққанша қайтаруға болады.
+Create pack|制作扩展包|製作擴充包|パック作成|팩 만들기|Paket erstellen|Crear paquete|Créer un pack|Utwórz pakiet|Создать пакет|Paket oluştur|Створити пакет|Пакет жасау
+Review pack|检查扩展包|檢查擴充包|パック確認|팩 확인|Paket prüfen|Revisar paquete|Vérifier le pack|Sprawdź pakiet|Проверить пакет|Paketi incele|Перевірити пакет|Пакетті тексеру
+No packs installed|还没有安装扩展包|尚未安裝擴充包|パックなし|설치된 팩 없음|Keine Pakete|Sin paquetes|Aucun pack|Brak pakietów|Нет пакетов|Paket yok|Немає пакетів|Пакет жоқ
+Undo changes|撤销上次更改|復原上次變更|変更を戻す|변경 취소|Änderung zurücknehmen|Deshacer cambio|Annuler la modification|Cofnij zmianę|Отменить изменение|Geri al|Скасувати зміну|Өзгерісті қайтару
+Migrate catalog|升级旧版目录|升級舊版目錄|旧一覧を更新|이전 목록 갱신|Katalog migrieren|Migrar catálogo|Migrer le catalogue|Przenieś katalog|Обновить каталог|Kataloğu taşı|Оновити каталог|Каталогты жаңарту
+Details|详情|詳情|詳細|상세|Details|Detalles|Détails|Szczegóły|Подробнее|Ayrıntılar|Деталі|Мәлімет
+Meshes|网格|網格|メッシュ|메시|Meshes|Mallas|Maillages|Siatki|Сетки|Ağ|Сітки|Тор
+Bones|骨骼|骨骼|ボーン|뼈|Knochen|Huesos|Os|Kości|Кости|Kemikler|Кістки|Сүйек
+Springs|弹簧组|彈簧組|揺れ物|스프링|Federn|Resortes|Ressorts|Sprężyny|Пружины|Yaylar|Пружини|Серіппе
+Type|类型|類型|種類|유형|Typ|Tipo|Type|Typ|Тип|Tür|Тип|Түр
+Author|作者|作者|作者|제작자|Autor|Autor|Auteur|Autor|Автор|Yazar|Автор|Автор
+Source|来源|來源|出典|출처|Quelle|Origen|Source|Źródło|Источник|Kaynak|Джерело|Дереккөз
+License|许可|授權|ライセンス|라이선스|Lizenz|Licencia|Licence|Licencja|Лицензия|Lisans|Ліцензія|Лицензия
+Dependencies|依赖|相依項目|依存関係|종속성|Abhängigkeiten|Dependencias|Dépendances|Zależności|Зависимости|Bağımlılıklar|Залежності|Тәуелділіктер
+Allow this content type|允许安装此类内容|允許安裝此類內容|この種類の導入を許可|이 콘텐츠 형식 허용|Diesen Inhaltstyp zulassen|Permitir este contenido|Autoriser ce type de contenu|Zezwól na ten typ|Разрешить этот тип|Bu türe izin ver|Дозволити цей тип|Осы түрге рұқсат беру
+Install pack|安装扩展包|安裝擴充包|インストール|팩 설치|Installieren|Instalar|Installer|Zainstaluj|Установить|Yükle|Встановити|Орнату
+Update pack|更新扩展包|更新擴充包|更新|업데이트|Aktualisieren|Actualizar|Mettre à jour|Aktualizuj|Обновить|Güncelle|Оновити|Жаңарту
+Only this character|仅当前角色使用|僅目前角色使用|このキャラのみ|현재 캐릭터만|Nur diese Figur|Solo este personaje|Ce personnage uniquement|Tylko ta postać|Только этот персонаж|Yalnızca bu karakter|Лише цей персонаж|Тек осы кейіпкер
+All characters|所有角色|所有角色|全キャラ|모든 캐릭터|Alle Figuren|Todos los personajes|Tous les personnages|Wszystkie postacie|Все персонажи|Tüm karakterler|Усі персонажі|Барлық кейіпкерлер
+Pack ID|扩展包 ID|擴充包 ID|パック ID|팩 ID|Paket-ID|ID del paquete|ID du pack|ID pakietu|ID пакета|Paket kimliği|ID пакета|Пакет ID
+Version|版本|版本|バージョン|버전|Version|Versión|Version|Wersja|Версия|Sürüm|Версія|Нұсқа
+Event|触发事件|觸發事件|イベント|이벤트|Ereignis|Evento|Événement|Zdarzenie|Событие|Olay|Подія|Оқиға
+Anchor|挂点|掛點|装着先|부착점|Anker|Anclaje|Ancrage|Kotwica|Привязка|Bağlantı|Кріплення|Бекіту
+I have permission to export this file|我有权将此文件打包导出|我有權匯出此檔案|このファイルを出力する権限があります|내보내기 권한이 있습니다|Ich darf diese Datei exportieren|Puedo exportar este archivo|Je peux exporter ce fichier|Mam prawo do eksportu|У меня есть право на экспорт|Dışa aktarma hakkım var|Я маю право на експорт|Экспорттауға құқығым бар
+Export pack|导出扩展包|匯出擴充包|パック出力|팩 내보내기|Exportieren|Exportar|Exporter|Eksportuj|Экспорт|Dışa aktar|Експорт|Экспорт
+GLB · Accessory|GLB · 饰品|GLB · 飾品|GLB · アクセサリー|GLB · 장식|GLB · Zubehör|GLB · Accesorio|GLB · Accessoire|GLB · Ozdoba|GLB · Аксессуар|GLB · Aksesuar|GLB · Прикраса|GLB · Аксессуар
+GLB · Clothing|GLB · 服装|GLB · 服裝|GLB · 衣装|GLB · 의상|GLB · Kleidung|GLB · Ropa|GLB · Tenue|GLB · Strój|GLB · Одежда|GLB · Kıyafet|GLB · Одяг|GLB · Киім
+Invalid pack|扩展包或文件不符合要求|擴充包或檔案不符合要求|無効なパック|잘못된 팩|Ungültiges Paket|Paquete no válido|Paquet invalide|Nieprawidłowy pakiet|Неверный пакет|Geçersiz paket|Недійсний пакет|Жарамсыз пакет
+Required by another pack|其他扩展包仍依赖此项|其他擴充包仍依賴此項|他のパックが使用中|다른 팩이 사용 중|Von anderem Paket benötigt|Otro paquete lo necesita|Requis par un autre paquet|Wymagany przez inny pakiet|Нужен другому пакету|Başka paket gerektiriyor|Потрібен іншому пакету|Басқа пакетке қажет
+File changed. Import again.|文件已改变，请重新导入|檔案已變更，請重新匯入|変更されたため再読込してください|파일이 변경됨. 다시 가져오세요|Datei geändert. Erneut importieren|Archivo modificado. Importa de nuevo|Fichier modifié. Réimporter|Plik zmieniono. Zaimportuj ponownie|Файл изменён. Повторите импорт|Dosya değişti. Tekrar içe aktar|Файл змінено. Імпортуйте ще раз|Файл өзгерді. Қайта импорттаңыз
+Invalid settings file|无法读取设置文件|無法讀取設定檔|設定を読み込めません|설정 파일 오류|Ungültige Einstellungen|Ajustes no válidos|Réglages non valides|Błędne ustawienia|Ошибка настроек|Geçersiz ayarlar|Помилка налаштувань|Параметрлер қатесі
+Import limits|提醒导入后暂停。跳过密钥、服务连接和系统权限。|提醒匯入後暫停。略過金鑰、服務及權限。|通知は停止状態です。キー、接続、権限は除外します。|알림은 일시 중지됩니다. 키, 서비스 및 권한은 제외됩니다.|Erinnerungen pausiert. Keine Schlüssel, Dienste oder Rechte.|Avisos en pausa. Sin claves, servicios ni permisos.|Rappels en pause. Sans clés, services ni autorisations.|Przypomnienia wstrzymane. Bez kluczy, usług i uprawnień.|Напоминания на паузе. Без ключей, служб и разрешений.|Hatırlatmalar duraklatılır. Anahtar, hizmet ve izinler hariç.|Нагадування призупинено. Без ключів, служб і дозволів.|Еске салғыштар кідіртілді. Кілттер, қызметтер мен рұқсаттар алынбайды.
+Clothing layers|服装叠穿|服裝疊穿|重ね着|겹쳐 입기|Kleidungsebenen|Capas de ropa|Superposition|Warstwy ubrań|Слои одежды|Giysi katmanları|Шари одягу|Киім қабаттары
+Add clothing layer…|添加服装…|新增服裝…|衣装を追加…|의상 추가…|Kleidung hinzufügen…|Añadir prenda…|Ajouter un vêtement…|Dodaj ubranie…|Добавить одежду…|Giysi ekle…|Додати одяг…|Киім қосу…
+Exclusive group|互斥分组|互斥分組|排他グループ|배타 그룹|Exklusive Gruppe|Grupo exclusivo|Groupe exclusif|Grupa wyłączna|Группа замены|Özel grup|Група заміни|Ауыстыру тобы
+Stack freely|自由叠穿|自由疊穿|自由に重ねる|자유롭게 겹치기|Frei kombinieren|Combinar libremente|Superposer librement|Łącz dowolnie|Без ограничений|Serbestçe birleştir|Без обмежень|Еркін үйлестіру
+Hide while worn|穿戴时隐藏|穿戴時隱藏|着用時に隠す|착용 시 숨기기|Beim Tragen ausblenden|Ocultar al vestir|Masquer si porté|Ukryj po założeniu|Скрывать при носке|Giyince gizle|Ховати під час носіння|Кигенде жасыру
+Signed folder…|签名来源…|簽章來源…|署名フォルダ…|서명된 폴더…|Signierter Ordner…|Carpeta firmada…|Dossier signé…|Podpisany folder…|Папка с подписью…|İmzalı klasör…|Підписана тека…|Қолтаңбалы қалта…
+Trusted public key|选择独立获取的可信公钥|選擇獨立取得的可信公鑰|信頼済みの公開鍵を選択|신뢰할 공개 키 선택|Vertrauten öffentlichen Schlüssel wählen|Elige una clave pública de confianza|Choisir une clé publique de confiance|Wybierz zaufany klucz publiczny|Выберите доверенный открытый ключ|Güvenilir açık anahtarı seçin|Виберіть надійний відкритий ключ|Сенімді ашық кілтті таңдаңыз
+Check publisher key|请核对发布者公钥和来源|請核對發行者公鑰和來源|公開鍵と配布元を確認|공개 키와 출처 확인|Schlüssel und Quelle prüfen|Verifica clave y origen|Vérifier la clé et la source|Sprawdź klucz i źródło|Проверьте ключ и источник|Anahtarı ve kaynağı doğrulayın|Перевірте ключ та джерело|Кілт пен көзді тексеріңіз
+Allow listed packs|允许安装或更新以上内容|允許安裝或更新上述內容|上記のインストールと更新を許可|위 항목 설치 및 업데이트 허용|Installation und Updates erlauben|Permitir instalación y actualización|Autoriser l’installation et la mise à jour|Zezwól na instalację i aktualizację|Разрешить установку и обновление|Kuruluma ve güncellemeye izin ver|Дозволити встановлення й оновлення|Орнатуға және жаңартуға рұқсат беру
+Local files|本地文件|本機檔案|ローカルファイル|로컬 파일|Lokale Dateien|Archivos locales|Fichiers locaux|Pliki lokalne|Локальные файлы|Yerel dosyalar|Локальні файли|Жергілікті файлдар
+No changes|没有需要更新的内容|沒有需要更新的內容|更新なし|변경 없음|Keine Änderungen|Sin cambios|Aucun changement|Bez zmian|Нет изменений|Değişiklik yok|Без змін|Өзгеріс жоқ
+Rig response|骨骼与表情映射|骨骼與表情映射|骨格と表情|뼈대와 표정|Skelett und Mimik|Esqueleto y gestos|Squelette et expressions|Szkielet i mimika|Скелет и мимика|İskelet ve mimikler|Скелет і міміка|Қаңқа мен мимика
+Head yaw|左右转头|左右轉頭|首振り|좌우 회전|Kopfdrehung|Giro lateral|Rotation de tête|Obrót głowy|Поворот головы|Baş dönüşü|Поворот голови|Басты бұру
+Head pitch|抬头与低头|抬頭與低頭|上下の傾き|위아래 각도|Kopfneigung|Inclinación|Inclinaison|Pochylenie głowy|Наклон головы|Baş eğimi|Нахил голови|Бас еңкейту
+Plant feet|行走时固定支撑脚|行走時固定支撐腳|足の滑りを抑える|발 미끄러짐 방지|Fußkontakt|Fijar pies|Ancrer les pieds|Blokuj stopy|Фиксация ног|Ayakları sabitle|Фіксація ніг|Аяқты бекіту
+Inspect only|仅查看，不安装或运行|僅檢視，不安裝或執行|確認のみ・インストール不可|검사 전용 · 설치 안 함|Nur prüfen, keine Installation|Solo inspección, sin instalar|Lecture seule, sans installation|Tylko podgląd, bez instalacji|Только просмотр, без установки|Yalnızca incele|Лише перегляд, без інсталяції|Тек қарау
+Script or prefab|包含脚本、程序或预制体|包含程式或預製件|コードまたはプレハブあり|코드 또는 프리팹 포함|Code oder Prefab enthalten|Contiene código o prefabs|Code ou prefab présent|Zawiera kod lub prefab|Есть код или префаб|Kod veya prefab var|Є код або префаб|Код не префаб бар
+
+Choose audio…|选择音频…|選擇音訊…|音声を選択…|오디오 선택…|Audio wählen…|Elegir audio…|Choisir un audio…|Wybierz dźwięk…|Выбрать аудио…|Ses seç…|Вибрати аудіо…|Аудионы таңдау…
+No audio|未关联音频|未關聯音訊|音声なし|오디오 없음|Kein Audio|Sin audio|Aucun audio|Brak dźwięku|Без аудио|Ses yok|Без аудіо|Аудио жоқ
+
+Live2D runtime unavailable|未安装 Live2D 运行时，请安装 Cubism 后端|未安裝 Live2D 執行環境，請安裝 Cubism 後端|Live2D ランタイムがありません|Live2D 런타임이 없습니다|Live2D-Laufzeit fehlt|Falta el entorno Live2D|Runtime Live2D indisponible|Brak środowiska Live2D|Среда Live2D не установлена|Live2D çalışma zamanı yok|Середовище Live2D не встановлено|Live2D ортасы орнатылмаған
+
+Show|召回|召回|表示|표시|Anzeigen|Mostrar|Afficher|Pokaż|Показать|Göster|Показати|Көрсету
+Hide|隐藏|隱藏|隠す|숨기기|Ausblenden|Ocultar|Masquer|Ukryj|Скрыть|Gizle|Сховати|Жасыру
+Find companion|移到当前屏幕|移到目前螢幕|現在の画面に移動|현재 화면으로 이동|Zum aktuellen Bildschirm|Mover a esta pantalla|Déplacer sur cet écran|Przenieś na ten ekran|На текущий экран|Bu ekrana taşı|На поточний екран|Осы экранға жылжыту
+Listen to system audio|检测系统音频|偵測系統音訊|システム音声を検出|시스템 오디오 감지|Systemaudio erkennen|Detectar audio del sistema|Détecter l’audio système|Wykrywaj dźwięk systemu|Определять системный звук|Sistem sesini algıla|Визначати системний звук|Жүйе дыбысын анықтау
+Queued|等待朗读|Queued|Queued|Queued|Queued|Queued|Queued|Queued|Queued|Queued|Queued|Queued
+Retry|重试|Retry|Retry|Retry|Retry|Retry|Retry|Retry|Retry|Retry|Retry|Retry
+Speech queue full|朗读队列已满，请缩短内容或等待播放完成|Speech queue full|Speech queue full|Speech queue full|Speech queue full|Speech queue full|Speech queue full|Speech queue full|Speech queue full|Speech queue full|Speech queue full|Speech queue full
+Speech key (session)|语音服务密钥（仅本次运行）|Speech key (session)|Speech key (session)|Speech key (session)|Speech key (session)|Speech key (session)|Speech key (session)|Speech key (session)|Speech key (session)|Speech key (session)|Speech key (session)|Speech key (session)
+Forget speech key|清除语音服务密钥|Forget speech key|Forget speech key|Forget speech key|Forget speech key|Forget speech key|Forget speech key|Forget speech key|Forget speech key|Forget speech key|Forget speech key|Forget speech key
+Invalid key.|密钥格式无效，请检查是否包含空格或换行|Invalid key.|Invalid key.|Invalid key.|Invalid key.|Invalid key.|Invalid key.|Invalid key.|Invalid key.|Invalid key.|Invalid key.|Invalid key.
+HTTP 401 · Check the service key|HTTP 401 · 请检查对应服务的密钥|HTTP 401 · Check the service key|HTTP 401 · Check the service key|HTTP 401 · Check the service key|HTTP 401 · Check the service key|HTTP 401 · Check the service key|HTTP 401 · Check the service key|HTTP 401 · Check the service key|HTTP 401 · Check the service key|HTTP 401 · Check the service key|HTTP 401 · Check the service key|HTTP 401 · Check the service key
+HTTP 403 · Service access denied|HTTP 403 · 服务拒绝访问，请检查账号权限|HTTP 403 · Service access denied|HTTP 403 · Service access denied|HTTP 403 · Service access denied|HTTP 403 · Service access denied|HTTP 403 · Service access denied|HTTP 403 · Service access denied|HTTP 403 · Service access denied|HTTP 403 · Service access denied|HTTP 403 · Service access denied|HTTP 403 · Service access denied|HTTP 403 · Service access denied
+HTTP 404 · Check the service address and model|HTTP 404 · 请检查服务地址和模型名称|HTTP 404 · Check the service address and model|HTTP 404 · Check the service address and model|HTTP 404 · Check the service address and model|HTTP 404 · Check the service address and model|HTTP 404 · Check the service address and model|HTTP 404 · Check the service address and model|HTTP 404 · Check the service address and model|HTTP 404 · Check the service address and model|HTTP 404 · Check the service address and model|HTTP 404 · Check the service address and model|HTTP 404 · Check the service address and model
+HTTP 429 · Rate limited · Retry later|HTTP 429 · 请求过于频繁，请稍后重试|HTTP 429 · Rate limited · Retry later|HTTP 429 · Rate limited · Retry later|HTTP 429 · Rate limited · Retry later|HTTP 429 · Rate limited · Retry later|HTTP 429 · Rate limited · Retry later|HTTP 429 · Rate limited · Retry later|HTTP 429 · Rate limited · Retry later|HTTP 429 · Rate limited · Retry later|HTTP 429 · Rate limited · Retry later|HTTP 429 · Rate limited · Retry later|HTTP 429 · Rate limited · Retry later
+Timeout|请求超时，可以重试|Timeout|Timeout|Timeout|Timeout|Timeout|Timeout|Timeout|Timeout|Timeout|Timeout|Timeout
+Service unavailable or invalid response|服务不可用或返回格式错误，请检查服务后重试|Service unavailable or invalid response|Service unavailable or invalid response|Service unavailable or invalid response|Service unavailable or invalid response|Service unavailable or invalid response|Service unavailable or invalid response|Service unavailable or invalid response|Service unavailable or invalid response|Service unavailable or invalid response|Service unavailable or invalid response|Service unavailable or invalid response
+Speech transport does not support service keys|当前语音后端不支持密钥，请更换后端或清除语音密钥|Speech transport does not support service keys|Speech transport does not support service keys|Speech transport does not support service keys|Speech transport does not support service keys|Speech transport does not support service keys|Speech transport does not support service keys|Speech transport does not support service keys|Speech transport does not support service keys|Speech transport does not support service keys|Speech transport does not support service keys|Speech transport does not support service keys
+HTTP 500 · Service request failed|HTTP 500 · 服务暂时不可用，请稍后重试|HTTP 500 · Service request failed|HTTP 500 · Service request failed|HTTP 500 · Service request failed|HTTP 500 · Service request failed|HTTP 500 · Service request failed|HTTP 500 · Service request failed|HTTP 500 · Service request failed|HTTP 500 · Service request failed|HTTP 500 · Service request failed|HTTP 500 · Service request failed|HTTP 500 · Service request failed
+HTTP 502 · Service request failed|HTTP 502 · 服务暂时不可用，请稍后重试|HTTP 502 · Service request failed|HTTP 502 · Service request failed|HTTP 502 · Service request failed|HTTP 502 · Service request failed|HTTP 502 · Service request failed|HTTP 502 · Service request failed|HTTP 502 · Service request failed|HTTP 502 · Service request failed|HTTP 502 · Service request failed|HTTP 502 · Service request failed|HTTP 502 · Service request failed
+HTTP 503 · Service request failed|HTTP 503 · 服务暂时不可用，请稍后重试|HTTP 503 · Service request failed|HTTP 503 · Service request failed|HTTP 503 · Service request failed|HTTP 503 · Service request failed|HTTP 503 · Service request failed|HTTP 503 · Service request failed|HTTP 503 · Service request failed|HTTP 503 · Service request failed|HTTP 503 · Service request failed|HTTP 503 · Service request failed|HTTP 503 · Service request failed
+HTTP 504 · Service request failed|HTTP 504 · 服务暂时不可用，请稍后重试|HTTP 504 · Service request failed|HTTP 504 · Service request failed|HTTP 504 · Service request failed|HTTP 504 · Service request failed|HTTP 504 · Service request failed|HTTP 504 · Service request failed|HTTP 504 · Service request failed|HTTP 504 · Service request failed|HTTP 504 · Service request failed|HTTP 504 · Service request failed|HTTP 504 · Service request failed

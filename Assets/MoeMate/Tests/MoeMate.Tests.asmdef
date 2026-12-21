@@ -1,0 +1,16 @@
+{
+  "name": "MoeMate.Tests",
+  "references": [
+    "MoeMate.Core",
+    "MoeMate.Desktop",
+    "MoeMate.Storage",
+    "MoeMate.Model3",
+    "MoeMate.Application"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

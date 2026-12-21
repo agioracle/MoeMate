@@ -1,0 +1,5 @@
+{
+  "name": "MoeMate.Storage",
+  "references": ["MoeMate.Core"],
+  "noEngineReferences": true
+}

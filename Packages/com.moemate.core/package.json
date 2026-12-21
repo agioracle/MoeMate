@@ -1,0 +1,8 @@
+{
+  "name": "com.moemate.core",
+  "version": "1.0.0",
+  "displayName": "MoeMate Core",
+  "unity": "6000.3",
+  "dependencies": {},
+  "license": "MIT"
+}
