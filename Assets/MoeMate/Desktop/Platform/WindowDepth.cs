@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 namespace MoeMate.Desktop
 {
-    // Draw depth before opaque geometry. A ledge slices the model at hip depth,
+    // Draw depth before opaque geometry. A ledge slices the model at its pose support depth,
     // while nearer desktop windows obscure every surface in their intersection.
     sealed class WindowDepth : IDisposable
     {

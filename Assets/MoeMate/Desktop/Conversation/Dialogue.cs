@@ -45,12 +45,12 @@ namespace MoeMate.Desktop
         {
             if(state!=null)message=state;
             if(Content.Ready)Content.Chat(JsonConvert.SerializeObject(new {
-                title=profile?.name??"Orbit",lines=ThreadLog.Lines,draft,message,queued=speechQueue.Count,paused=SpeechSuspended,canPause=(Speaking || request!=null || speechPaused) && ringing==Notice.None,retryable=failedSpeech!=null || failedQuestion!=null}),open?1:0);
+                title=profile?.name??slot.Current?.Info.Name??builtinName,lines=ThreadLog.Lines,draft,message,queued=speechQueue.Count,paused=SpeechSuspended,canPause=(Speaking || request!=null || speechPaused) && ringing==Notice.None,retryable=failedSpeech!=null || failedQuestion!=null}),open?1:0);
         }
         void DialoguePreferences(int mode=2,string error=null,int tab=0)
         {
             if(Content.Ready)Content.Chat(JsonConvert.SerializeObject(new {
-                tab,title=profile?.name??"Orbit",options=Chat,persona=Prefs.persona,
+                tab,title=profile?.name??slot.Current?.Info.Name??builtinName,options=Chat,persona=Prefs.persona,
                 connected=credential.Length>0,speechConnected=speechSecret.Get(Chat.voiceUrl,0).Length>0,message=error}),mode);
         }
         void EndSpeech(){

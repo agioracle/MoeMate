@@ -133,6 +133,7 @@ namespace MoeMate.Desktop
         Profile profile;
         readonly SettingsStore storage=new();
         string file,marker,demo,status="Starting…",probe;
+        string builtinName="Orbit",fallback;
         bool busy,ready;
         int revision,loadTicket;
         float last,sleepBias;
@@ -169,7 +170,22 @@ namespace MoeMate.Desktop
             partner=UnityHost.AvatarFactory.Create(camera);
             slot=UnityHost.AvatarFactory.Create(camera);
             host=gameObject.AddComponent<MacHost>();
-            demo=Path.Combine(Application.streamingAssetsPath,UnityHost.AvatarFactory.IsAvailable("vrm")?"Orbit.vrm":"Puff.moe2d");
+            bool vrm=UnityHost.AvatarFactory.IsAvailable("vrm");
+            fallback=demo=Path.Combine(Application.streamingAssetsPath,vrm?"Orbit.vrm":"Puff.moe2d");
+            builtinName=vrm?"Orbit":"Puff";
+            string local=Path.Combine(Application.streamingAssetsPath,"LocalDefault","Avatar.vrm");
+            if(vrm && File.Exists(local)){
+                demo=local;
+                builtinName="Built in";
+                string name=Path.Combine(Path.GetDirectoryName(local),"Name.txt");
+                try {
+                    if(File.Exists(name) && new FileInfo(name).Length<=1024){
+                        string title=File.ReadAllText(name).Trim();
+                        if(!string.IsNullOrWhiteSpace(title))builtinName=title;
+                    }
+                } catch(IOException e){Debug.LogWarning(e.Message);}
+                catch(UnauthorizedAccessException e){Debug.LogWarning(e.Message);}
+            }
             trace=Environment.GetCommandLineArgs().Contains("-desktopTrace");
             if(trace && int.TryParse(Argument("-benchFPS"),out int cap) && (cap==24 || cap==60))benchFps=cap;
             probe=Argument("-moeProbe");
@@ -247,7 +263,7 @@ namespace MoeMate.Desktop
         void Refresh()
         {
             host.AvatarFeatures=slot.Current?.Info.Features??Feature.None;
-            host.Menu(MenuModel.Describe(settings,slot.Current?.Info,profile,status,busy,pools?.Missing,interacting,temperament?.Feeling??Feeling.Calm,Tr,meter,senseFlags,danceManual,dancePaused,dance.Pose.slot,host.RenderSamples,ambientReady,ClosetMenu(),groupSize,buildingGroup,pools?.DanceTitles(),PortraitFolder,following,startAt!=0,dance.Playing,WaitingApp,remoteTitle,revision,voices.Count,priorControls!=null),settings);
+            host.Menu(MenuModel.Describe(settings,slot.Current?.Info,profile,status,busy,pools?.Missing,interacting,temperament?.Feeling??Feeling.Calm,Tr,meter,senseFlags,danceManual,dancePaused,dance.Pose.slot,host.RenderSamples,ambientReady,ClosetMenu(),groupSize,buildingGroup,pools?.DanceTitles(),PortraitFolder,following,startAt!=0,dance.Playing,WaitingApp,remoteTitle,revision,voices.Count,priorControls!=null,builtinName,demo),settings);
             Character(true);
             ShowTuning(false);
         }
@@ -336,7 +352,7 @@ namespace MoeMate.Desktop
                 revision++;
                 if(revision>1)SaveFullness();
                 ClearGroup();CloseDialogue();
-                wearTicket++;wearBusy=false;undoLook=null;
+                wearTicket++;wearBusy=false;undoLook=null;undoChibiReturn=null;
                 life.Select(Prop.None);Window.Command(10);props.Draw(life,Vector2.zero,0);
                 Window.Command(13);
                 if(forget!=null)Forget(forget);
@@ -344,11 +360,13 @@ namespace MoeMate.Desktop
                 props.Install(null);
                 partner.Clear();ClearVoices();resumeVoice=false;sparks.Clear();
                 messages=new EventPicker(Environment.TickCount);stateProp=Prop.None;feedbackState=Activity.Idle;
+                hover.Reset();touch="none";
                 Panels.Studio(null,false);
                 if(editing)Panels.Expressions(null);
                 editing=interacting=false; Window.Command(8);
                 poolTicket++; poolBusy=false; pools=null;
                 var info=slot.Current.Info;
+                if(path==demo)builtinName=info.Name;
                 profile=prepared;
                 if(profile!=null){
                     if(!settings.library.Contains(profile))settings.library.Add(profile);
@@ -385,7 +403,10 @@ namespace MoeMate.Desktop
                     Debug.LogException(e);return;
                 }
                 Debug.LogWarning("Import failed: "+(probe==null?e.Message:e.ToString()));
-                if(slot.Current==null && !safe){Load(demo,true);return;}
+                if(slot.Current==null && (!safe || demo!=fallback)){
+                    if(path==demo){demo=fallback;builtinName=UnityHost.AvatarFactory.IsAvailable("vrm")?"Orbit":"Puff";}
+                    Load(demo,true);return;
+                }
                 status="Import failed · "+Tr(e.Message);
                 if(Window.Ready && ringing==Notice.None){
                     Notifications.Notice(Tr(e.Message switch{
@@ -668,8 +689,12 @@ namespace MoeMate.Desktop
                 case "random":settings.random=!settings.random;break;
                 case "pin":settings.pinned=!settings.pinned;break;
                 case "track":settings.tracking=!settings.tracking;break;
+                case "hover":EditHover(arg);return;
                 case "pass":settings.pass=!settings.pass;break;
                 case "edge":settings.edge=int.Parse(arg);break;
+                case "windowPose":
+                    if(arg!="sit" && arg!="prone")return;
+                    settings.windowProne=arg=="prone";break;
                 case "height":settings.windowSitYOffset=int.Parse(arg)/100f;break;
                 case "heightStep":settings.windowSitYOffset=Mathf.Clamp(settings.windowSitYOffset+int.Parse(arg)/100f,-.1f,.1f);break;
                 case "depthStep":settings.windowSitCliffOffset=Mathf.Clamp(settings.windowSitCliffOffset+int.Parse(arg)/100f,-.4f,.4f);break;
@@ -760,7 +785,7 @@ namespace MoeMate.Desktop
             {
                 life.Select(Prop.None);Window.Command(10);props.Draw(life,Vector2.zero,0);
             }
-            if(Window.Hidden || slot.Current==null)return;
+            if(Window.Hidden || slot.Current==null){hover.Reset();return;}
             Trail();
             float dt=Time.unscaledDeltaTime;
             bool impulse=Mathf.Abs(Input.DragX)+Mathf.Abs(Input.DragY)>.1f;
@@ -776,7 +801,13 @@ namespace MoeMate.Desktop
                 held=act=="drag";sitting=act=="seat";touching=actDown;
                 dx=held?32*Mathf.Sin(5*actElapsed):0;dy=held?12:0;
             }
-            Motion motion=behavior.Tick(pause || touching || life.Busy?0:dt,held,sitting,dx,dy,Input.Left,Input.Right,settings.locked || stage!=0);
+            bool interactionBlocked=Input.Paused || (Input is UnityHost.IDesktopInteractionInput uiInput && uiInput.InteractionBlocked);
+            string hoverRegion=HoverTick(dt,!pause && !interactionBlocked && !held && !touching && !life.Busy &&
+                !wearBusy && !poolBusy && !buildingGroup && groupSize==1 && !dance.Playing && !danceManual &&
+                !(sitting && settings.windowProne) && pools?.Previewing!=true && act==null &&
+                (behavior.Current.State==Activity.Idle || sitting),Input.Cursor);
+            if(hoverRegion!=null)behavior.Attend();
+            Motion motion=behavior.Tick(pause || touching || hoverRegion!=null || life.Busy?0:dt,held,sitting,dx,dy,Input.Left,Input.Right,settings.locked || stage!=0);
             if(motion.State==Activity.Walk && !pause)
             {
                 if(!walking)travel=0;
@@ -811,7 +842,7 @@ namespace MoeMate.Desktop
             if(slot.Current.TryAnchor("head",out _,out float y))headY=y;
             var target=settings.tracking?Vector2.ClampMagnitude((Input.Cursor-new Vector2(.5f,headY))*1.4f,1):Vector2.zero;
             if(act!=null)target=act=="gaze"?new Vector2(.92f,.24f):Vector2.zero;
-            var reaction=Activities(pause?0:dt,motion,touching,ref target);
+            var reaction=Activities(pause?0:dt,motion,touching || hoverRegion!=null,ref target);
             bool transportBlocked=pause && (busy || !Input.BrowsingPanel);
             UpdateDance(dt,motion,touching,transportBlocked,ref reaction);
             if(dance.Playing)pause=transportBlocked;
@@ -822,18 +853,18 @@ namespace MoeMate.Desktop
             bool freeze=dance.Playing && Frozen;
             BindLinkedDance(pair);
             if(!linkedPlayback)
-                pools?.Update(slot.Current,motion,pause || touching || freeze?0:dt,trace,dance.Playing,Dance,pair);
+                pools?.Update(slot.Current,motion,pause || touching || hoverRegion!=null || freeze?0:dt,trace,dance.Playing,Dance,pair);
             UpdateMedia(pause || freeze);
             PublishDance(pause || freeze);
             var frame=new AvatarFrame{Mouth=opening,MouthWide=wide,MouthRound=round,Seconds=t,Delta=pause || freeze?0:dt,
                 Rig=Prefs.rig,GazeX=target.x,GazeY=target.y,HeadWeight=settings.headBlend,EyeWeight=settings.eyeBlend,SpineWeight=settings.spineBlend,Spine=target.x,Blink=motion.Blink,
                 Layer=pools?.Layer??MotionLayer.Full,PlaybackSpeed=pools?.Rate??1,WindowPixels=pixels,Touching=touching,ContactX=Input.Contact.x,ContactY=Input.Contact.y,
-                CursorX=Input.Cursor.x,CursorY=Input.Cursor.y,
+                CursorX=Input.Cursor.x,CursorY=Input.Cursor.y,HoverRegion=hoverRegion,
                 Masculine=Options.masculine,Entrance=Options.entrance,
                 ForceX=Options.inertia?dx:0,ForceY=Options.inertia?dy:0,
                 Reaction=reaction,Motion=motion,Dance=dance.Pose,
                 DanceClip=pools?.UsingDance==true,ClipTime=pools?.ClipTime??0,AutoExpressions=Options.autoExpressions,
-                Zoom=stage!=0?1:profile?.zoom??settings.demoZoom,Dragging=held,Sitting=sitting,SeatHeight=settings.anchor,SeatOffset=settings.windowSitYOffset};
+                Zoom=stage!=0?1:profile?.zoom??settings.demoZoom,Dragging=held,Sitting=sitting,WindowProne=settings.windowProne,SeatHeight=settings.anchor,SeatOffset=settings.windowSitYOffset};
             if(linkedPlayback){
                 frame.DanceClip=LinkedClip;frame.ClipTime=linkedTime;frame.PlaybackSpeed=remote.rate;
                 frame.Layer=remote.layer;
@@ -860,9 +891,10 @@ namespace MoeMate.Desktop
                     maxDrift=Mathf.Max(maxDrift,Mathf.Abs(a.Time-b.Time));duetFrames++;
                 }
             }
-            if(slot.Current is IAvatarContactStats contact && touch!=contact.Touch)
+            string currentTouch=slot.Current is IAvatarContactStats contact?contact.Touch:hoverRegion??"none";
+            if(touch!=currentTouch)
             {
-                touch=contact.Touch;
+                touch=currentTouch;
                 if(touch!="none")
                 {
                     temperament.Reward(true);Save();Refresh();
@@ -872,6 +904,7 @@ namespace MoeMate.Desktop
                 }
                 if(trace)Debug.Log($"Contact {touch} bond={Prefs.bond:F3}");
             }
+            SustainFeedback(currentTouch);
             if(trace && slot.Current is IAvatarContactStats stats)
             {
 
@@ -888,8 +921,8 @@ namespace MoeMate.Desktop
             }
             // The desktop camera spans two world units. Applying the full
             // reference depth here cuts completely through narrow torsos.
-            float hipDepth=(slot.Current as IAvatarSeatDepth)?.CameraDepth??4f;
-            Window.UpdateDepth(hipDepth+settings.windowSitCliffOffset*.25f);
+            float supportDepth=(slot.Current as IAvatarSeatDepth)?.CameraDepth??4f;
+            Window.UpdateDepth(supportDepth+settings.windowSitCliffOffset*.25f);
         }
         IEnumerator LaunchMotion()
         {
@@ -901,6 +934,7 @@ namespace MoeMate.Desktop
             if(trace && Argument("-motionCheck")=="dialogueLifecycle"){yield return TestDialogueLifecycle();yield break;}
             if(trace && Argument("-motionCheck")=="dialogueScope"){yield return TestDialogueScope();yield break;}
             if(trace && Argument("-motionCheck")=="modules"){yield return TestModules();yield break;}
+            if(trace && Argument("-motionCheck")=="polish" && Argument("-instance")?.StartsWith("polish_")==true){yield return PolishCheck();yield break;}
             if(trace && Argument("-motionCheck")=="adapters"){yield return TestAdapters();yield break;}
             if(trace && Argument("-motionCheck")=="media"){yield return TestMedia();yield break;}
             if(trace && Argument("-motionCheck")=="recital" && Panels.Ready){yield return TestRecital();yield break;}

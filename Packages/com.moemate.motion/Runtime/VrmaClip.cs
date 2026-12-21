@@ -56,6 +56,16 @@ namespace MoeMate.Vrm
         public static VrmaClip Read(string path)
         {
             using var stream=File.OpenRead(path);
+            return Read(stream);
+        }
+        public static VrmaClip Read(byte[] bytes)
+        {
+            if(bytes==null)throw new ArgumentNullException(nameof(bytes));
+            using var stream=new MemoryStream(bytes,false);
+            return Read(stream);
+        }
+        static VrmaClip Read(Stream stream)
+        {
             Require(stream.Length>=28,"Incomplete VRMA header");
             Require(stream.Length<=32*1024*1024,"VRMA exceeds 32 MiB");
             using var sha=System.Security.Cryptography.SHA256.Create();

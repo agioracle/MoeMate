@@ -49,6 +49,11 @@ static class Program
             bool hit=actor.HitTest((i%actor.Width+.5f)/actor.Width,(i/actor.Width+.5f)/actor.Height,out _);
             Check(hit==(rgba[4*i+3]!=0),"alpha");
         }
+        var resting=(byte[])rgba.Clone();
+        for(int i=0;i<20;i++)actor.ApplyFrame(new AvatarFrame{Delta=.05f,HoverRegion="head"});
+        actor.Render(rgba);Check(!rgba.SequenceEqual(resting),"hover face response");
+        actor.ApplyFrame(new AvatarFrame{Delta=0});
+        actor.Render(rgba);Check(rgba.SequenceEqual(resting),"paused hover release");
         Check(actor.Set(new Channel(ChannelKind.Parameter,"ParamMouthOpenY"),1)==Support.Missing,"unknown channel");
         Check(actor.Set(actor.Info.Channels[0],.8f)==Support.Applied,"artist channel");
         Check(actor.Play("hop",0,true,0)==Support.Applied,"motion");

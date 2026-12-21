@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 namespace MoeMate.Desktop
 {
-    public sealed partial class MacHost : MonoBehaviour, UnityHost.IDesktopWindow, UnityHost.IDesktopInput, UnityHost.IDesktopNotifications, UnityHost.IDesktopPanels
+    public sealed partial class MacHost : MonoBehaviour, UnityHost.IDesktopWindow, UnityHost.IDesktopInput, UnityHost.IDesktopInteractionInput, UnityHost.IDesktopNotifications, UnityHost.IDesktopPanels
     {
         [DllImport("MoeDesktop")] static extern int MMStart(int x,int y);
         [DllImport("MoeDesktop")] static extern void MMMenu(string json,int pinned,int pass,int edge,float anchor);
@@ -33,6 +33,7 @@ namespace MoeMate.Desktop
         public Feature AvatarFeatures=Feature.Humanoid;
         public bool Paused=>state[64]!=0;
         public bool BrowsingPanel=>state[64]==2;
+        public bool InteractionBlocked=>Paused || ((int)state[69]&16)!=0;
         [DllImport("MoeDesktop")] static extern void MMExpressions(string json,int refresh);
         public void Expressions(string json,bool refresh=false){if(Ready)MMExpressions(json,refresh?1:0);}
         [DllImport("MoeDesktop")] static extern void MMStudio(string json,int refresh);
@@ -67,7 +68,7 @@ namespace MoeMate.Desktop
         public float IdleSeconds=>state[68];
         [DllImport("MoeDesktop")] static extern void MMCheckTap(float x,float y);
         internal void CheckTap(float x,float y){if(Ready)MMCheckTap(x,y);}
-        internal int InputFlags=>(int)state[69];
+        internal int InputFlags=>(int)state[69]&15;
         readonly float[] state=new float[71];
         public int CueBits=>(int)state[70];
         [DllImport("MoeDesktop")] static extern void MMMessage(string text,int speed);

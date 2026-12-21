@@ -224,7 +224,7 @@ namespace MoeMate.Desktop
                 commands.Add(op);
             }
             try{
-                Add("Import VRM…","pick");Add("Chat","chat");Add("Chat settings","chatSettings");Add(UnityHost.AvatarFactory.IsAvailable("vrm")?"Orbit":"Puff","demo",config.selected==null);
+                Add("Import VRM…","pick");Add("Chat","chat");Add("Chat settings","chatSettings");Add((string)(string.IsNullOrEmpty(menuJson)?null:JObject.Parse(menuJson)["builtinName"])??(UnityHost.AvatarFactory.IsAvailable("vrm")?"Orbit":"Puff"),"demo",config.selected==null);
                 var library=CreatePopupMenu();
                 if(library!=IntPtr.Zero){
                     foreach(var entry in config.library){

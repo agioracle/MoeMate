@@ -46,7 +46,7 @@
         NSString *key=model.representedObject;
         BOOL missing=[menuStats[@"portraits"][key][@"missing"] boolValue];
         y-=64;menuBlock(body,y,60);[self windowPortrait:key body:body y:y];
-        NSString *name=[key isEqual:@"demo"]?@"Orbit":model.title;
+        NSString *name=[key isEqual:@"demo"]?(menuStats[@"builtinName"]?:@"Orbit"):model.title;
         NSString *file=[menuStats[@"portraits"][key][@"file"] lastPathComponent]?:tr(@"Built in");
         menuText(body,name,NSMakeRect(67,y+28,220,24),17,0);
         menuText(body,file,NSMakeRect(67,y+6,220,21),13,0);

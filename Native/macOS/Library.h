@@ -63,7 +63,7 @@ static NSImage *readPortrait(NSString *path){
     if([folder isKindOfClass:NSString.class] && name.length && [name isEqual:name.lastPathComponent])
         generated=[folder stringByAppendingPathComponent:[name stringByAppendingPathExtension:@"png"]];
     // First visit from a user profile may precede any load of the bundled robot.
-    NSURL *robot=[key isEqual:@"demo"]?[NSBundle.mainBundle.builtInPlugInsURL URLByAppendingPathComponent:@"MoeDesktop.bundle/Contents/Resources/Orbit.png"]:nil;
+    NSURL *robot=([key isEqual:@"demo"] && !file.length)?[NSBundle.mainBundle.builtInPlugInsURL URLByAppendingPathComponent:@"MoeDesktop.bundle/Contents/Resources/Orbit.png"]:nil;
     if(!file.length && !generated && !robot)return;
     __weak AvatarMedallion *weak=self;
     [jobs addOperationWithBlock:^{

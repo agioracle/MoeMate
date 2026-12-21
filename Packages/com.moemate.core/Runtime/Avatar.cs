@@ -30,6 +30,7 @@ namespace MoeMate
         public string Format, Name, Author, License, Source, Fingerprint;
         public long Triangles;
         public Feature Features;
+        public InteractionFeature Interactions;
         public IReadOnlyList<Channel> Channels = Array.Empty<Channel>();
         public IReadOnlyList<string> Warnings = Array.Empty<string>();
         public byte[] Thumbnail;
@@ -52,6 +53,10 @@ namespace MoeMate
         public float ForceX,ForceY;
         public float Seconds, Delta, GazeX, GazeY, Blink, Mouth, MouthWide, MouthRound, Zoom, SeatHeight, SeatOffset, Spine, SpineWeight, HeadWeight, EyeWeight;
         public bool Dragging, Sitting, Touching;
+        // Optional semantic hover; explicit press and drag retain priority.
+        public string HoverRegion;
+        // Uses the same native window attachment as Sitting; ignored while detached.
+        public bool WindowProne;
         public float PlaybackSpeed,WindowPixels,ContactX,ContactY,CursorX,CursorY;
         public MotionLayer Layer;
         public Motion Motion;

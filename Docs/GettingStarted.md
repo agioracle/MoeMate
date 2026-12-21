@@ -14,6 +14,9 @@
 
 仓库中的 `Assets/StreamingAssets/Orbit.vrm` 和 `Samples/Characters/OrbitClassic.vrm` 分别提供自有 VRM 1.0 与 0.x 样例；`Puff.moe2d` 是自有二维适配样例。
 
+本机可使用个人默认 VRM：将模型放到 `Assets/StreamingAssets/LocalDefault/Avatar.vrm`，并在同目录的 `Name.txt` 写入角色名称。未选择其他角色时启动加载该模型，角色库的内置入口也指向它；导入失败则回退到 Orbit。该目录及其 Unity 元数据被 Git 忽略，个人模型不会随源码提交。StreamingAssets 会进入本机构建，因此包含受限模型的应用也仅供本地使用，发布前移除该目录并重新构建。保留模型随附的原始许可说明。
+
+
 ## 常用操作
 
 右键菜单用于角色、互动和设置。鼠标进入角色窗口后，在底部选择对话、喂食、玩耍、跳舞或倒计时。对话按钮只打开会话；服务地址、语音和事件在设置中配置。设置面板可返回上一层，并自动靠近角色左右侧。

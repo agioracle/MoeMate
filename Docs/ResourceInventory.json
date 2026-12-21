@@ -105,6 +105,20 @@
       "origin": "original",
       "license": "MIT",
       "source": "Standalone rendering of original Orbit, Orbit Classic and Puff samples"
+    },
+    {
+      "path": "Samples/Motions/WindowLean.vrma",
+      "sha256": "04ad15fc54135301415a316c37120e6ee27a9f68b65ceba3f27780682eb27f41",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Tools/motion-samples.py: original supported three-quarter prone animation"
+    },
+    {
+      "path": "Packages/com.moemate.vrm/Runtime/Resources/MoeMate/WindowLean.bytes",
+      "sha256": "04ad15fc54135301415a316c37120e6ee27a9f68b65ceba3f27780682eb27f41",
+      "origin": "original",
+      "license": "MIT",
+      "source": "Tools/motion-samples.py: original supported three-quarter prone animation"
     }
   ]
 }

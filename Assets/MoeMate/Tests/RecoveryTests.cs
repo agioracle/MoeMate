@@ -29,6 +29,18 @@ namespace MoeMate.Tests
             Assert.AreEqual(17,restored.x);
             Assert.AreEqual("zh-Hans",restored.language);
         }
+        [Test] public void WindowPoseRecoversWithDisplayScope()
+        {
+            var store=new SettingsStore();
+            var settings=new Settings{windowProne=true,language="en"};
+            store.Save(path,settings);
+            settings.windowProne=false;settings.language="zh-Hans";
+            store.Save(path,settings);
+            File.WriteAllText(path,File.ReadAllText(path).Replace("\"windowProne\":false","\"windowProne\":true"));
+            var restored=store.Load(path,out bool recovered);
+            Assert.IsTrue(recovered);Assert.AreEqual("display",store.Restored);
+            Assert.IsTrue(restored.windowProne);Assert.AreEqual("zh-Hans",restored.language);
+        }
         [Test]public void FutureScopeNeverOverwritesData(){
             var store=new SettingsStore();
             store.Save(path,new Settings());

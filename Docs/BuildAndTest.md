@@ -42,3 +42,12 @@ bash Tools/rebuild.sh
 `Tools/check-player.sh -vrm "/absolute/path/to/owned-avatar.vrm"` 可验证用户自有模型。`check-library.py`、`check-dialogue-lifecycle.py`、`check-instances.py` 等明确场景只在需要时运行，参数见各工具的 `--help`。诊断数据放在被忽略的 Evidence 中，不能上传个人路径、服务凭据或外部模型图像。
 
 默认验证不启动长稳、性能比较、系统音频采集或生成音频。此类检查需要单独安排和相应用户授权。测试暂停后不得自动恢复长时间测试。
+
+## 默认动作与悬停回归
+
+`python3 Tools/check-companion-polish.py --app Builds/MoeMate.app --out Evidence/CompanionPolishRun` 启动三个隔离 macOS Player，使用自有 VRM 1.0、VRM 0.x 和 Puff 二维样例。场景通过宿主输入契约提供受控输入，记录渲染画面、原生窗口覆盖、停留触发、菜单/拖动中断、Q 版恢复、粒子和持久化；这不是 OS 鼠标事件注入或跨平台真机验收。新增 EditMode 检查覆盖停留/冷却/重触发、旧配置和角色隔离；PlayMode 使用真实导入模型验证头手命中、IK、中断和新待机姿态。
+
+
+`python3 Tools/check-hover-pointer.py --app Builds/MoeMate-CompanionPolish.app --out Evidence/PointerCheck` 使用系统指针在本次隔离 Player 的头、手区域真实停留；不替换 `IDesktopInput`。它检查停留延迟、到期不重复和伸手跟随，只截图自己的窗口。`--model vrm0` 或 `--model flat` 可换自有样例，`--interactive` 保留隔离窗口用于原生菜单和拖动复验。运行前等待输入空闲，检测到用户输入或锁屏时停止；仅在指针仍位于测试位置时恢复原位置，不请求或更改系统权限。菜单和拖动仍需在该窗口用原生 UI 操作验证，不能把受控输入回归当作这部分的替代。
+
+菜单暂停后的释放在 PlayMode 中单独验证：即使 `AvatarFrame.Delta` 为零，先前的悬停接触也必须解除。原生 AppKit 回归检查舞蹈浏览器阻止互动但不暂停播放，避免把两种状态混为一谈。

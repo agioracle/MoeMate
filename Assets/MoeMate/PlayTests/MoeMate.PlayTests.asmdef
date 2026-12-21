@@ -7,9 +7,15 @@
     "MoeMate.UnityHost",
     "MoeMate.Model3",
     "MoeMate.Model3.Unity",
-    "MoeMate.Motion"
+    "MoeMate.Motion",
+    "VRM10"
   ],
   "optionalUnityReferences": [
     "TestAssemblies"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Newtonsoft.Json.dll"
   ]
 }

@@ -47,6 +47,7 @@ namespace MoeMate.Desktop
             copy.tracking=source.tracking;copy.random=source.random;
             copy.edge=source.edge;copy.edgeHide=source.edgeHide;copy.anchor=source.anchor;
             copy.windowSitYOffset=source.windowSitYOffset;copy.windowSitCliffOffset=source.windowSitCliffOffset;
+            copy.windowProne=source.windowProne;
             copy.headBlend=source.headBlend;copy.eyeBlend=source.eyeBlend;copy.spineBlend=source.spineBlend;
             copy.saver=source.saver;copy.large=source.large;
             copy.SetColors(source.theme,source.uiHueShift,source.uiSaturation);
@@ -78,6 +79,7 @@ namespace MoeMate.Desktop
         public float demoZoom=1,anchor=.4f,demoFullness;
         public float headBlend=.7f,eyeBlend=1f,spineBlend=.5f;
         public float windowSitYOffset=-.02f,windowSitCliffOffset=-.12f;
+        public bool windowProne;
         public bool pinned=true,pass=true,random,tracking=true;
         public string selected;
         public List<string> blocked=new List<string>();
@@ -151,7 +153,7 @@ namespace MoeMate.Desktop
     {
         static object Item(string title,string action=null,bool check=false,object children=null,bool literal=false)
             =>new {title,action,@checked=check,children,literal};
-        public static string Describe(Settings s,AvatarInfo info,Profile current,string status,bool busy,HashSet<string> missing=null,bool interacting=false,Feeling feeling=Feeling.Calm,Func<string,string> localize=null,string meter="Off",int flags=0,bool manual=false,bool paused=false,int slot=0,int samples=0,bool ambient=false,object closet=null,int ensemble=1,bool building=false,string[] danceClips=null,string portraitFolder=null,bool following=false,bool scheduled=false,bool performing=false,bool waitingApp=false,string remoteTitle=null,int eventRevision=0,int voiceCount=0,bool canUndoSettings=false)
+        public static string Describe(Settings s,AvatarInfo info,Profile current,string status,bool busy,HashSet<string> missing=null,bool interacting=false,Feeling feeling=Feeling.Calm,Func<string,string> localize=null,string meter="Off",int flags=0,bool manual=false,bool paused=false,int slot=0,int samples=0,bool ambient=false,object closet=null,int ensemble=1,bool building=false,string[] danceClips=null,string portraitFolder=null,bool following=false,bool scheduled=false,bool performing=false,bool waitingApp=false,string remoteTitle=null,int eventRevision=0,int voiceCount=0,bool canUndoSettings=false,string builtinName="Orbit",string builtinPath=null)
         {
             string L(string key)=>localize?.Invoke(key)??key;
             // Routing is independent of language, keyboard hints and user-provided names.
@@ -206,7 +208,8 @@ namespace MoeMate.Desktop
                 portraits[action]=new {binding=entry.BindingKey,file=entry.path,missing=!File.Exists(entry.path)};
                 library.Add(Item(entry.name??Path.GetFileNameWithoutExtension(entry.path)??"VRM",action,entry==current,literal:true));
             }
-            library.Insert(0,Item("Orbit   ·   Built in","demo",current==null));
+            if(builtinPath!=null)portraits["demo"]=new {file=builtinPath,missing=!File.Exists(builtinPath)};
+            library.Insert(0,Item(builtinName+"   ·   "+L("Built in"),"demo",current==null,literal:true));
             Add("character",Item("Characters",children:library));
 
             if(building)Add("character",Item("Loading…"));
@@ -240,7 +243,11 @@ namespace MoeMate.Desktop
                 })).ToArray()));
             var b=current?.behavior??s.behavior;
             var prefs=current?.preferences??s.orbitPreferences;
+            if(info!=null)libraryOptions.Add(AdaptationMenu(info));
             Add("character",Item("Manage library",children:libraryOptions));
+            if(info!=null){
+                Add("settings",HoverMenu(prefs,info));
+            }
             Add("settings",Item("Performance",children:new[]{
                 Item("Active frame limit"),
                 Item("24 fps","fps:24",prefs.frameLimit==24),
@@ -341,6 +348,10 @@ namespace MoeMate.Desktop
             Add("desktop",Item("Click through clear areas","pass",s.pass));
             if(info!=null && (info.Features&Feature.Humanoid)!=0)Add("desktop",Item("Snap to window",children:new[]{"Off","Top","Bottom","Nearest"}.Select((v,i)=>Item(v,"edge:"+i,s.edge==i)).ToArray()));
             if(info!=null && (info.Features&Feature.Humanoid)!=0)Add("desktop",Item("Find nearby window","nearby",prefs.nearbySeat));
+            if(info!=null && (info.Features&Feature.Humanoid)!=0)Add("desktop",Item("Window pose",children:new[]{
+                Item("Sit on window","windowPose:sit",!s.windowProne),
+                Item("Lie prone on window","windowPose:prone",s.windowProne)
+            }));
             if(info!=null && (info.Features&Feature.Humanoid)!=0)Add("desktop",Item("Seat position",children:new[]{
                 Item("Snap anchor",children:new[]{28,32,35,40,45,48}.Select(v=>Item(v+"%","anchor:"+v,Mathf.Approximately(s.anchor,v/100f))).ToArray()),
                 Item("Seat height",children:new[]{-8,-6,-4,-2,0,2,4,6,8}.Select(v=>Item((-v).ToString("+0;-0;0")+"%","height:"+v,Mathf.Approximately(s.windowSitYOffset,v/100f))).ToArray()),
@@ -355,7 +366,7 @@ namespace MoeMate.Desktop
                status!="Put away" && status!="Drag to move" && status!="Touch the ball to bounce" &&
                status!="Bring food to the face" && status!="Motion pools ready")
                 Add("settings",Item(L(status),literal:true));
-            return JsonConvert.SerializeObject(new {rows,portraits,shortcuts=DesktopHotkeys.Bindings,portraitFolder,s.edgeHide,s.uiHueShift,s.uiSaturation,s.theme,s.language,s.large,canUndoSettings,eventRevision,prefs.messages,voiceCount,s.reminders.bubbles,following,scheduled,performing,waitingApp,remoteTitle,dance.allowedApps,currentKey=current==null?"demo":"select:"+current.id,currentName=current?.name,s.wheelOrder,personality=L(prefs.personality.ToString()),motionCount=entries.Count,
+            return JsonConvert.SerializeObject(new {rows,portraits,shortcuts=DesktopHotkeys.Bindings,portraitFolder,s.edgeHide,s.uiHueShift,s.uiSaturation,s.theme,s.language,s.large,canUndoSettings,eventRevision,prefs.messages,voiceCount,s.reminders.bubbles,following,scheduled,performing,waitingApp,remoteTitle,dance.allowedApps,currentKey=current==null?"demo":"select:"+current.id,builtinName,currentName=current?.name??info?.Name??builtinName,s.wheelOrder,personality=L(prefs.personality.ToString()),motionCount=entries.Count,
                 fullness=Mathf.RoundToInt((current?.fullness??s.demoFullness)*100),
                 propName=string.IsNullOrEmpty(prefs.propPath)?null:Path.GetFileNameWithoutExtension(prefs.propPath),
                 chatModel=s.dialogue?.model,

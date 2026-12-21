@@ -14,7 +14,7 @@ namespace MoeMate.Desktop
         static readonly string[] scopes={"global","display","characters","session","extensions"};
         static string Scope(string key)=>key switch{
             "x" or "y" or "edge" or "pinned" or "locked" or "large" or "pass" or "edgeHide" or "anchor" or
-                "windowSitYOffset" or "windowSitCliffOffset" or "blocked" or "saver"=>"display",
+                "windowSitYOffset" or "windowSitCliffOffset" or "windowProne" or "blocked" or "saver"=>"display",
             "library" or "behavior" or "demoZoom" or "demoFullness"=>"characters",
             "selected" or "random" or "reminders"=>"session",
             "orbitMotions" or "orbitPreferences" or "dance"=>"extensions",

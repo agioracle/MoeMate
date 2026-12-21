@@ -9,7 +9,7 @@ An open-source desktop companion engine for user-owned VRM and 2D characters. Bu
 ## Features
 
 - VRM 0.x / 1.0 import, visual character library, generated portraits, safe character switching, and independent sessions.
-- Pointer tracking, dragging, transparent desktop windows, click-through, window seating, edge hiding, and recall on macOS.
+- Pointer tracking, dragging, transparent desktop windows, click-through, window seating and full-body prone animation, edge hiding, and recall on macOS.
 - Procedural behavior, VRMA motion pools, expressions, hand interactions, food, toys, accessories, clothing, and material adjustments.
 - Local or cloud chat through compatible services, queued speech, interruption, and lip synchronization. Connections are opt-in.
 - System-audio dance triggering, local dance media, multi-character ensembles, and coordination between desktop windows.
@@ -30,6 +30,8 @@ unity projects open "$PWD"
 Open `Assets/Scenes/MoeMateDesktop.unity`. The original **Orbit** VRM and **Puff** 2D sample are included. To build a standalone application, close the Editor for this project and run `bash Tools/rebuild.sh`. The output is `Builds/MoeMate.app`. Without Unity CLI, open the project through Unity Hub and use the same scene and Build Settings.
 
 Right-click the character to open the radial menu. Choose **Character** to import a model. Hover near the bottom of the character window for chat, food, play, dance, and timer shortcuts. See the [first-use guide](Docs/GettingStarted.md).
+
+On macOS, humanoid characters can use **Settings → Window & seat → Window pose → Lie prone on window**. Drag the character onto a window edge and release, or switch poses while attached. The dedicated animation lays the body prone across the window top in a three-quarter view, with the chest supported, head upright, knees bent and a breathing loop. It shares the seating snap and follow behavior; dragging releases the pose. The choice is saved with window settings.
 
 ## Modules
 
@@ -63,3 +65,5 @@ Unity and desktop validation are described in [Build and test](Docs/BuildAndTest
 ## License and contributions
 
 MoeMate-owned code and original samples are [MIT licensed](LICENSE). Independently sourced dependencies retain their own notices and licenses; see [Third-party inventory](Docs/ThirdParty.md). Imported user content retains its owner's rights and is never automatically redistributed. See [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md).
+
+Human VRM companions include ten procedural idle poses. Optional per-character hover head pats and hand reaching are available in Settings; Character → Manage library → Model adaptation explains the loaded model’s capabilities. Heart, star and music-note feedback uses the existing effects setting. See [interaction contracts](Docs/Adapters.md) and the [user guide](Docs/UserGuide.md).

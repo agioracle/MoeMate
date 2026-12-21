@@ -30,3 +30,7 @@ Thumbs.db
 *.pfx
 *.key
 *.mobileprovision
+
+# Personal default avatar and its source notices (never redistribute)
+/Assets/StreamingAssets/LocalDefault/
+/Assets/StreamingAssets/LocalDefault.meta

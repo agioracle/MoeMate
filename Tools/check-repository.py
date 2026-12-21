@@ -5,7 +5,8 @@ from urllib.parse import unquote
 
 root=Path(__file__).resolve().parents[1]
 excluded={'.git','Library','Temp','Logs','UserSettings','Builds','Evidence','__pycache__'}
-files=[p for p in root.rglob('*') if p.is_file() and not any(x in excluded for x in p.relative_to(root).parts) and p.name!='.DS_Store']
+personal=root/'Assets/StreamingAssets/LocalDefault'
+files=[p for p in root.rglob('*') if p.is_file() and not p.is_relative_to(personal) and p!=personal.with_suffix('.meta') and not any(x in excluded for x in p.relative_to(root).parts) and p.name!='.DS_Store']
 errors=[]
 for p in files:
     relative=p.relative_to(root)
@@ -24,7 +25,7 @@ for p in files:
 inventory=json.loads((root/'Docs/ResourceInventory.json').read_text())
 approved={entry['path']:entry for entry in inventory['resources']}
 for p in files:
-    if p.suffix.lower() not in {'.vrm','.vrma','.glb','.moe2d','.png','.tgz','.ttf','.otf'}:continue
+    if p.suffix.lower() not in {'.vrm','.vrma','.glb','.moe2d','.png','.tgz','.ttf','.otf','.bytes'}:continue
     relative=p.relative_to(root).as_posix();entry=approved.get(relative)
     if not entry:errors.append(f'Resource has no origin record: {relative}');continue
     if hashlib.sha256(p.read_bytes()).hexdigest()!=entry['sha256']:errors.append(f'Resource changed: {relative}')

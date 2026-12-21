@@ -19,6 +19,7 @@ namespace MoeMate.Desktop
         int voiceTicket,voiceCount,emitted;
         float voiceAfter,fxAfter,menuAfter,trailAfter;
         Vector2 oldPointer;
+        float contactFxAfter;
         static AudioClip MakeClip(string key,VoiceSample data)
         {
             var clip=AudioClip.Create(key,data.Samples.Length/data.Channels,data.Channels,data.Rate,false);
@@ -147,19 +148,28 @@ namespace MoeMate.Desktop
                 impact.Play();
             }
             var at=Input.Cursor;
-            if(key=="food" || key=="dance" || key=="hello" || key=="head")
-                at=new Vector2(.5f,.8f);
-            Emit(at,14);
+            string anchor=key=="left"?"leftHand":key=="right"?"rightHand":"head";
+            if(slot?.Current!=null && slot.Current.TryAnchor(anchor,out float x,out float y))at=new Vector2(x,y);
+            Emit(at,14,key=="head" || key=="food"?2:key=="dance"?3:1);
+            contactFxAfter=now+.85f;
         }
-        void Emit(Vector2 at,int count)
+        void SustainFeedback(string region){
+            if(region!="head" || Time.unscaledTime<contactFxAfter)return;
+            contactFxAfter=Time.unscaledTime+.85f;
+            if(slot.Current.TryAnchor("head",out float x,out float y))Emit(new Vector2(x,y),4,2);
+        }
+        void Emit(Vector2 at,int count,int shape=1)
         {
             if(FX.theme==0)return;
             var pos=GetComponent<Camera>().ViewportToWorldPoint(new Vector3(Mathf.Clamp(at.x,.1f,.9f),Mathf.Clamp(at.y,.1f,.9f),.8f));
             for(int i=0;i<count;i++){
                 Color c=FX.theme==1?new Color(1,.43f,.64f):FX.theme==2?new Color(.19f,.95f,1):new Color(1,.77f,.18f);
                 var velocity=Random.insideUnitCircle*.5f+Vector2.up*.2f;
-                var item=new ParticleSystem.EmitParams{position=pos,velocity=velocity,startLifetime=Random.Range(.35f,.8f),
-                    startSize=Random.Range(.05f,.13f),startColor=Color.Lerp(c,Color.white,Random.value*.48f)};
+                c=Color.Lerp(c,Color.white,Random.value*.48f);
+                // Alpha carries the shape index; the shader supplies the visible opacity.
+                c.a=shape*.25f;
+                var item=new ParticleSystem.EmitParams{position=pos,velocity=velocity,startLifetime=Random.Range(.55f,1f),
+                    startSize=Random.Range(.07f,.14f),startColor=c};
                 sparks.Emit(item,1);emitted++;
             }
         }

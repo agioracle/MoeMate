@@ -2,7 +2,7 @@
 import json, math, struct
 from pathlib import Path
 
-def write(name, tracks):
+def write(name, tracks, duration=3, times=None, path=None):
     nodes, bones, views, accessors, channels, samplers = [], {}, [], [], [], []
     data = bytearray()
     def bone(key, parent, x, y):
@@ -22,6 +22,15 @@ def write(name, tracks):
         bone(side+'UpperArm','chest',.15*k,.12)
         bone(side+'LowerArm',side+'UpperArm',.26*k,0)
         bone(side+'Hand',side+'LowerArm',.24*k,0)
+        # Finger channels are optional; keep the other sample skeletons unchanged.
+        for finger in ['Thumb','Index','Middle','Ring','Little']:
+            parts=['Metacarpal','Proximal','Distal'] if finger=='Thumb' else ['Proximal','Intermediate','Distal']
+            parent=side+'Hand'
+            for part in parts:
+                key=side+finger+part
+                if any(track[0]==key for track in tracks):
+                    bone(key,parent,.03*k,0)
+                    parent=key
     def accessor(rows):
         start=len(data)
         for row in rows:
@@ -39,6 +48,19 @@ def write(name, tracks):
             expressions[key]=dict(node=len(nodes))
             nodes.append(dict(name=key))
             rows=[[v,0,0] for v in values]
+        elif axis=='rotation':
+            def mul(a,b):
+                x,y,z,w=a; X,Y,Z,W=b
+                return (w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W,w*W-x*X-y*Y-z*Z)
+            rows=[]
+            for x,y,z in values:
+                def q(a,k):
+                    v=[0,0,0,math.cos(math.radians(a)*.5)]
+                    v[k]=math.sin(math.radians(a)*.5)
+                    return v
+                # Unity's Euler order is Z, X, Y. Convert the authored normalized pose to glTF.
+                x,y,z,w=mul(mul(q(y,1),q(x,0)),q(z,2))
+                rows.append([x,-y,-z,w])
         else:
             rows=[]
             for angle in values:
@@ -49,7 +71,7 @@ def write(name, tracks):
         target=dict(node=(expressions if axis=='face' else bones)[key]['node'],
                     path='translation' if axis in ('face','height') else 'rotation')
         channels.append(dict(sampler=len(samplers),target=target))
-        samplers.append(dict(input=accessor([[3*i/(len(rows)-1)] for i in range(len(rows))]),
+        samplers.append(dict(input=accessor([[t] for t in (times if times is not None else [duration*i/(len(rows)-1) for i in range(len(rows))])]),
                              output=accessor(rows),interpolation='LINEAR'))
     ext=dict(specVersion='1.0',humanoid=dict(humanBones=bones))
     if expressions: ext['expressions']=dict(preset=expressions)
@@ -60,7 +82,7 @@ def write(name, tracks):
              bufferViews=views,accessors=accessors)
     raw=json.dumps(doc,separators=(',',':')).encode()
     raw+=b' '*(-len(raw)%4)
-    path=Path('Samples/Motions')/(name+'.vrma')
+    path=Path(path) if path is not None else Path('Samples/Motions')/(name+'.vrma')
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_bytes(struct.pack('<4sIII4s',b'glTF',2,len(raw)+28+len(data),len(raw),b'JSON')+
                      raw+struct.pack('<I4s',len(data),b'BIN\0')+data)
@@ -87,3 +109,49 @@ for side,k in [('left',1),('right',-1)]:
              (side+'LowerArm','y',[k*(15+9*math.sin(t)) for t in cycle]),
              (side+'Hand','x',[k*5*math.cos(t) for t in cycle])]
 write('Stroll',walk)
+
+# Original keyframes, informed by observing the reference's supported forearms and
+# five-second alternating kick. No reference animation is read by this generator.
+# Sample the authored sine at 16 Hz for smooth rotation interpolation. Four kicks
+# and two head-tilt cycles share a closed 20-second hold after the 1.3-second entry.
+entry=[0,.24,.55,.95]
+lean_times=entry+[1.3+i/16 for i in range(321)]
+lean=[]
+def lean_track(key,start,target):
+    rows=[]
+    for t in lean_times:
+        pose=target(max(0,t-1.3)) if callable(target) else target
+        a=min(1,t/1.3);a=a*a*(3-2*a)
+        rows.append(tuple(s+(v-s)*a for s,v in zip(start,pose)))
+    lean.append((key,'rotation',rows))
+lean_track('hips',(0,0,0),(87,42,0))
+lean_track('spine',(0,0,0),(-24,1,-1))
+lean_track('chest',(0,0,0),(-26,3,-4))
+lean_track('neck',(0,0,0),(-15.75,.35,.6))
+def lean_head(t):
+    # Ten-second supported head tilt, with a small coupled nod. The second
+    # harmonic eases into the tilted hold without making the neck sway.
+    phase=math.pi*t/5
+    tilt=.5-.5*math.cos(phase)+.11*math.sin(phase)**2
+    return (-19.8-3.4*tilt,-23.5-.4*tilt*tilt,2+9.6*tilt)
+lean_track('head',(0,0,0),lean_head)
+for side,k in [('left',1),('right',-1)]:
+    left=k==1
+    lean_track(side+'UpperArm',(0,5*k,64*k),(-19,22,70) if left else (-21,-27,-66))
+    lean_track(side+'LowerArm',(0,8*k,0),(-2,107,-8) if left else (-22,-103,6))
+    lean_track(side+'Hand',(0,0,0),(-5,0,3) if left else (-23,1,-3))
+    lean_track(side+'UpperLeg',(-82,3*k,0),(-7,2*k,4 if left else -1))
+    # Alternate at half a cycle. Keep the hips and upper legs planted while the
+    # knees provide the swing; feet stay pointed rather than being pulled back.
+    bend,swing=(92.75,15.25) if left else (90.5,18.5)
+    lean_track(side+'LowerLeg',(78,0,0),lambda t,k=k:(bend+swing*k*math.cos(2*math.pi*t/5),-3*k,-2*k))
+    lean_track(side+'Foot',(0,3*k,0),(39,9*k,10*k))
+    for finger,spread in [('Index',4),('Middle',0),('Ring',-4),('Little',-8)]:
+        for part,curl in [('Proximal',64),('Intermediate',88),('Distal',55)]:
+            lean_track(side+finger+part,(0,0,0),(0,spread*k if part=='Proximal' else 0,curl*k))
+    for part,pose in [('Metacarpal',(2,-15*k,6*k)),('Proximal',(0,-23*k,0)),('Distal',(0,-14*k,0))]:
+        lean_track(side+'Thumb'+part,(0,0,0),pose)
+write('WindowLean',lean,duration=21.3,times=lean_times)
+resource=Path('Packages/com.moemate.vrm/Runtime/Resources/MoeMate/WindowLean.bytes')
+resource.parent.mkdir(parents=True,exist_ok=True)
+resource.write_bytes(Path('Samples/Motions/WindowLean.vrma').read_bytes())

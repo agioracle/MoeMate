@@ -91,9 +91,13 @@ namespace MoeMate
     {
         public Look current=new();
         public Look[] slots=new Look[8];
+        // Only proportions are restored; clothing edits made in chibi mode remain intact.
+        public int[] chibiReturn;
         public void Normalize()
         {
             if(slots==null || slots.Length!=8)slots=new Look[8];
+            if(chibiReturn!=null && (chibiReturn.Length!=3 || chibiReturn[0]<30 || chibiReturn[0]>125 ||
+                chibiReturn[1]<70 || chibiReturn[1]>270 || chibiReturn[2]<60 || chibiReturn[2]>135))chibiReturn=null;
             try{(current??=new()).Validate();}catch(ArgumentException){current=new();}
             for(int i=0;i<8;i++)try{slots[i]?.Validate();}catch(ArgumentException){slots[i]=null;}
         }

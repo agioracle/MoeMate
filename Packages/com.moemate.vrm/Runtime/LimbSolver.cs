@@ -62,12 +62,34 @@ namespace MoeMate.Vrm
         Vector3 target,anchor;
         int support=-1,hand=-1;
         bool pressed,pat,shoulder;
+        string hoverRegion;
         float stroke,tilt;
         public float Comfort {get;private set;}
         public int Support=>support;
         public float Before {get;private set;}
         public float After {get;private set;}
         public string Touch=>pat?"head":shoulder?"shoulder":hand==0?"left":hand==1?"right":"none";
+        public bool HasHands=>arms[0].Ready && arms[1].Ready;
+        // Screen-space radii follow the imported model's current scale, including chibi.
+        public string Probe(float x,float y)
+        {
+            if(!float.IsFinite(x+y) || x<0 || x>1 || y<0 || y>1)return null;
+            float unit=2*camera.orthographicSize/Mathf.Max(1,camera.pixelHeight);
+            float scale=Mathf.Abs(head.lossyScale.x);
+            float Distance(Transform bone,Vector3 offset){
+                var p=camera.WorldToViewportPoint(bone.position+offset);
+                return Vector2.Distance(new Vector2((p.x-x)*camera.aspect,p.y-y),Vector2.zero)*2*camera.orthographicSize;
+            }
+            float best=float.PositiveInfinity;string region=null;
+            for(int i=0;i<2;i++){
+                if(!arms[i].Ready)continue;
+                float gap=Distance(arms[i].End,Vector3.zero);
+                float radius=hand==i?Mathf.Clamp(arms[i].Length*.35f,50*unit,85*unit):Mathf.Clamp(arms[i].Length*.21f,25*unit,50*unit);
+                if(gap<radius && gap<best){best=gap;region=i==0?"left":"right";}
+            }
+            if(region!=null)return region;
+            return Distance(head,Vector3.up*(.08f*scale))<Mathf.Clamp(.19f*scale,22*unit,90*unit)?"head":null;
+        }
         public RigContact(Vrm10RuntimeControlRig rig,Camera camera)
         {
             this.camera=camera;
@@ -133,36 +155,44 @@ namespace MoeMate.Vrm
         public void Interact(in AvatarFrame f)
         {
             float dt=Mathf.Clamp(f.Delta,0,.1f);
-            bool down=f.Touching && !f.Dragging && (f.Motion.State==Activity.Idle || f.Sitting);
+            bool hover=!f.Touching && f.HoverRegion!=null;
+            // Menus can freeze animation time. Releasing input must not wait for
+            // the animation clock, or a hovered wrist remains latched indefinitely.
+            if(dt<=0 && hoverRegion!=null && !hover && !f.Touching){
+                hand=-1;handMix=Comfort=stroke=tilt=0;pat=shoulder=false;
+            }
+            bool supporting=f.Sitting && f.WindowProne;
+            bool down=(f.Touching || hover) && !f.Dragging && !(hover && supporting) && (f.Motion.State==Activity.Idle || f.Sitting);
             Vector3 Pointer(float x,float y,float z)=>camera.ViewportToWorldPoint(new Vector3(x,y,camera.WorldToViewportPoint(new Vector3(0,0,z)).z));
-            if(down && !pressed)
+            if(down && (!pressed || hoverRegion!=(hover?f.HoverRegion:null)))
             {
-                hand=-1;
+                hand=-1;pat=shoulder=false;
                 handMix=0;
                 float gap=float.PositiveInfinity;
                 float unit=2*camera.orthographicSize/Mathf.Max(1,camera.pixelHeight);
                 for(int i=0;i<2;i++)
                 {
                     if(f.Rig?.hands==false || !arms[i].Ready)continue;
+                    if(hover && f.HoverRegion!=(i==0?"left":"right"))continue;
                     var pos=arms[i].End.position;
-                    float d=Vector3.Distance(pos,Pointer(f.ContactX,f.ContactY,pos.z));
+                    float d=Vector3.Distance(pos,Pointer(hover?f.CursorX:f.ContactX,hover?f.CursorY:f.ContactY,pos.z));
                     float radius=Mathf.Clamp(arms[i].Length*.21f,25*unit,50*unit);
                     if(d<radius && d<gap){hand=i;gap=d;target=pos;}
                 }
-                var headPoint=Pointer(f.ContactX,f.ContactY,head.position.z);
-                pat=hand<0 && Vector3.Distance(headPoint,head.position+Vector3.up*.08f)<.24f;
-                if(hand<0 && !pat)
+                pat=hand<0 && (hover?f.HoverRegion=="head":Probe(f.ContactX,f.ContactY)=="head");
+                if(hand<0 && !pat && !hover)
                 {
                     var chest=Vector3.Lerp(hips.position,head.position,.76f);
                     shoulder=Vector3.Distance(Pointer(f.ContactX,f.ContactY,chest.z),chest)<.19f;
                 }
             }
             pressed=down;
+            hoverRegion=hover?f.HoverRegion:null;
             if(!down)pat=shoulder=false;
             float side=Mathf.Clamp((f.CursorX-f.ContactX)*5,-1,1);
             stroke=Mathf.Lerp(stroke,pat?side:0,1-Mathf.Exp(-10*dt));
             tilt=Mathf.MoveTowards(tilt,shoulder?(f.ContactX>.5f?1:-1):0,dt*4);
-            if(f.Dragging || f.Motion.State==Activity.Sleep || f.Motion.State==Activity.Walk || f.Motion.State==Activity.Dance)
+            if(f.Dragging || (supporting && !f.Touching) || f.Motion.State==Activity.Sleep || f.Motion.State==Activity.Walk || f.Motion.State==Activity.Dance)
             {
                 hand=-1;handMix=Comfort=0;
             }

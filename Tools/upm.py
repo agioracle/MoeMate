@@ -4,6 +4,7 @@ import argparse,gzip,hashlib,io,json,os,tarfile
 os.chdir(Path(__file__).resolve().parents[1])
 cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('--output',type=Path,default=Path('Builds/UPM'));out=cli.parse_args().output
 out.mkdir(exist_ok=True,parents=True)
+approved={r["path"]:r["sha256"] for r in json.loads(Path("Docs/ResourceInventory.json").read_text())["resources"]}
 packages={}
 assembly={}
 for path in sorted(Path('Packages').glob('com.moemate.*')):
@@ -35,9 +36,10 @@ for name,(info,asm) in packages.items():
     target=out/(name+'-'+info['version']+'.tgz')
     with target.open('wb') as rawFile,gzip.GzipFile(filename='',mode='wb',fileobj=rawFile,mtime=0) as compressed,tarfile.open(fileobj=compressed,mode='w') as z:
         for f in files:
-            assert not f.is_symlink() and f.suffix in ('.json','.cs','.asmdef','.meta','.md','.shader'),f
-            if f.suffix in ('.cs','.asmdef','.shader'):assert Path(str(f)+'.meta').exists(),f
+            assert not f.is_symlink() and f.suffix in ('.json','.cs','.asmdef','.meta','.md','.shader','.bytes'),f
+            if f.suffix in ('.cs','.asmdef','.shader','.bytes'):assert Path(str(f)+'.meta').exists(),f
             raw=f.read_bytes()
+            if f.suffix==".bytes":assert approved.get(f.as_posix())==hashlib.sha256(raw).hexdigest(),f
             member=tarfile.TarInfo('package/'+f.relative_to(root).as_posix())
             member.size=len(raw)
             z.addfile(member,io.BytesIO(raw))

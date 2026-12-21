@@ -73,10 +73,38 @@ namespace MoeMate.Vrm
             hips.localPosition=origin;
         }
         // Fold a missing intermediate joint into the next available bone.
-        Quaternion ParentDelta(HumanBodyBones joint,float t)
+        Quaternion ParentDelta(VrmaClip clip,HumanBodyBones joint,float t)
         {
-            if(bones[(int)joint] || !current.Bones.TryGetValue(joint,out var track))return Quaternion.identity;
+            if(bones[(int)joint] || !clip.Bones.TryGetValue(joint,out var track))return Quaternion.identity;
             return track.Sample(t);
+        }
+        // The dedicated window animation owns body rotations only; retain facial/mouth playback.
+        public void SampleWindowPose(VrmaClip clip,float seconds,float blend)
+        {
+            if(blend<=0)return;
+            // Reset all authored joints (including fingers) before the next frame,
+            // so leaving the window cannot retain this animation's curled hands.
+            active=true;
+            const float holdStart=1.3f;
+            float t=seconds<holdStart?seconds:holdStart+Mathf.Repeat(seconds-holdStart,clip.Duration-holdStart);
+            for(int i=0;i<bones.Length;i++)
+            {
+                var bone=bones[i];
+                if(!bone)continue;
+                bool keyed=clip.Bones.TryGetValue((HumanBodyBones)i,out var track);
+                bool supportJoint=(HumanBodyBones)i==HumanBodyBones.LeftShoulder ||
+                    (HumanBodyBones)i==HumanBodyBones.RightShoulder || (HumanBodyBones)i==HumanBodyBones.UpperChest;
+                if(!keyed && !supportJoint)continue;
+                var target=keyed?track.Sample(t):rest[i];
+                // Match the regular mixer's folding for models without optional torso joints.
+                if((HumanBodyBones)i==HumanBodyBones.Head)
+                    target=ParentDelta(clip,HumanBodyBones.Neck,t)*target;
+                if((HumanBodyBones)i==HumanBodyBones.Spine && !bones[(int)HumanBodyBones.Chest])
+                    target*=ParentDelta(clip,HumanBodyBones.Chest,t)*ParentDelta(clip,HumanBodyBones.UpperChest,t);
+                if((HumanBodyBones)i==HumanBodyBones.Chest)
+                    target*=ParentDelta(clip,HumanBodyBones.UpperChest,t);
+                bone.localRotation=Quaternion.Slerp(bone.localRotation,target,blend);
+            }
         }
         static bool Lower(HumanBodyBones id)=>id==HumanBodyBones.Hips ||
             id==HumanBodyBones.LeftUpperLeg || id==HumanBodyBones.RightUpperLeg ||
@@ -116,14 +144,14 @@ namespace MoeMate.Vrm
                 {
                     switch((HumanBodyBones)i)
                     {
-                        case HumanBodyBones.Head: target=ParentDelta(HumanBodyBones.Neck,t)*target;break;
-                        case HumanBodyBones.LeftUpperArm: target=ParentDelta(HumanBodyBones.LeftShoulder,t)*target;break;
-                        case HumanBodyBones.RightUpperArm: target=ParentDelta(HumanBodyBones.RightShoulder,t)*target;break;
+                        case HumanBodyBones.Head: target=ParentDelta(clip,HumanBodyBones.Neck,t)*target;break;
+                        case HumanBodyBones.LeftUpperArm: target=ParentDelta(clip,HumanBodyBones.LeftShoulder,t)*target;break;
+                        case HumanBodyBones.RightUpperArm: target=ParentDelta(clip,HumanBodyBones.RightShoulder,t)*target;break;
                         case HumanBodyBones.Spine:
                             if(!bones[(int)HumanBodyBones.Chest])
-                                target=target*ParentDelta(HumanBodyBones.Chest,t)*ParentDelta(HumanBodyBones.UpperChest,t);
+                                target=target*ParentDelta(clip,HumanBodyBones.Chest,t)*ParentDelta(clip,HumanBodyBones.UpperChest,t);
                             break;
-                        case HumanBodyBones.Chest: target*=ParentDelta(HumanBodyBones.UpperChest,t);break;
+                        case HumanBodyBones.Chest: target*=ParentDelta(clip,HumanBodyBones.UpperChest,t);break;
                     }
                 }
                 bone.localRotation=k<1?Quaternion.Slerp(from[i],target,k):target;

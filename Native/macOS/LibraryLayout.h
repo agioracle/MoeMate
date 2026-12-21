@@ -33,7 +33,7 @@
         NSString *key=item.representedObject;
         NSDictionary *info=menuStats[@"portraits"][key];
         BOOL missing=[info[@"missing"] boolValue],on=item.state==NSControlStateValueOn;
-        AvatarCard *b=[AvatarCard buttonWithTitle:info?item.title:@"Orbit" target:self action:@selector(activate:)];
+        AvatarCard *b=[AvatarCard buttonWithTitle:[key isEqual:@"demo"]?(menuStats[@"builtinName"]?:@"Orbit"):item.title target:self action:@selector(activate:)];
         b.tag=_rows.count;b.row=item;b.bordered=NO;b.wantsLayer=YES;
         b.enabled=!busy;
         b.frame=NSMakeRect((i%2)*218,h-298-(i/2)*204,212,196);

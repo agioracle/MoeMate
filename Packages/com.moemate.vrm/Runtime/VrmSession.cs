@@ -16,10 +16,14 @@ namespace MoeMate.Vrm
         readonly Camera camera;
         readonly Transform root,head,hips,leftHand,rightHand;
         float framing,restWidth;
+        bool windowCalibrated;
+        Vector3 windowSupport;
+        float windowMid,windowSpan;
         Vector3 lastForce;
         readonly BodyMotion body;
         readonly DanceRig dancer;
         readonly MotionMixer mixer;
+        readonly VrmaClip windowLean;
         readonly RigContact contact;
         float IAvatarDanceTime.Time=>mixer.SampleTime;
         public float CyclePixels=>contact.CyclePixels(look.legs*.01f);
@@ -34,11 +38,12 @@ namespace MoeMate.Vrm
         RigResponse activeRig;
         float joy,relaxed,surprise,open,dragReaction;
         readonly bool splitBlink;
-        public float CameraDepth=>camera.WorldToViewportPoint(hips.position).z;
+        public float CameraDepth=>camera.WorldToViewportPoint(windowCalibrated?root.TransformPoint(windowSupport):body.WindowAnchor).z;
         readonly ExpressionKey[] keys;
         readonly Renderer[] renderers;
         readonly Vector3 center;
         readonly float fit, modelHeight, crownHeight;
+        readonly WindowSpringSupport windowSprings;
         float previousScale;
         bool seated;
         readonly bool blink,mouth,wideVowel,roundVowel;
@@ -70,6 +75,9 @@ namespace MoeMate.Vrm
             manual=new float[keys.Length];
             lastWeight=Enumerable.Repeat(float.NaN,keys.Length).ToArray();
             mixer=new MotionMixer(rig,keys);
+            var windowAsset=Resources.Load<TextAsset>("MoeMate/WindowLean");
+            if(!windowAsset)throw new InvalidOperationException("Missing built-in WindowLean animation");
+            windowLean=VrmaClip.Read(windowAsset.bytes);
             splitBlink=keys.Contains(ExpressionKey.BlinkLeft) && keys.Contains(ExpressionKey.BlinkRight);
             blink=instance.Vrm.Expression.Blink?.MorphTargetBindings?.Length>0 || (!splitBlink && keys.Contains(ExpressionKey.Blink));
             wideVowel=instance.Vrm.Expression.Ih?.MorphTargetBindings?.Length>0;
@@ -78,6 +86,22 @@ namespace MoeMate.Vrm
             info.Channels=keys.Where(k=>!k.IsProcedual).Select(k=>new Channel(ChannelKind.Expression,k.Name)).ToArray();
             info.Features=Feature.Humanoid|Feature.Gaze|Feature.HitAreas|
                 Feature.Parts|Feature.Motion|Feature.Pose|(blink || splitBlink?Feature.Blink:0)|(mouth?Feature.Mouth:0)|(info.Channels.Count>0?Feature.Expression:0);
+            info.Interactions=InteractionFeature.HeadPat|InteractionFeature.HeadGaze|InteractionFeature.Proportions;
+            if(contact.HasHands)info.Interactions|=InteractionFeature.Hands;
+            if(rig.GetBoneTransform(HumanBodyBones.Spine))info.Interactions|=InteractionFeature.TorsoGaze;
+            bool eyeBones=rig.GetBoneTransform(HumanBodyBones.LeftEye) && rig.GetBoneTransform(HumanBodyBones.RightEye);
+            bool Bound(VRM10Expression expression)=>expression &&
+                (expression.MorphTargetBindings?.Length>0 || expression.MaterialColorBindings?.Length>0 || expression.MaterialUVBindings?.Length>0);
+            bool eyeExpressions=Bound(instance.Vrm.Expression.LookLeft) && Bound(instance.Vrm.Expression.LookRight) && Bound(instance.Vrm.Expression.LookUp) && Bound(instance.Vrm.Expression.LookDown);
+            bool eyeLook=instance.Vrm.LookAt!=null && (instance.Vrm.LookAt.LookAtType.ToString()=="bone"?eyeBones:eyeExpressions);
+            if(eyeLook)info.Interactions|=InteractionFeature.EyeGaze;
+            var warnings=new System.Collections.Generic.List<string>();
+            if(!eyeLook)warnings.Add("Eye tracking unavailable; head tracking remains active");
+            if(!contact.HasHands)warnings.Add("Hand interaction needs complete arm and hand bones");
+            if(!Bound(instance.Vrm.Expression.Happy))warnings.Add("Map a happy expression in Rig response");
+            if(!blink && !splitBlink)warnings.Add("This model has no blink expression");
+            warnings.Add("Preview chibi proportions with this model's clothing");
+            info.Warnings=warnings;
             var thumbnail=instance.Vrm.Meta.Thumbnail;
             if(thumbnail && thumbnail.isReadable) info.Thumbnail=thumbnail.EncodeToPNG();
             renderers=root.GetComponentsInChildren<Renderer>(true);
@@ -119,6 +143,7 @@ namespace MoeMate.Vrm
             // Rest-pose geometry keeps the gallery crop stable while sitting or leaning.
             crownHeight=Mathf.Clamp(bounds.max.y-head.position.y,.12f*modelHeight,.42f*modelHeight);
             fit=1.69f/Mathf.Max(bounds.size.y,bounds.size.x/camera.aspect);
+            windowSprings=new WindowSpringSupport(instance,modelHeight);
             ApplyFrame(new AvatarFrame{Zoom=1});
         }
 
@@ -203,6 +228,7 @@ namespace MoeMate.Vrm
         }
         public void ApplyFrame(in AvatarFrame f)
         {
+            bool wasWindowCalibrated=windowCalibrated;
             float scale=fit*f.Zoom*look.body*.01f;
             root.localScale=Vector3.one*scale;
             mixer.ResetPose();
@@ -216,11 +242,37 @@ namespace MoeMate.Vrm
             float rise=body.Apply(baseline);
             mixer.Sample(f);
             if(!f.DanceClip)rise+=dancer.Apply(f.Dance);
-            root.position=-center*scale+new Vector3(body.HorizontalOffset,rise,0);
+            mixer.SampleWindowPose(windowLean,body.WindowTime,body.WindowLean);
+            float windowShift=0;
+            bool windowAttached=f.Sitting && f.WindowProne && !f.Dragging;
+            if(!windowAttached)windowCalibrated=false;
+            if(body.WindowLean>0 && scale>.0001f)
+            {
+                // Calibrate after the authored entry settles; hold a root-local support point.
+                // Neither arm IK nor a per-frame moving contact point should reshape the animation.
+                float localMid,span;
+                if(windowCalibrated){localMid=windowMid;span=windowSpan*scale;}
+                else
+                {
+                    body.WindowSpan(crownHeight*scale,out float low,out float high);
+                    localMid=((low+high)*.5f-root.position.x)/scale;span=high-low;
+                    if(windowAttached && body.WindowTime>=1.3f)
+                    {
+                        windowMid=localMid;windowSpan=span/scale;
+                        windowSupport=root.InverseTransformPoint(body.WindowAnchor);
+                        windowCalibrated=true;
+                    }
+                }
+                float proneFit=Mathf.Min(1,2*camera.orthographicSize*camera.aspect*.86f/Mathf.Max(.001f,span));
+                scale*=Mathf.Lerp(1,proneFit,body.WindowLean);
+                windowShift=(center.x-localMid)*scale*body.WindowLean;
+                root.localScale=Vector3.one*scale;
+            }
+            root.position=-center*scale+new Vector3(body.HorizontalOffset+windowShift,rise,0);
             // Leave room for fingertips and sleeves without resizing the avatar
             // or moving the native hit region when a single arm reaches out.
             float shift=0;
-            if(mixer.HasBodyTrack && (f.Layer==MotionLayer.Full || f.Layer==MotionLayer.Upper) && leftHand && rightHand)
+            if(body.WindowLean<=0 && mixer.HasBodyTrack && (f.Layer==MotionLayer.Full || f.Layer==MotionLayer.Upper) && leftHand && rightHand)
             {
                 float limit=camera.aspect*camera.orthographicSize-.38f;
                 float a=leftHand.position.x,b=rightHand.position.x;
@@ -251,11 +303,13 @@ namespace MoeMate.Vrm
             if(f.Sitting && hips)
             {
                 float seatY=(2*f.SeatHeight-1)-f.SeatOffset*modelHeight*scale;
-                root.position+=Vector3.up*(seatY-hips.position.y);
+                var support=windowCalibrated?root.TransformPoint(windowSupport):body.WindowAnchor;
+                root.position+=Vector3.up*(seatY-support.y);
             }
             var runtime=instance.Runtime;
+            bool springBindingsChanged=windowSprings?.SetActive(windowAttached)==true;
             var force=Vector3.ClampMagnitude(new Vector3(f.ForceX,-f.ForceY,0),1)*.05f;
-            if(force!=lastForce)
+            if(force!=lastForce || springBindingsChanged)
             {
                 runtime.SpringBone?.SetModelLevel(root,new UniGLTF.SpringBoneJobs.Blittables.BlittableModelLevel{ExternalForce=force});
                 lastForce=force;
@@ -268,7 +322,8 @@ namespace MoeMate.Vrm
             Follow(f.Delta);
             // A seat change or resize moves the rig discontinuously. Reset the
             // spring history instead of converting that displacement to velocity.
-            if(seated!=f.Sitting || !Mathf.Approximately(previousScale,scale))
+            if(seated!=f.Sitting || !Mathf.Approximately(previousScale,scale) ||
+                (windowCalibrated && !wasWindowCalibrated))
             {
                 runtime.SpringBone?.RestoreInitialTransform();
                 previousScale=scale;
@@ -290,7 +345,7 @@ namespace MoeMate.Vrm
         public void Stop(float fadeSeconds)=>mixer.Stop(fadeSeconds);
         public bool HitTest(float x,float y,out string region)
         {
-            region="body";
+            region=contact.Probe(x,y)??"body";
             return x>.08f && x<.92f && y>.03f && y<.97f;
         }
         public bool TryAnchor(string id,out float x,out float y)

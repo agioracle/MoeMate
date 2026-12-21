@@ -133,6 +133,18 @@ namespace MoeMate.Tests
             Assert.IsTrue(undo.large && undo.edgeHide);Assert.AreEqual(1,undo.blocked.Count);
             Assert.AreEqual(2,undo.reminders.items.Count);Assert.AreEqual("b",undo.selected);
         }
+        [Test] public void WindowPosePersistsAndResetsWithWindowControls()
+        {
+            Assert.IsFalse(Settings.Parse("{}").windowProne);
+            var s=Settings.Parse(new Settings{windowProne=true}.Serialize());
+            Assert.IsTrue(s.windowProne);
+            var reset=s.WindowDefaults();
+            Assert.IsFalse(reset.windowProne);
+            Assert.IsTrue(reset.WithWindowControls(s).windowProne);
+            foreach(var code in Words.Codes)
+                foreach(var key in new[]{"Window pose","Sit on window","Lie prone on window"})
+                    if(code!="en")Assert.AreNotEqual(key,Words.Read(code)[key]);
+        }
         [Test] public void SaverPresetsAndDefaults()
         {
             foreach(int timeout in Settings.Timeouts)

@@ -38,6 +38,7 @@ namespace MoeMate
     // so clipping against a display edge cannot leave a walk playing in place.
     public sealed class Behavior
     {
+        public const int IdlePoseCount=10;
         readonly BehaviorOptions options;
         readonly Random random;
         float untilWalk,untilBlink,still,remaining,smile,leanSpeed,pitchSpeed,stalled;
@@ -131,7 +132,7 @@ namespace MoeMate
         public void NextPose()
         {
             if(motion.State!=Activity.Idle && motion.State!=Activity.Seat)return;
-            int count=motion.State==Activity.Idle?6:3;
+            int count=motion.State==Activity.Idle?IdlePoseCount:3;
             motion.Previous=motion.Variant;
             motion.Variant=(motion.Variant+1)%count;
             motion.Mix=0;

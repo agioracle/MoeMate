@@ -322,7 +322,7 @@ static NSString *slotName(NSInteger tag){
         }
         if([action hasPrefix:@"spawn:"]){
             NSString *key=[action substringFromIndex:6];
-            launchWindow(key,[key isEqual:@"demo"]?@"Orbit":commandIn(menu,key).title);
+            launchWindow(key,[key isEqual:@"demo"]?(menuStats[@"builtinName"]?:@"Orbit"):commandIn(menu,key).title);
             [self drawWindows:CGFLOAT_MAX];return;
         }
         if([action hasPrefix:@"pet:"]){
@@ -559,7 +559,7 @@ static NSString *slotName(NSInteger tag){
                     @[@"Pose",@"Rig response",@"Entrance bow",@"Drag sway",@"Hair inertia",@"Masculine stance"]]];
             case 6:return [self group:list by:@[
                 @[@"Window",@"Lock position",@"Click through clear areas",@"Large view    V",@"Screen saver"],
-                @[@"Seat",@"Snap to window",@"Find nearby window",@"Seat position"],
+                @[@"Seat",@"Snap to window",@"Find nearby window",@"Window pose",@"Seat position"],
                 @[@"Visibility",@"Hide at screen edge",@"Hide for apps",@"Hide / Show",@"Return to main screen"]]];
             default:return list;
         }

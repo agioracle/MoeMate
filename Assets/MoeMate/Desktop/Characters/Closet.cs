@@ -70,6 +70,7 @@ namespace MoeMate.Desktop
         int wearTicket;
         bool wearBusy;
         Look undoLook;
+        int[] undoChibiReturn;
         Wardrobe Closet=>Prefs.wardrobe;
         object ClosetMenu()=>!busy && slot.Current is IAvatarWardrobe rig?MenuModel.Closet(rig,Closet,wearBusy,undoLook!=null,PackMenu()):null;
         static Look CopyLook(Look src)=>JsonConvert.DeserializeObject<Look>(JsonConvert.SerializeObject(src));
@@ -82,15 +83,22 @@ namespace MoeMate.Desktop
             try{
                 string[] args=command.Split(new[]{':'},3);
                 var l=CopyLook(w.current);
+                var chibiReturn=w.chibiReturn;
                 int Num()=>int.Parse(args[1]);
                 switch(args[0]){
                     case "restore":break;
-                    case "reset":l=new();break;
-                    case "undo":if(undoLook==null)return;l=CopyLook(undoLook);break;
+                    case "reset":l=new();chibiReturn=null;break;
+                    case "undo":if(undoLook==null)return;l=CopyLook(undoLook);chibiReturn=undoChibiReturn;break;
                     case "save":w.slots[Num()]=l;Save();status="Saved outfit "+(Num()+1);return;
                     case "use":l=CopyLook(w.slots[Num()]??throw new InvalidDataException("Empty preset"));break;
-                    case "chibi":l.body=30;l.head=270;l.legs=60;break;
-                    case "normal":l.body=l.head=l.legs=100;break;
+                    case "chibi":
+                        if(l.body==30 && l.head==270 && l.legs==60){
+                            l.body=chibiReturn?[0]??100;l.head=chibiReturn?[1]??100;l.legs=chibiReturn?[2]??100;chibiReturn=null;
+                        }else{
+                            chibiReturn=new[]{l.body,l.head,l.legs};l.body=30;l.head=270;l.legs=60;
+                        }
+                        break;
+                    case "normal":l.body=l.head=l.legs=100;chibiReturn=null;break;
                     case "body":l.body=Num();break;
                     case "head":l.head=Num();break;
                     case "legs":l.legs=Num();break;
@@ -140,15 +148,17 @@ namespace MoeMate.Desktop
                 if(trace && command.StartsWith("garment:"))Debug.Log("Wardrobe imported "+rig.Inspection());
                 if(command!="restore"){
                     var prior=w.current;
-                    w.current=l;
+                    var priorReturn=w.chibiReturn;
+                    w.current=l;w.chibiReturn=chibiReturn;
                     if(!TrySave()){
-                        w.current=prior;
+                        w.current=prior;w.chibiReturn=priorReturn;
                         var previous=CopyLook(prior);
                         if(scope!=null)await System.Threading.Tasks.Task.Run(()=>scope.ResolveOutfit(previous,identity));
                         if(this && ticket==wearTicket && slot.Current==rig)await rig.Wear(previous);
                         return;
                     }
-                    undoLook=prior;status="Outfit applied";
+                    undoLook=prior;undoChibiReturn=priorReturn;status="Outfit applied";
+                    if(args[0]=="chibi")Trigger("chibi");
                 }
             }catch(Exception e){
                 if(this && ticket==wearTicket){status="Wardrobe · "+e.Message;if(trace)Debug.Log("Wardrobe rejected "+e.GetType().Name);}

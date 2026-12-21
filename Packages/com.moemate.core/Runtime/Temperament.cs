@@ -9,6 +9,7 @@ namespace MoeMate
     {
         public Wardrobe wardrobe=new();
         public RigResponse rig=new();
+        public HoverOptions hover=new();
         public string persona="";
         public Personality personality;
         public bool nearbySeat,nightRest,idleSaver;
@@ -23,6 +24,7 @@ namespace MoeMate
         {
             (wardrobe??=new()).Normalize();
             (rig??=new()).Normalize();
+            (hover??=new()).Normalize();
             messages??=new();
             var ids=new System.Collections.Generic.HashSet<string>();
             messages.RemoveAll(m=>m==null || !m.Check());

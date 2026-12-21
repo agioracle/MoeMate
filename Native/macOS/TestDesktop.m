@@ -41,6 +41,13 @@ int main() {
         NSDictionary *candidate=@{(id)kCGWindowNumber:@123,(id)kCGWindowBounds:CFBridgingRelease(CGRectCreateDictionaryRepresentation(CGRectMake(end.x-90,y,180,120)))};
         followFrames(YES,@[candidate]);
         CHECK(snapped && host==123);
+        NSDictionary *narrowHost=@{(id)kCGWindowNumber:@123,(id)kCGWindowBounds:CFBridgingRelease(CGRectCreateDictionaryRepresentation(CGRectMake(end.x-50,y,120,160)))};
+        followFrames(NO,@[narrowHost]);
+        CHECK(snapped && host==123 && fabs(NSMidX(window.frame)-(end.x+10))<1);
+        NSDictionary *wideHost=@{(id)kCGWindowNumber:@123,(id)kCGWindowBounds:CFBridgingRelease(CGRectCreateDictionaryRepresentation(CGRectMake(end.x-180,y,480,180)))};
+        followFrames(NO,@[wideHost]);
+        CHECK(snapped && host==123 && fabs(NSMidX(window.frame)-(end.x+60))<1);
+        NSLog(@"PASS normalized window attachment survives narrow and wide host resize");
         followFrames(NO,@[]);
         CHECK(!snapped && !host);
         blocked=@[@"org.test.ignore"];
@@ -147,6 +154,17 @@ int main() {
         CHECK(wheel.window.visible && wheel.path.count==1 && wheel.rows.count==1);
         [wheel back:nil];CHECK(wheel.path.count==0 && !wheel.tabs.hidden);
         NSLog(@"PASS grouped settings submenu survives graphics refresh");
+        const char *windowPose="{\"fps\":60,\"rows\":[{\"section\":\"desktop\",\"node\":{\"title\":\"Window pose\",\"children\":[{\"title\":\"Sit on window\",\"action\":\"windowPose:sit\",\"checked\":true},{\"title\":\"Lie prone on window\",\"action\":\"windowPose:prone\"}]}}]}";
+        [wheel dismiss:nil];MMMenu(windowPose,1,1,3,.4);showWheel();[wheel openSection:6];
+        WheelButton *poseRow=nil;
+        for(WheelButton *row in wheel.rows)if([row.row.identifier isEqual:@"Window pose"])poseRow=row;
+        CHECK(poseRow);[wheel activate:poseRow];CHECK(wheel.path.count==1 && wheel.rows.count==2);
+        [wheel activate:wheel.rows.lastObject];CHECK([events.lastObject isEqual:@"windowPose:prone"]);
+        MMMenu(windowPose,1,1,3,.4);CHECK(wheel.path.count==1 && wheel.rows.count==2);
+        [wheel activate:wheel.rows.firstObject];CHECK([events.lastObject isEqual:@"windowPose:sit"]);
+        NSLog(@"PASS window pose menu, selection and refresh");
+        [wheel dismiss:nil];MMMenu(quality,1,1,3,.08);showWheel();[wheel openSection:7];
+
         wheel.tabs.selectedSegment=3;[wheel selectTab:nil];
         NSMutableArray *tiles=[NSMutableArray new];
         for(NSView *v in wheel.scroll.documentView.subviews)if([v isKindOfClass:SlotTile.class])[tiles addObject:v];
@@ -167,12 +185,16 @@ int main() {
         NSLog(@"PASS inline audio levels and contextual detach");
         MMMenu("{\"rows\":[],\"danceClips\":[\"Alpha\",\"Beta\"]}",1,1,3,.08);
         showWheel();[wheel openSection:5];
+        MMPoll(state);
+        CHECK(state[64]==0 && ((int)state[69]&16)!=0);
         wheel.player.search.stringValue=@"bet";[wheel.player filter];
         NSButton *clip=[[wheel.player.list.documentView subviews] firstObject];
         CHECK([clip.title isEqual:@"Beta"]);[clip performClick:nil];
         CHECK([events.lastObject isEqual:@"dance:clip:1"]);
         [wheel.player update:3 duration:6 rate:1 index:1];CHECK(fabs(NSWidth(wheel.player.meter.frame)-187)<1);
         [wheel dismiss:nil];MMMenu(json.UTF8String,1,1,3,.08);
+        MMPoll(state);CHECK(((int)state[69]&16)==0);
+        NSLog(@"PASS dance browser blocks interaction without pausing playback");
         NSLog(@"PASS dance filter, stable clip ID and progress");
         NSLog(@"PASS nested radial navigation, literal asset titles and live menu refresh");
         CHECK(MMTuning("{\"details\":\"test\",\"values\":[70,100,50,100,1000]}",1));

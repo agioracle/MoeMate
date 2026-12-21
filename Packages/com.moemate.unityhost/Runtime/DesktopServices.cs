@@ -9,6 +9,9 @@ namespace MoeMate.UnityHost {
         bool Dragging{get;} bool Sitting{get;} bool Holding{get;} bool Paused{get;} bool BrowsingPanel{get;}
         float Left{get;}float Right{get;}float DragX{get;}float DragY{get;}float IdleSeconds{get;}
     }
+    // Optional input capability: UI can block touch while allowing dance playback.
+    // Existing platform adapters retain their Paused fallback without API changes.
+    public interface IDesktopInteractionInput { bool InteractionBlocked{get;} }
     public interface IDesktopNotifications {void Notice(string text,bool alert);void Message(string text,int speed);}
     public interface IDesktopPanels {
         bool Ready{get;}

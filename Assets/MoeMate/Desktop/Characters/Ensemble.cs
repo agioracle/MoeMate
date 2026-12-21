@@ -144,7 +144,7 @@ namespace MoeMate.Desktop
             }
             var shared=frame;
             shared.Mouth=shared.MouthWide=shared.MouthRound=0;
-            shared.PreviewRole=0;shared.Speech=default;shared.Touching=false;shared.DanceClip=ensembleClip!=null;
+            shared.PreviewRole=0;shared.Speech=default;shared.Touching=false;shared.HoverRegion=null;shared.DanceClip=ensembleClip!=null;
             for(int i=0;i<guests.Count;i++){
                 EnsembleBudget.Place(ref shared,i+1,groupSize,aspect);
                 if(i==guests.Count-1)groupDelay=(Time.realtimeSinceStartupAsDouble-start)*1000;

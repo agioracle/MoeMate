@@ -89,7 +89,7 @@ static void transparency(NSView *v) {
 enum { MaxFront=12 };
 static NSRect clips[MaxFront+1];
 static NSInteger clipCount, seatedEdge;
-static CGFloat hostOffset, lastRelease=-1;
+static CGFloat hostFraction, lastRelease=-1;
 static BOOL moved;
 static CGFloat dragX,dragY,walkFraction;
 static BOOL wasWalking;
@@ -135,7 +135,7 @@ static void followFrames(BOOL acquire,NSArray *windows) {
         if(!CGRectMakeWithDictionaryRepresentation((__bridge CFDictionaryRef)w[(id)kCGWindowBounds],&frame)) continue;
         frame.origin.y=screenTop-CGRectGetMaxY(frame);
         CGWindowID wid=[w[(id)kCGWindowNumber] unsignedIntValue];
-        CGFloat x=acquire?NSMidX(r):NSMinX(frame)+hostOffset;
+        CGFloat x=acquire?NSMidX(r):NSMinX(frame)+NSWidth(frame)*hostFraction;
         if(frame.size.width>100 && frame.size.height>60 && (acquire || wid==host) &&
             x>=NSMinX(frame) && x<=NSMaxX(frame)) {
             for(int i=1;i<=2;i++) {
@@ -157,10 +157,10 @@ static void followFrames(BOOL acquire,NSArray *windows) {
         [stack addObject:[NSValue valueWithRect:frame]];
     }
     if(!found) {detach();return;}
-    if(acquire) hostOffset=NSMidX(r)-NSMinX(target);
+    if(acquire) hostFraction=(NSMidX(r)-NSMinX(target))/MAX(1,NSWidth(target));
     host=found; snapped=YES; seatedEdge=selected;
     CGFloat line=selected==1?NSMaxY(target):NSMinY(target);
-    move(NSMakePoint(NSMinX(target)+hostOffset-NSWidth(r)/2,line-NSHeight(r)*ratio));
+    move(NSMakePoint(NSMinX(target)+NSWidth(target)*hostFraction-NSWidth(r)/2,line-NSHeight(r)*ratio));
     r=pet.frame;
     if(NSMidX(r)<NSMinX(target) || NSMidX(r)>NSMaxX(target)) {detach();return;}
     clips[0]=NSIntersectionRect(r,NSMakeRect(selected==1?NSMinX(target):NSMinX(r),
@@ -708,8 +708,11 @@ const char *MMPollHead(float *state,float headX,float headY,float elapsed,float 
             state[0]=(holdPoint.x-NSMinX(r))/NSWidth(r);
             state[1]=(holdPoint.y-NSMinY(r))/NSHeight(r);
         }
-        state[68]=(shelf.window.visible || home.window.visible || roleMessages.window.visible || dialogueSettings.panel.visible || chatPanel.panel.visible || wheel.window.visible || guide.visible || tuning.panel.visible || studio.panel.visible || character.panel.visible || expressionPanel.visible || reminders.panel.visible || reminders.timer.visible)?0:idleSeconds();
-        state[69]=(holding?1:0)|(dragging?2:0)|(interacting?4:0)|(usingProp?8:0);
+        BOOL panelVisible=shelf.window.visible || home.window.visible || roleMessages.window.visible || dialogueSettings.panel.visible || chatPanel.panel.visible || wheel.window.visible || guide.visible || tuning.panel.visible || studio.panel.visible || character.panel.visible || expressionPanel.visible || reminders.panel.visible || reminders.timer.visible;
+        state[68]=panelVisible?0:idleSeconds();
+        // Additive input flag: all panels block touch, including the dance browser.
+        // Keep state[64]'s animation pause contract and the 71-float ABI unchanged.
+        state[69]=(holding?1:0)|(dragging?2:0)|(interacting?4:0)|(usingProp?8:0)|((modal || panelVisible)?16:0);
         state[66]=(contact.x-NSMinX(r))/NSWidth(r);
         state[67]=(contact.y-NSMinY(r))/NSHeight(r);
         state[70]=eventSounds;eventSounds=0;
