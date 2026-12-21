@@ -81,11 +81,24 @@ int main() {
         MMMenu("{\"locked\":true}",1,1,3,.4);
         CHECK(locked && MMWalk(-40)==0);
         NSRect prior=window.frame;
+        NSView *renderView=[[NSView alloc] initWithFrame:window.contentView.bounds];
+        renderView.wantsLayer=YES;
+        [window.contentView addSubview:renderView];
         MMStage(1);
         CHECK(stageMode==1 && NSEqualRects(window.frame,window.screen.visibleFrame));
+        renderView.layer.opaque=YES;renderView.layer.backgroundColor=NSColor.blackColor.CGColor;
+        MMPoll(state);
+        CHECK(!renderView.layer.opaque && CGColorGetAlpha(renderView.layer.backgroundColor)==0);
         MMStage(2);stageInput();
         CHECK([events.lastObject isEqual:@"compact"]);
         MMStage(0);CHECK(NSEqualRects(window.frame,prior));
+        // A replacement render layer can arrive after the synchronous resize call.
+        renderView.layer=[CALayer layer];renderView.layer.opaque=YES;
+        renderView.layer.backgroundColor=NSColor.blackColor.CGColor;
+        MMPoll(state);
+        CHECK(!renderView.layer.opaque && CGColorGetAlpha(renderView.layer.backgroundColor)==0);
+        [renderView removeFromSuperview];
+        NSLog(@"PASS resized and replaced render layers recover transparency");
         NSLog(@"PASS stage, screensaver exit, lock and input reset");
         MMStyle("{\"Character\":\"角色\",\"Idle\":\"待机\",\"Playful\":\"活泼\"}",1,1);
         [events removeAllObjects];

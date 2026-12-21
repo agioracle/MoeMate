@@ -79,8 +79,9 @@ static void resetPosition(void) {
 }
 static void transparency(NSView *v) {
     if(v.layer) {
-        v.layer.opaque=NO;
-        v.layer.backgroundColor=NSColor.clearColor.CGColor;
+        if(v.layer.opaque)v.layer.opaque=NO;
+        if(v.layer.backgroundColor && CGColorGetAlpha(v.layer.backgroundColor)!=0)
+            v.layer.backgroundColor=NSColor.clearColor.CGColor;
     }
     for(NSView *child in v.subviews) transparency(child);
 }
@@ -664,7 +665,9 @@ static void pointerInput(NSPoint p,NSUInteger buttons,BOOL solid) {
 const char *MMPollHead(float *state,float headX,float headY,float elapsed,float duration,float speed,int index) {
     mainCall(^{
         static double last;
-
+        // Unity can reset or replace its backing layer after a window resize.
+        // Repair the current hierarchy, including layers created after MMStage returns.
+        transparency(pet.contentView);
         double now=CACurrentMediaTime();
         if(now-last>=1.0/15) {
             if(!dragging && !modal && (blocked.count || suppressed))

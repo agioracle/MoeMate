@@ -23,7 +23,7 @@ samples = re.findall(r'Stage sample=(\d) size=(\d+)x(\d+) alpha=([\d.]+)', read(
 expect([s[0] for s in samples]==list('1020'),f'Unexpected mode order {samples}')
 expect(samples[0][1:]==samples[2][1:] and samples[1]==samples[3],'Frame restoration failed')
 expect(all(int(samples[0][i])>int(samples[1][i]) for i in (1,2)),'Expected enlarged frame')
-expect([float(s[3]) for s in samples]==[1,0,1,0],'Incomplete background transition')
+expect([float(s[3]) for s in samples]==[0,0,0,0],'Stage background must stay transparent')
 print('PASS large view and saver return to compact size')
 locales=re.findall(r'^Locale (\S+) name=(.+?) count=(\d+) channels=(\d+)',read(args.languages),re.M)
 expect([s[0] for s in locales]=='en zh-Hans zh-Hant ja ko de es fr pl ru tr uk kk'.split(),'Incomplete locale sequence')

@@ -6,7 +6,6 @@ namespace MoeMate.Desktop
     public sealed partial class Companion
     {
         int stage;
-        float backdrop;
         void SetStage(int mode)
         {
             if(stage==mode || (mode!=0 && (busy || slot.Current==null || Window.Hidden)))return;
@@ -15,6 +14,7 @@ namespace MoeMate.Desktop
             behavior.Wake();
             dragHold=0;
             stage=mode;
+            GetComponent<Camera>().backgroundColor=Color.clear;
             Panels.Stage(mode);
             if(trace)Debug.Log($"Stage mode={mode} idle={Input.IdleSeconds:F1}");
             Refresh();
@@ -24,9 +24,6 @@ namespace MoeMate.Desktop
             if(stage==0 && settings.saver>0 && Input.IdleSeconds>=settings.saver &&
                 !Input.Paused && !Input.Dragging && !life.Busy && ringing==Notice.None && !Input.Holding)
                 SetStage(2);
-            if(stage==0 && backdrop<=0)return;
-            backdrop=Mathf.MoveTowards(backdrop,stage==0?0:1,Time.unscaledDeltaTime/.5f);
-            GetComponent<Camera>().backgroundColor=Color.Lerp(Color.clear,new Color(.08f,.095f,.16f,1),Mathf.SmoothStep(0,1,backdrop));
         }
         IEnumerator TestInteraction()
         {
@@ -61,12 +58,34 @@ namespace MoeMate.Desktop
         }
         IEnumerator TestStage()
         {
+            int shot=0;
+            IEnumerator Capture()
+            {
+                string key="stage-"+shot++;
+                host.RoleCapture=System.IO.Path.Combine(System.IO.Path.GetDirectoryName(file),key+".png");
+                yield return new WaitForEndOfFrame();
+                if(GetComponent<Camera>().backgroundColor!=Color.clear)
+                    throw new System.InvalidOperationException("Stage background must remain clear");
+                Debug.Log($"Stage capture={key} mode={stage} {host.Diagnostics}");
+                // Leave the same mode active for the owned-window compositor capture.
+                yield return new WaitForSecondsRealtime(.6f);
+            }
+            yield return Capture();
             foreach(int mode in new[]{1,0,2,0})
             {
                 SetStage(mode);
                 yield return new WaitForSecondsRealtime(2);
-                Debug.Log($"Stage sample={stage} size={Screen.width}x{Screen.height} alpha={backdrop:F2}");
+                Debug.Log($"Stage sample={stage} size={Screen.width}x{Screen.height} alpha={GetComponent<Camera>().backgroundColor.a:F2}");
+                yield return Capture();
             }
+            for(int i=0;i<3;i++){
+                SetStage(1);yield return null;
+                SetStage(0);yield return null;
+            }
+            yield return new WaitForSecondsRealtime(1);
+            yield return Capture();
+            Debug.Log("Stage transparency passed");
+            Application.Quit();
         }
     }
 }

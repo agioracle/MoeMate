@@ -41,6 +41,8 @@ bash Tools/rebuild.sh
 
 `Tools/check-player.sh -vrm "/absolute/path/to/owned-avatar.vrm"` 可验证用户自有模型。`check-library.py`、`check-dialogue-lifecycle.py`、`check-instances.py` 等明确场景只在需要时运行，参数见各工具的 `--help`。诊断数据放在被忽略的 Evidence 中，不能上传个人路径、服务凭据或外部模型图像。
 
+`python3 Tools/check-stage-transparency.py --app Builds/MoeMate.app --out Evidence/StageTransparencyRun` 验证大小屏透明切换。独立实例覆盖小屏、大屏、屏保、返回小屏和连续快速切换，同时检查渲染输出与该实例自身窗口截图的 alpha、尺寸恢复，避免仅凭相机背景值判定通过。需要 macOS 图形会话和窗口截图权限；工具不更改系统权限。原生回归另行模拟缩放后渲染层重置和替换，验证透明状态恢复。
+
 默认验证不启动长稳、性能比较、系统音频采集或生成音频。此类检查需要单独安排和相应用户授权。测试暂停后不得自动恢复长时间测试。
 
 ## 默认动作与悬停回归
