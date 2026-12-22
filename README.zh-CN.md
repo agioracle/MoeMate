@@ -6,7 +6,19 @@ MoeMate 是通用开源桌面角色引擎：用户可以导入自己的 VRM 和�
 
 <img src="Docs/Images/Characters.png" width="210" alt="Original VRM and 2D characters running together in MoeMate">
 
-## 环境与启动
+## Mac 下载 — v0.1.0 预览版
+
+[下载 macOS Universal DMG](https://github.com/agioracle/MoeMate/releases/download/v0.1.0/MoeMate-v0.1.0-macOS-universal.dmg) · [发行说明](https://github.com/agioracle/MoeMate/releases/tag/v0.1.0) · [SHA-256 校验文件](https://github.com/agioracle/MoeMate/releases/download/v0.1.0/SHA256SUMS)
+
+需要 **macOS 12 或更新版本**，支持 Apple Silicon 和 Intel Mac。系统音频采集需要 macOS 14.2 或更新版本。安装包内置 Node.js、Letta 和 Git 运行时，运行应用无需安装 Unity 或开发工具。
+
+**未公证预览版：** v0.1.0 使用 ad-hoc 签名，尚未采用 Apple Developer ID 发行签名，也未通过 Apple 公证。实测安装包未通过 Gatekeeper 发行检查，macOS 可能阻止打开。签名状态和验证范围详见发行说明。
+
+1. 下载并打开 DMG。
+2. 将 **MoeMate.app** 拖到磁盘映像中的 **Applications** 快捷方式。
+3. 推出磁盘映像，然后从 Applications 打开 MoeMate；上述预览版限制仍然适用。
+
+## 从源码运行
 
 使用 Unity **6000.3.29f1**。macOS 原生桥接需要 Xcode Command Line Tools；构建需要对应的 Mac Build Support。Python 工具需要 3.10 或以上。系统音频采集要求 macOS 14.2 或以上。
 

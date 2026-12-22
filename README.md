@@ -6,6 +6,18 @@ An open-source desktop companion engine for user-owned VRM and 2D characters. Bu
 
 <img src="Docs/Images/Characters.png" width="210" alt="Original VRM and 2D characters running together in MoeMate">
 
+## Download for Mac — v0.1.0 preview
+
+[Download macOS Universal DMG](https://github.com/agioracle/MoeMate/releases/download/v0.1.0/MoeMate-v0.1.0-macOS-universal.dmg) · [Release notes](https://github.com/agioracle/MoeMate/releases/tag/v0.1.0) · [SHA-256 checksums](https://github.com/agioracle/MoeMate/releases/download/v0.1.0/SHA256SUMS)
+
+Requires **macOS 12 or later**, on Apple Silicon or Intel. System-audio capture requires macOS 14.2 or later. The packaged app includes its Node.js, Letta and Git runtimes; Unity and developer tools are not required to run it.
+
+**Unnotarized preview:** v0.1.0 uses an ad-hoc signature. It is not signed with an Apple Developer ID and has not been notarized by Apple. The tested package did not pass Gatekeeper distribution checks, so macOS may block it from opening. See the release notes for the signing status and validation limits.
+
+1. Download and open the DMG.
+2. Drag **MoeMate.app** to the **Applications** shortcut in the disk image.
+3. Eject the disk image, then open MoeMate from Applications. The preview limitations above still apply.
+
 ## Features
 
 - VRM 0.x / 1.0 import, visual character library, generated portraits, safe character switching, and independent sessions.
